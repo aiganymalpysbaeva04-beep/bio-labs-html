@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>№3 зертханалық жұмыс – Виртуалды зертхана</title>
+<meta name="claude:search" content="Interactive Kazakh-language virtual biology lab for Grade 8. A digital herbarium with a magnifier shows five plant groups (algae, mosses, ferns, gymnosperms, angiosperms) with labelled organs, plus a comparison table to fill in, a self-check score and a conclusion task. Looks like a green herbarium notebook.">
+<style>
+:root{--bg:#f4f1e8;--card:#fffdf7;--ink:#23301f;--mut:#5d6b57;--line:#d8d3c0;--acc:#2f7d3b;--on:#fff;--ok:#d6f0d3;--okb:#2e8b3d;--bad:#f9d9d6;--badb:#c0392b;--paper:#f3ead2;--pen:#2b2a1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a12;--card:#1d261b;--ink:#e6eddf;--mut:#9fb096;--line:#34402f;--acc:#6cc27a;--on:#10200f;--ok:#1f4a25;--okb:#5fbf6e;--bad:#4d2220;--badb:#ef7b70}}
+:root[data-theme=dark]{--bg:#141a12;--card:#1d261b;--ink:#e6eddf;--mut:#9fb096;--line:#34402f;--acc:#6cc27a;--on:#10200f;--ok:#1f4a25;--okb:#5fbf6e;--bad:#4d2220;--badb:#ef7b70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header,main{max-width:1280px;margin:auto;padding:14px 20px 4px}
+h1{font-size:1.3rem;margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 10px}
+.m{color:var(--mut);margin:0 0 6px}
+main{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:16px;padding-bottom:28px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}header{padding:14px 12px 0}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+#L{position:sticky;top:12px;align-self:start}@media(max-width:900px){#L{position:static}}
+button,select,textarea{font:inherit;color:inherit}
+.b{border:1px solid var(--line);background:var(--card);padding:6px 11px;border-radius:999px;cursor:pointer}
+.b[aria-selected=true],.b[aria-pressed=true],.b.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+#st{aspect-ratio:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+#st svg{width:100%;height:100%;display:block;transition:transform .25s}
+.lb{display:none}.on .lb{display:block}
+.lb text{font-size:11.5px;font-weight:600;fill:var(--pen);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.lb path{stroke:#b3341f;stroke-width:1;fill:none}.lb circle{fill:#b3341f}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{border:1px solid var(--line);padding:4px;vertical-align:middle;font-size:12.5px}
+th{background:var(--ok);text-align:left}td{width:22%}
+.c{position:relative;min-height:74px;padding:6px;border-radius:6px;display:flex;align-items:center;cursor:pointer}
+.c span{pointer-events:none}.c select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.c.ok{background:var(--ok);outline:2px solid var(--okb)}.c.bad{background:var(--bad);outline:2px solid var(--badb)}
+textarea{width:100%;min-height:120px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#mod{display:none;margin-top:10px;padding:10px 12px;background:var(--ok);border-left:4px solid var(--okb);border-radius:6px}
+</style></head><body>
+<header><h1>№3 зертханалық жұмыс. Өсімдік бөлімдерінің: балдырлар, мүктәрізділер, қырықжапырақтәрізділер, ашықтұқымдылар мен жабықтұқымдылардың ерекше белгілерін анықтау</h1>
+<p class="m"><b>Мақсаты:</b> өсімдіктердің негізгі топтарының құрылысының ерекшеліктерін анықтау.</p></header>
+<main>
+<section id="L"><h2>Сандық гербарий және лупа</h2>
+<div class="r" id="tabs" role="tablist"></div>
+<div class="r"><span class="m">Лупа:</span><span id="zs" class="r" style="margin:0"></span><button class="b" id="lbt" aria-pressed="false">Мүшелерін белгілеу</button></div>
+<div id="st"><svg viewBox="0 0 400 400"></svg></div>
+<p class="m" id="ds" style="margin-top:10px"></p></section>
+<section><h2>Зертханалық дәптер</h2>
+<p class="m">Гербарий үлгілерін лупамен зерттеп, кестенің әр ұяшығынан дұрыс жауапты таңдаңдар.</p>
+<div class="w"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="r" style="margin-top:12px"><button class="b p" id="chk">Тексеру</button><b id="res"></b></div>
+<h2 style="margin-top:18px">Қорытынды</h2>
+<p>Қорытынды: Күрделену – эволюция барысында өсімдік бөлімдерінің жетілу үдерісін дәлелдеңдер.</p>
+<textarea placeholder="Жауабыңызды осында жазыңыз…"></textarea>
+<div class="r" style="margin-top:8px"><button class="b" id="mb">Үлгі жауапты көру</button></div>
+<div id="mod">Балдырлардың денесі таллом (қатпаршақ): тамыры, сабағы, жапырағы жоқ. Мүктәрізділерде сабақ пен жапырақ пайда болды, бірақ нағыз тамыр орнына ризоидтар бар, өткізгіш шоқтар жоқ, көбеюі судың болуына тәуелді. Қырықжапырақтәрізділерде нағыз тамыр, тамырсабақ, ірі вайялар және өткізгіш ұлпа дамыған, бірақ олар да спорамен көбейеді. Ашықтұқымдыларда тұқым пайда болды: ол бүр қабыршақтарында ашық жатады, сүректі дің дамыды. Жабықтұқымдыларда гүл мен жеміс қалыптасты, тұқым жеміс ішінде қорғалады, өткізгіш жүйе өте жетілген. Демек, өсімдіктер таллом → мүшелер → өткізгіш ұлпалар → тұқым → гүл мен жеміс бағытында күрделенген.</div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),H=['Мүктәрізділер','Қырықжапырақтәрізділер','Ашықтұқымдылар','Жабықтұқымдылар'];
+const R=[['Тамыры (ерекшелігі)','Жоқ, орнына ризоидтары бар|Тамырсабақ және қосалқы тамырлары бар|Жақсы дамыған кіндік тамыр жүйесі|Жақсы дамыған кіндік немесе шашақ тамыр'],
+['Сабағы (ерекшелігі)','Әлсіз дамыған, өткізгіш шоқтары жоқ|Қысқарған жер асты сабақ (тамырсабақ)|Биік, сүректі дің, өткізгіш ұлпасы дамыған|Шөптесін және сүректі, өткізгіш жүйесі өте жетілген'],
+['Жапырағы (ерекшелігі)','Ұсақ, қарапайым жасыл жапырақшалар|Ірі, қауырсын тәрізді тілімделген (вайя)|Ине тәрізді қылқандар, балауызбен қапталған|Әртүрлі пішінді, тақталы жапырақтар'],
+['Спорангий (болуы)','Бар (сабақ ұшындағы қауашақта)|Бар (жапырақ астында топтасқан)|Жоқ (спорамен көбеймейді)|Жоқ (спорамен көбеймейді)'],
+['Тұқымы (ерекшелігі)','Жоқ|Жоқ|Бар, бүр қабыршақтарында ашық жатады|Бар, жемістің ішінде қорғалған'],
+['Жемісі (ерекшелігі)','Жоқ|Жоқ|Жоқ|Бар, тұқымды қорғайды және таратады'],
+['Гүлі (ерекшелігі)','Жоқ|Жоқ|Жоқ|Бар, көбею мүшесі']];
+const L=a=>a.map(([x,y,u,v,t])=>`<g class="lb"><path d="M${x} ${y}L${u} ${v}"/><circle cx="${x}" cy="${y}" r="3"/><text x="${u+(u>x?4:-4)}" y="${v+4}" text-anchor="${u>x?'start':'end'}">${t}</text></g>`).join('');
+const tuft=(x,y)=>`<path d="M${x} ${y}l-9 -13m9 13l-3 -17m3 17l4 -16m-4 16l10 -12" stroke="#2e7d32" stroke-width="1.5"/>`;
+const leaf=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C10 -25 45 -30 60 0C45 30 10 25 0 0Z" fill="#5dbb4a" stroke="#2f7d1f"/><path d="M0 0H58M15 0l12 -11M15 0l12 11M33 0l12 -9M33 0l12 9" stroke="#2f7d1f" fill="none"/></g>`;
+const S=[
+{n:'Балдырлар',s:'Спирогира / Ламинария',d:'Спирогира мен ламинарияның денесі тамыр, сабақ, жапыраққа бөлінбеген – таллом (қатпаршақ). Хлорофиллі бар, фотосинтезбен қоректенеді.',
+g:()=>{let o='';[34,80].forEach(y=>{for(let i=0;i<6;i++){const x=204+i*30;o+=`<rect x="${x}" y="${y}" width="28" height="30" rx="4" fill="#a5d86e" stroke="#4f8a2b"/><path d="M${x+2} ${y+28}C${x+10} ${y+2} ${x+18} ${y+28} ${x+26} ${y+2}" fill="none" stroke="#2f7d1f" stroke-width="3"/><circle cx="${x+14}" cy="${y+15}" r="3" fill="#3d6b1c"/>`}});
+return o+`<path d="M128 352l-24 22m24 -22l-8 26m8 -26l8 26m-8 -26l24 22m-24 -22l-32 12m32 -12l32 12" stroke="#5a4326" stroke-width="3" fill="none"/><path d="M128 352C124 320 128 300 124 282" stroke="#6b5230" stroke-width="7" fill="none"/><path d="M124 285C80 250 84 200 100 170C86 130 100 100 118 66C150 90 160 130 150 165C176 200 170 250 124 285Z" fill="#8a9a3c" stroke="#5c6a22" stroke-width="2"/><path d="M124 285C118 220 124 130 118 70" stroke="#5c6a22" fill="none"/>`+L([[244,48,190,20,'Хроматофор (спираль)'],[372,44,330,16,'Спирогира жіпшесі'],[135,200,190,190,'Таллом (қатпаршақ)'],[150,245,190,238,'Тамыр, сабақ, жапырақ жоқ'],[128,362,160,345,'Бекіну өсіндісі (тамыр емес)']])}},
+{n:'Мүктәрізділер',s:'Көкек зығыры',d:'Көкек зығыры ризоидтар арқылы топыраққа бекиді, сабағы жіңішке, жапырақтары ұсақ әрі жасыл. Сабақ ұшында спорангий (қауашақ) орналасқан.',
+g:()=>{const m=(x,h,c)=>{const t=330-h;let o=`<path d="M${x} 330V${t}" stroke="#4d7f26" stroke-width="3"/>`;for(let y=324,k=0;y>t;y-=11,k++){const s=k%2?1:-1;o+=`<ellipse cx="${x+s*9}" cy="${y}" rx="10" ry="3.2" fill="#52a83a" transform="rotate(${-s*28} ${x+s*9} ${y})"/>`}
+return o+(c?`<path d="M${x} ${t}Q${x+10} ${t-30} ${x+4} ${t-52}" stroke="#a0692f" stroke-width="2" fill="none"/><ellipse cx="${x+4}" cy="${t-62}" rx="6" ry="11" fill="#8b5a2b"/><path d="M${x-2} ${t-70}L${x+4} ${t-86}L${x+10} ${t-70}Z" fill="#d9b86a"/>`:'')};
+return `<rect x="50" y="330" width="300" height="12" rx="5" fill="#b98f5a" opacity=".6"/><path d="M130 342q-8 18 -18 30M130 342q4 20 0 36M205 342q-4 22 -10 40M205 342q6 20 12 36M280 342q8 20 20 32M280 342q-4 22 -8 38" stroke="#7a5230" fill="none"/>`+m(130,90,1)+m(205,130,1)+m(280,100,0)+L([[209,138,270,100,'Спорангий (қауашақ)'],[121,286,104,262,'Ұсақ жапырақтар'],[205,262,236,205,'Жіңішке сабақ'],[205,364,250,382,'Ризоидтар']])}},
+{n:'Қырықжапырақтәрізділер',s:'Усасыр қырықжапырағы',d:'Жер астында тамырсабақ пен қосалқы тамырлар бар, ірі қауырсын тәрізді жапырақтары – вайялар. Вайя астында спорангийлер (соралар) топтасады.',
+g:()=>{let o='';for(let x=76;x<330;x+=36)o+=`<path d="M${x} 340q-5 22 3 44" stroke="#4a3320" stroke-width="1.8" fill="none"/>`;
+o+=`<path d="M60 336Q150 322 260 334T340 330" stroke="#6b4423" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M110 326q-4 -50 10 -70q14 -14 20 0q-8 10 -14 -2" stroke="#3f9a45" stroke-width="4" fill="none"/><path d="M200 322Q215 200 170 60" stroke="#2c6f33" stroke-width="3" fill="none"/>`;
+for(let i=0;i<15;i++){const t=.08+i*.06,u=1-t,x=u*u*200+2*u*t*215+t*t*170,y=u*u*322+2*u*t*200+t*t*60,a=Math.atan2(2*u*-122+2*t*-140,2*u*15+2*t*-45)*180/Math.PI,n=70*u+12;
+[-1,1].forEach(s=>o+=`<g transform="translate(${x} ${y}) rotate(${a+s*62})"><ellipse cx="${n/2}" rx="${n/2}" ry="${5+n/14}" fill="#43a24a" stroke="#2c6f33"/>${i<11?`<circle cx="${n*.3}" r="2.6" fill="#8b4a1e"/><circle cx="${n*.6}" r="2.6" fill="#8b4a1e"/>`:''}</g>`)}
+return o+L([[230,178,246,120,'Вайя (қауырсын жапырақ)'],[186,262,146,228,'Спорангийлер (соралар)'],[300,328,316,296,'Тамырсабақ'],[256,372,262,392,'Қосалқы тамырлар']])}},
+{n:'Ашықтұқымдылар',s:'Қарағай',d:'Қарағайдың кіндік тамыры, сүректі діңі және ине тәрізді қылқан жапырақтары бар. Тұқым бүр қабыршақтарында ашық жатады; гүлі мен жемісі жоқ.',
+g:()=>{let o=`<rect y="290" width="400" height="110" fill="#b98f5a" opacity=".35"/><path d="M194 290H206Q204 340 200 392Q196 340 194 290Z" fill="#6b4423"/><path d="M198 310q-30 10 -50 40M202 320q30 10 52 36M197 335q-20 8 -30 28" stroke="#6b4423" stroke-width="2.5" fill="none"/><path d="M191 290L196 60H204L209 290Z" fill="#8a5a2e"/><path d="M196 270V240M203 220V190M197 170V140" stroke="#5b3a1a"/>`;
+[[250,95],[205,80],[160,65],[115,50],[75,35]].forEach(([y,l])=>[-1,1].forEach(s=>{o+=`<path d="M200 ${y}L${200+s*l} ${y-14}" stroke="#6b4423" stroke-width="3"/>`;for(let k=1;k<5;k++)o+=tuft(200+s*l*k/4,y-14*k/4)}));
+o+=tuft(200,58)+`<g transform="translate(110 262)"><ellipse rx="11" ry="19" fill="#9a6b3a" stroke="#5b3a1a"/><path d="M-9 -8Q0 -4 9 -8M-10 0Q0 4 10 0M-8 8Q0 12 8 8" stroke="#5b3a1a" fill="none"/></g>`;
+for(let i=0;i<4;i++)o+=`<ellipse cx="${272+i*4}" cy="${203+i*5}" rx="4" ry="9" fill="#e8c547" stroke="#a88a1c"/>`;
+o+=`<g transform="translate(340 352)"><circle r="46" fill="var(--paper)" stroke="#5b3a1a" stroke-dasharray="4 3"/><path d="M-30 20Q-34 -10 0 -24Q34 -10 30 20Z" fill="#c08a52" stroke="#5b3a1a"/>`+[-12,12].map(x=>`<path d="M${x} -2Q${x-12} -16 ${x+4} -20Q${x+6} -8 ${x+2} -2Z" fill="#eadcae" stroke="#a89060"/><ellipse cx="${x}" cy="4" rx="5" ry="7" fill="#5a3a1a"/>`).join('')+`</g>`;
+return o+L([[199,352,150,380,'Кіндік тамыр'],[203,272,240,276,'Сүректі сабақ'],[262,186,300,170,'Қылқан жапырақ'],[110,266,76,276,'Аналық бүр'],[278,206,316,214,'Аталық бүр'],[330,347,330,300,'Ашық жатқан тұқым']])}},
+{n:'Жабықтұқымдылар',s:'Бұршақ / Алма ағашы',d:'Бұршақтың тамыр жүйесі жақсы дамыған, сабағы шөптесін, жапырағы тақталы. Гүлі бар; тұқым жеміс (қауыз) ішінде қорғалған.',
+g:()=>{let o=`<rect y="300" width="400" height="100" fill="#b98f5a" opacity=".35"/><path d="M170 300C168 340 176 360 175 388M172 318q-40 5 -70 30M172 330q-30 6 -50 36M174 322q40 4 64 26M174 336q26 6 40 30" stroke="#8a6a43" stroke-width="2.4" fill="none"/><path d="M170 300C165 250 185 200 170 150C160 110 175 80 190 60" stroke="#4caf50" stroke-width="5" fill="none"/><path d="M178 190Q210 190 234 197" stroke="#4caf50" stroke-width="3" fill="none"/>`+leaf(172,258,-25,1.3)+leaf(168,225,-155,1.2)+leaf(178,175,-30,1)+leaf(172,140,-150,.9);
+for(let k=0;k<5;k++)o+=`<ellipse transform="translate(195 52) rotate(${k*72})" cy="-14" rx="8" ry="14" fill="#f4a6c8" stroke="#c0668f"/>`;
+return o+`<circle cx="195" cy="52" r="5" fill="#f2c94c"/><path d="M232 196Q300 168 372 236Q300 236 232 196Z" fill="#a8dc86" stroke="#3f8a2f" stroke-width="2"/>`+[[266,200,9],[301,209,10],[336,221,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5aa13a" stroke="#2f6b22"/>`).join('')+L([[208,46,250,30,'Гүл (көбею мүшесі)'],[300,190,300,152,'Жеміс (бұршақ)'],[336,224,330,284,'Жеміс ішіндегі тұқым'],[205,160,250,118,'Тақталы жапырақ'],[168,282,128,290,'Шөптесін сабақ'],[150,345,135,378,'Дамыған тамыр жүйесі']])}}];
+let cur=0,z=1;const st=$('#st'),sv=st.firstElementChild;
+function show(i){cur=i;sv.innerHTML=S[i].g();$('#ds').innerHTML=`<b>${S[i].n} (${S[i].s}).</b> ${S[i].d}`;document.querySelectorAll('#tabs .b').forEach((b,j)=>b.setAttribute('aria-selected',j==i))}
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='b';b.role='tab';b.textContent=s.n;b.onclick=()=>show(i);$('#tabs').append(b)});
+[1,2,4].forEach(k=>{const b=document.createElement('button');b.className='b';b.textContent=k+'×';b.setAttribute('aria-pressed',k==1);b.onclick=()=>{z=k;sv.style.transform=`scale(${k})`;document.querySelectorAll('#zs .b').forEach(x=>x.setAttribute('aria-pressed',x==b))};$('#zs').append(b)});
+st.onpointermove=st.onpointerdown=e=>{const r=st.getBoundingClientRect();sv.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`};
+$('#lbt').onclick=e=>{const o=st.classList.toggle('on');e.target.setAttribute('aria-pressed',o)};
+$('#hd').innerHTML='<th>Белгілері</th>'+H.map(h=>`<th>${h}</th>`).join('');
+const PH='Таңдаңыз ▾';
+R.forEach(([n,a])=>{const A=a.split('|'),U=[...new Set(A)].sort(()=>Math.random()-.5),tr=document.createElement('tr');tr.innerHTML=`<th>${n}</th>`+A.map(x=>`<td><div class="c" data-a="${x}"><span>${PH}</span><select aria-label="${n}"><option value="">${PH}</option>${U.map(u=>`<option>${u}</option>`).join('')}</select></div></td>`).join('');$('#tb').append(tr)});
+document.querySelectorAll('.c select').forEach(s=>s.onchange=()=>{const c=s.parentNode;c.firstChild.textContent=s.value||PH;c.classList.remove('ok','bad')});
+$('#chk').onclick=()=>{let k=0;document.querySelectorAll('.c').forEach(c=>{const g=c.dataset.a===c.lastChild.value;k+=g;c.classList.toggle('ok',g);c.classList.toggle('bad',!g)});$('#res').textContent=`Дұрыс жауап: ${k} / 28 · Балл: ${(k*10/28).toFixed(1)} / 10`};
+$('#mb').onclick=()=>{const m=$('#mod'),o=m.style.display!='block';m.style.display=o?'block':'none';$('#mb').textContent=o?'Үлгі жауапты жасыру':'Үлгі жауапты көру'};
+show(0);
+</script></body></html>

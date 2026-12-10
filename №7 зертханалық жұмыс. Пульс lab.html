@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>№7 зертханалық жұмыс — Пульс</title>
+<meta name="claude:search" content="Interactive 3D virtual biology lab in Kazakh for Grade 8: a beating anatomical heart and a forearm with a glowing radial artery pulse wave. Students count pulse with a stopwatch sitting, standing and after 20 squats, fill a data table, see a bar chart, check results and write a conclusion. Similar to a heart rate and exercise simulation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f1f5f9;--cd:#fff;--tx:#17212b;--mu:#566475;--bd:#d3dce6;--in:#f5f8fb;--ac:#d6303f;--ok:#17803f;--bad:#c62828;--bar:#17212b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--cd:#17212b;--tx:#e6edf4;--mu:#9aa9b9;--bd:#2c3b4a;--in:#1f2c39;--ok:#45c779;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#0d141b;--cd:#17212b;--tx:#e6edf4;--mu:#9aa9b9;--bd:#2c3b4a;--in:#1f2c39;--ok:#45c779;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header,.app{max-width:1400px;margin:auto;padding:14px 16px 0}h1{margin:0 0 4px;font-size:1.35rem}header p{margin:0}.mu{color:var(--mu)}
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}.cd h3{margin:0 0 8px;font-size:1rem}
+#v{position:relative;height:clamp(300px,52vh,500px);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#25384f,#0a1018);margin-bottom:8px}
+#c{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#hd{position:absolute;left:10px;top:8px;color:#fff;font-size:13px;background:#0009;padding:4px 10px;border-radius:14px}#hd i{color:#ff4d5e;font-style:normal;display:inline-block}
+#sq{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;color:#fff;font-size:1.4rem;font-weight:700;background:#c62828d0;padding:4px 16px;border-radius:12px;white-space:nowrap}
+.tip{position:absolute;right:10px;bottom:6px;color:#fffa;font-size:11px;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;background:#000b;color:#ffe14d;padding:2px 8px;border-radius:9px;font-size:12px;white-space:nowrap;pointer-events:none;display:none}
+#ecg{width:100%;height:130px;display:block;border-radius:10px;margin-bottom:12px}
+button{font:inherit;padding:7px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--in);color:var(--tx);cursor:pointer}
+button:hover{border-color:var(--ac)}button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#sw{font:700 2rem ui-monospace,Menlo,Consolas,monospace;min-width:5.5ch}#rs{display:none;margin-top:6px}#rt{font-weight:600}
+table{width:100%;border-collapse:collapse;text-align:center}th,td{border:1px solid var(--bd);padding:6px;font-weight:600}th{background:var(--in)}
+td input{width:100%;max-width:110px;font:inherit;padding:6px;text-align:center;border-radius:8px;border:1px solid var(--bd);background:var(--cd);color:var(--tx)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);margin:8px 0}
+svg{width:100%;height:auto;display:block}.gl{stroke:var(--bd)}.ax{fill:var(--mu);font-size:10px}.vl{fill:var(--tx);font-size:12px;font-weight:700;text-anchor:middle}.cat{fill:var(--tx);font-size:10.5px;text-anchor:middle}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.sc{font-size:1.2rem;font-weight:700;margin:6px 0}ul{margin:4px 0;padding-left:18px;list-style:none}
+#sm{display:none;border-left:4px solid var(--ok);padding:6px 10px;background:var(--in);border-radius:6px}summary{cursor:pointer;font-weight:700}
+</style></head><body>
+<header><h1>№7 зертханалық жұмыс</h1><p><b>Дене шынықтыру жаттығуларының жүрек жұмысына әсерін зерттеу</b><br><span class="mu">Мақсаты: жүрек жиырылуының жиілігі мен дене жүктемесінің арасындағы өзара байланысты анықтау.</span></p></header>
+<main class="app">
+<section>
+<div id="v"><canvas id="c"></canvas><div id="hd"><i>♥</i> Күй: <span id="hs"></span></div><div id="sq"></div><div id="lb"></div><div class="tip">Тышқанмен сүйреп айналдырыңдар, дөңгелекшемен үлкейтіңдер</div></div>
+<canvas id="ecg"></canvas>
+<div class="cd"><h3>Дене күйін таңдаңдар</h3>
+<div class="row" id="sb"><button data-s="sit">Отырған кезде (Тыныш күй)</button><button data-s="stand">Тұрған кезде (1-2 мин кейін)</button><button data-s="squat">20 рет отырып-тұру жаттығуы</button></div>
+<div class="row"><button id="pt">Пульс нүктелерін көрсету</button><button id="sn">Дыбыс: қосулы</button><button id="zp">＋</button><button id="zm">－</button></div></div>
+<div class="cd"><h3>Секундомер</h3>
+<div class="row"><span id="sw">0:00.0</span><button id="b1">Бастау</button><button id="b2">Тоқтату</button><button id="b3">Қайта бастау</button></div>
+<div class="row" id="ml"><span class="mu">Жылдам есептеу:</span><button data-l="15" class="on">15 сек (×4)</button><button data-l="30">30 сек (×2)</button><button data-l="60">60 сек (×1)</button></div>
+<div id="rs"><div id="rt"></div><button id="wr" style="margin-top:6px"></button></div></div>
+</section>
+<section>
+<details class="cd" open><summary>Теориялық анықтама</summary>
+<p><b>Пульс</b> — сол жақ қарыншаның жиырылуы кезінде қанның қолқаға айдалуынан пайда болатын қолқа мен артерия қабырғаларының ырғақты тербелісі. Жүрек неғұрлым жиі жиырылса, пульс соғұрлым жиі болады.</p>
+<p>Пульсті сұқ және ортан терек саусақтардың ұшымен <b>білезіктен</b> (кәрі жілік артериясы), <b>мойыннан</b> (ұйқы артериясы) немесе <b>самайдан</b> (самай артериясы) тауып санайды. Ересек адамның тыныш күйдегі пульсі шамамен 60–80 соғу/мин.</p>
+<p><b>Жұмыс барысы:</b> 1) отырып, 2) 1–2 минуттан кейін тұрып, 3) 20 рет отырып-тұрғаннан кейін пульсті секундомермен санап, нәтижені кестеге жазыңдар.</p></details>
+<div class="cd"><h3>Лабораториялық жазба</h3>
+<table><tr><th colspan="3">1 минуттағы тамырдың соғу саны</th></tr>
+<tr><th colspan="2">Тыныш күйде</th><th rowspan="2">20 рет отырып, тұрғаннан кейін</th></tr>
+<tr><th>Отырған кезде</th><th>Тұрған кезде</th></tr>
+<tr><td><input id="i0" type="number" min="30" max="220" placeholder="соғу/мин"></td><td><input id="i1" type="number" min="30" max="220" placeholder="соғу/мин"></td><td><input id="i2" type="number" min="30" max="220" placeholder="соғу/мин"></td></tr></table></div>
+<div class="cd"><h3>Пульс диаграммасы (соғу/мин)</h3><svg id="ch" viewBox="0 0 360 195"></svg></div>
+<div class="cd"><button id="ck" class="on">Нәтижені тексеру</button><div id="res"></div></div>
+<div class="cd"><h3>Қорытынды</h3><p><b>Қорытынды жасаңдар: Жүректің жиырылу санының неліктен өзгергенін түсіндіріңдер.</b></p>
+<textarea rows="4" placeholder="Қорытындыңды осында жазыңдар..."></textarea><button id="sb2">Үлгі қорытындыны көру</button>
+<p id="sm">Дене жүктемесі кезінде жұмыс істеп тұрған бұлшықеттерге оттегі мен қоректік заттар көбірек қажет болады. Оларды қан тасымалдайды, сондықтан жүрек жиі әрі күштірек жиырылып, минутына көбірек қан айдайды — пульс жиілейді. Тұрғанда қанның бір бөлігі аяқ тамырларына жиналады, сондықтан жүрек отырған кездегіден сәл жиірек соғады. Демек, жүктеме неғұрлым көп болса, жүрек жиырылуының жиілігі соғұрлым жоғары болады.</p></div>
+</section></main>
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),E=Math.exp,g=(x,m,s)=>E(-(((x-m)/s)**2));
+/* ---- 3D қозғалтқыш: таза Canvas, сыртқы кітапханасыз ---- */
+const cv=$('#c'),X=cv.getContext('2d'),piv={x:.1,y:-.25},L=.85;let vw=1,vh=1,dpr=1,zm=1,fg=0,body=1,kq=0;
+const rs=()=>{dpr=Math.min(devicePixelRatio||1,2);vw=cv.clientWidth;vh=cv.clientHeight;cv.width=vw*dpr;cv.height=vh*dpr};new ResizeObserver(rs).observe($('#v'));rs();
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+function cr(P,n){const m=P.length-1,D=[];for(let i=0;i<=m*40;i++){const t=i/40,k=Math.min(Math.floor(t),m-1),s=t-k,a=P[Math.max(k-1,0)],b=P[k],c=P[k+1],d=P[Math.min(k+2,m)];D.push([0,1,2].map(j=>.5*(2*b[j]+(c[j]-a[j])*s+(2*a[j]-5*b[j]+4*c[j]-d[j])*s*s+(3*b[j]-a[j]-3*c[j]+d[j])*s**3)))}
+const Ls=[0];for(let i=1;i<D.length;i++)Ls[i]=Ls[i-1]+Math.hypot(...sub(D[i],D[i-1]));const o=[];let j=0;for(let i=0;i<=n;i++){const l=Ls[Ls.length-1]*i/n;while(j<D.length-2&&Ls[j+1]<l)j++;const f=(l-Ls[j])/(Ls[j+1]-Ls[j]||1);o.push([0,1,2].map(q=>D[j][q]+(D[j+1][q]-D[j][q])*f))}return o}
+const surf=(f,nu,nv,c,o)=>{const G=[],out=[];for(let i=0;i<=nu;i++){G[i]=[];for(let j=0;j<=nv;j++)G[i][j]=f(i/nu,j/nv,i,j)}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++)out.push({v:[...G[i][j],...G[i+1][j],...G[i+1][j+1],...G[i][j+1]],c,...o});return out};
+const sp=(c,p,s,o,tp,a=10,b=14)=>surf((u,v)=>{const r=Math.sin(Math.PI*u),y=Math.cos(Math.PI*u),f=tp?1+.85*Math.min(0,y):1,q=6.2832*v;return[r*Math.cos(q)*f*s[0]+p[0],y*s[1]+p[1],r*Math.sin(q)*f*s[2]+p[2]]},a,b,c,o);
+const ring=(p,u,w,r,s)=>Array.from({length:s+1},(_,j)=>{const q=6.2832*j/s,a=Math.cos(q)*r,b=Math.sin(q)*r;return[p[0]+u[0]*a+w[0]*b,p[1]+u[1]*a+w[1]*b,p[2]+u[2]*a+w[2]*b]});
+const tube=(pts,r,c,o,n=8,s=8)=>{const C=cr(pts,n),Rg=C.map((p,i)=>{const t=nrm(sub(C[Math.min(i+1,n)],C[Math.max(i-1,0)])),u=nrm(crs(t,[0,0,1]));return ring(p,u,crs(t,u),r,s)});return{C,P:surf((u,v,i,j)=>Rg[i][j],n,s,c,o)}};
+const pr=(a,b,r,c,o,s=6)=>{const t=nrm(sub(b,a)),u=nrm(crs(t,[1,0,0])),w=crs(t,u),Rg=[a,b].map(p=>ring(p,u,w,r,s));return surf((_u,_v,i,j)=>Rg[i][j],1,s,c,o)};
+/* геометрия */
+const A=[],add=a=>A.push(...a),hr=[181,42,53],bl=[61,99,201],sk=[232,185,154],NA=60;
+add(sp(hr,[.2,-.25,0],[.95,1.4,.9],{g:1},1,12,16));add(sp([196,66,76],[-.55,-.1,.5],[.7,1.1,.6],{g:1},1,12,16));
+add(sp([140,42,61],[-.75,.85,.15],[.5,.55,.5],{g:1},0,8,12));add(sp([154,47,68],[.6,.95,-.3],[.45,.5,.45],{g:1},0,8,12));
+add(tube([[.15,.9,0],[.15,1.6,.05],[.5,2,0]],.18,hr,{g:1}).P);add(tube([[-.3,.9,.3],[-.35,1.6,.3],[-.9,1.95,.2]],.17,bl,{g:1}).P);add(tube([[-.8,.8,0],[-.9,1.6,0],[-.9,2.2,0]],.15,bl,{g:1}).P);
+const ar=tube([[-3.5,2.2,0],[-3.1,2.7,0],[-2.2,2.6,0],[-1.5,1.6,0],[-.8,0,.1],[.3,-1.4,.25],[1.8,-1.55,.25],[4.4,-1.55,.25]],.1,[120,15,15],{u:1},NA,6),AC=ar.C;add(ar.P);
+add(surf((u,v)=>{const q=6.2832*v,r=.55-.19*u;return[.3+4.2*u,-1.6+r*Math.cos(q),r*Math.sin(q)]},12,14,sk,{a:.28}));add(sp(sk,[5,-1.6,.05],[.8,.22,.5],{a:.28},0,8,12));
+const bo={b:1,a:.38};add(surf((u,v)=>{const q=6.2832*v,r=1-.1*u;return[2.8+r*Math.cos(q),.6+1.1*u,-.8+.55*r*Math.sin(q)]},6,16,sk,bo));
+add(surf((u,v)=>{const q=6.2832*v,r=.23-.03*u;return[2.8+r*Math.cos(q),1.7+.45*u,-.8+r*Math.sin(q)]},3,10,sk,bo));add(sp(sk,[2.8,2.65,-.8],[.47,.6,.5],bo,0,10,14));
+const w0=AC[56],MK=[{p:[w0[0],w0[1]+.14,w0[2]+.12],t:'Білезік (кәрі жілік артериясы)',w:1},{p:[3.03,1.97,-.68],t:'Мойын (ұйқы артериясы)'},{p:[3.26,2.75,-.64],t:'Самай (самай артериясы)'}];
+function mkFig(k){const a=1.15*k,hy=2*L*Math.cos(a),o={g:2},bc=[47,125,225],q=[],kn=[hy-L*Math.cos(a),L*Math.sin(a)];
+for(const x of[-.2,.2]){q.push(...pr([x,hy,0],[x,kn[0],kn[1]],.13,bc,o),...pr([x,kn[0],kn[1]],[x,0,0],.1,bc,o));const f=1.5*k,s=[x*2.2,hy+1.05,0];q.push(...pr(s,[s[0],s[1]-.8*Math.cos(f),.8*Math.sin(f)],.08,sk,o))}
+return q.concat(pr([0,hy,0],[0,hy+1.1,0],.38,bc,o,8),sp(sk,[0,hy+1.45,0],[.28,.28,.28],o,0,6,8))}
+/* көрсету: проекция, жарық, тереңдік бойынша сұрыптау */
+function render(th){X.setTransform(dpr,0,0,dpr,0,0);X.clearRect(0,0,vw,vh);
+const sy=Math.sin(piv.y),cy=Math.cos(piv.y),sx=Math.sin(piv.x),cx=Math.cos(piv.x),ppu=Math.min(vh/8.4,vw/11.5)*zm,hs=[1-.08*th,1-.05*th,1-.08*th],ch=Math.cos(.4),sh=Math.sin(.4);
+const tf=(x,y,z,g)=>{if(g==1){x*=hs[0];y*=hs[1];z*=hs[2];const t=x*ch-y*sh;y=x*sh+y*ch;x=t-4;y-=.1}else if(g==2)y-=2.2;else{x-=.8;y-=.3}
+const a=x*cy+z*sy,b=-x*sy+z*cy,e=y*cx-b*sx,d=y*sx+b*cx,s=ppu*14/(14-d);return[vw/2+a*s,vh/2-e*s,a,e,d]};
+const pol=[],ps=q=>{if(q.b&&!pts)return;const v=q.v,p=[];let zs=0;for(let i=0;i<12;i+=3){const r=tf(v[i],v[i+1],v[i+2],q.g);p.push(r);zs+=r[4]}
+let I=1;if(!q.u){const n=crs(sub(p[1].slice(2),p[0].slice(2)),sub(p[2].slice(2),p[0].slice(2))),l=Math.hypot(...n);I=l?.3+.7*Math.abs((n[0]*.35+n[1]*.55+n[2]*.76)/l):.6}
+const e=q.g==1?th*45:0;pol.push({p,z:zs,c:`rgb(${q.c.map(k=>Math.min(255,k*I+e|0))})`,a:q.a||1})};
+if(body)A.forEach(ps);if(fg)mkFig(kq).forEach(ps);pol.sort((a,b)=>a.z-b.z);
+for(const o of pol){X.beginPath();o.p.forEach((r,i)=>i?X.lineTo(r[0],r[1]):X.moveTo(r[0],r[1]));X.closePath();X.fillStyle=o.c;if(o.a<1){X.globalAlpha=o.a;X.fill();X.globalAlpha=1}else{X.fill();X.strokeStyle=o.c;X.lineWidth=.7;X.stroke()}}
+if(!body)return;X.globalCompositeOperation='lighter';
+for(const w of waves){const u=(now-w)*SP;if(u<0||u>1)continue;const r=tf(...AC[Math.min(NA,Math.round(u*NA))],0),rad=ppu*.6,gr=X.createRadialGradient(r[0],r[1],0,r[0],r[1],rad);gr.addColorStop(0,'rgba(255,210,90,.85)');gr.addColorStop(1,'rgba(255,60,30,0)');X.fillStyle=gr;X.fillRect(r[0]-rad,r[1]-rad,2*rad,2*rad)}
+X.globalCompositeOperation='source-over';
+if(pts)MK.forEach(m=>{const r=tf(...m.p,0),I=m.w?inten(.93):th;X.fillStyle='#ffe14d';X.beginPath();X.arc(r[0],r[1],ppu*.11*(1+.9*I),0,6.2832);X.fill();X.font='12px system-ui,sans-serif';const w=X.measureText(m.t).width+14,lx=Math.max(w/2+4,Math.min(vw-w/2-4,r[0])),ly=r[1]-ppu*.3;X.fillStyle='rgba(0,0,0,.75)';X.fillRect(lx-w/2,ly-9,w,19);X.fillStyle='#ffe14d';X.textAlign='center';X.fillText(m.t,lx,ly+4);X.textAlign='start'})}
+/* басқару */
+const P2=new Map();let pd=0;const zoom=f=>zm=Math.min(1.8,Math.max(.5,zm*f));
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P2.set(e.pointerId,e)};
+cv.onpointermove=e=>{const o=P2.get(e.pointerId);if(!o)return;if(P2.size==1){piv.y+=(e.clientX-o.clientX)*.008;piv.x=Math.max(-.9,Math.min(.9,piv.x+(e.clientY-o.clientY)*.006))}
+P2.set(e.pointerId,e);if(P2.size==2){const[a,b]=[...P2.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pd)zoom(d/pd);pd=d}};
+cv.onpointerup=cv.onpointercancel=e=>{P2.delete(e.pointerId);pd=0};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?.92:1.08)},{passive:false});
+$('#zp').onclick=()=>zoom(1.18);$('#zm').onclick=()=>zoom(.85);
+/* дыбыс */
+let ac,snd=true;addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.state=='suspended'&&ac.resume()}catch(e){}});
+const tone=(f,t,d,v)=>{const o=ac.createOscillator(),k=ac.createGain();o.type='triangle';o.frequency.value=f;k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(k).connect(ac.destination);o.start(t);o.stop(t+d)};
+$('#sn').onclick=e=>{snd=!snd;e.target.textContent='Дыбыс: '+(snd?'қосулы':'өшірулі')};
+/* физиология */
+const base={sit:R(70,75),stand:R(80,85)},peak=R(126,139),LB={sit:'Отырған кезде (тыныш күй)',stand:'Тұрған кезде',squat:'20 рет отырып-тұрғаннан кейін'};
+let st='sit',bpm=base.sit,tgt=bpm,now=0,last=-9,iv=.8,dT=.3,rec=0,rt=0,waves=[],pts=false;const sq={on:0,t:0},SP=1.4,D2=20*.55;
+function beat(){last=now;iv=60/(bpm+R(-1.2,1.2));dT=Math.min(.32,iv*.42);waves.push(now);if(sw.run)sw.n++;if(ac&&snd){const t=ac.currentTime;tone(120,t,.14,.6);tone(90,t+dT,.11,.45)}}
+const inten=u=>{let s=0;for(const w of waves){const d=(u-(now-w)*SP)/.07;s+=E(-d*d)}return Math.min(s,1)};
+function setState(s){sq.on=0;rec=0;fg=0;body=1;kq=0;$('#sq').style.display='none';st=s;swReset();
+document.querySelectorAll('#sb button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));$('#hs').textContent=LB[s];tgt=base[s]||base.stand;if(s=='squat'){sq.on=1;sq.t=0;fg=1;body=0;$('#sq').style.display='block'}}
+$('#sb').onclick=e=>e.target.dataset.s&&setState(e.target.dataset.s);
+$('#pt').onclick=e=>{pts=!pts;e.target.classList.toggle('on',pts)};
+/* секундомер */
+const sw={run:0,e:0,n:0,lim:15,st:'sit',v:0},IX={sit:0,stand:1,squat:2},fmt=e=>Math.floor(e/60)+':'+(e%60).toFixed(1).padStart(4,'0');
+function swReset(){sw.run=0;sw.e=0;sw.n=0;$('#rs').style.display='none'}
+function swRes(){if(sw.e<1)return;const full=sw.e>=sw.lim,k=60/sw.lim;sw.v=Math.round(full?sw.n*k:sw.n*60/sw.e);sw.st=st;
+$('#rt').textContent=`Соғу саны: ${sw.n} (${full?sw.lim:sw.e.toFixed(1)} сек) → `+(full?`${sw.n} × ${k} = `:'≈ ')+sw.v+' соғу/мин';$('#wr').textContent=`«${LB[st]}» ұяшығына жазу`;$('#rs').style.display='block'}
+$('#b1').onclick=()=>{if(sw.e>=sw.lim)swReset();sw.run=1;$('#rs').style.display='none'};$('#b2').onclick=()=>{if(sw.run){sw.run=0;swRes()}};$('#b3').onclick=swReset;
+$('#ml').onclick=e=>{const l=e.target.dataset.l;if(!l)return;sw.lim=+l;swReset();document.querySelectorAll('#ml button').forEach(b=>b.classList.toggle('on',b==e.target))};
+$('#wr').onclick=()=>{inp[IX[sw.st]].value=sw.v;chart()};
+/* ЭКГ және пульс толқыны */
+const ec=$('#ecg'),x=ec.getContext('2d'),Hs=[];
+const ecg=(t,i)=>g(t,0,.02)-.22*g(t,.045,.02)+.3*g(t,.12+i*.25,.06)+.15*g(t,i-.17,.03)-.12*g(t,i-.03,.012),pf=t=>g(t,.3,.07)+.35*g(t,.52,.09),ppg=(t,i)=>pf(t)+pf(t+i);
+function drawE(tb){const d=devicePixelRatio||1,w=ec.clientWidth,h=ec.clientHeight,sp=110;if(ec.width!=Math.round(w*d)){ec.width=Math.round(w*d);ec.height=Math.round(h*d)}
+x.setTransform(d,0,0,d,0,0);x.fillStyle='#06130d';x.fillRect(0,0,w,h);x.strokeStyle='#12301f';x.lineWidth=1;x.beginPath();for(let i=0;i<w;i+=20){x.moveTo(i,0);x.lineTo(i,h)}for(let i=0;i<h;i+=20){x.moveTo(0,i);x.lineTo(w,i)}x.stroke();
+Hs.push([now,ecg(tb,iv),ppg(tb,iv)]);while(Hs[0][0]<now-w/sp)Hs.shift();
+[[1,'#3dff8a',0,.8,.65],[2,'#ff8a65',h/2,.9,.7]].forEach(([k,c,top,a,b])=>{x.strokeStyle=c;x.lineWidth=2;x.beginPath();Hs.forEach((p,i)=>{const X=w-(now-p[0])*sp,Y=top+h/2*(a-p[k]*b);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()});
+x.fillStyle='#8fd9a8';x.font='11px system-ui';x.fillText('ЭКГ',6,13);x.fillText('Пульс толқыны',6,h/2+13)}
+/* диаграмма */
+const inp=[0,1,2].map(i=>$('#i'+i)),CL=['#2f9e6e','#e0a31b','#d6303f'],CN=['Отырған','Тұрған','Жаттығудан кейін'];
+function chart(){const v=inp.map(i=>+i.value||0),mx=Math.max(160,...v);let s='<text x="4" y="10" class="ax">соғу/мин</text>';
+for(let y=0;y<=mx;y+=40){const Y=170-y/mx*150;s+=`<line x1="40" x2="350" y1="${Y}" y2="${Y}" class="gl"/><text x="34" y="${Y+3}" text-anchor="end" class="ax">${y}</text>`}
+v.forEach((n,i)=>{const h=n/mx*150,X=70+i*105;s+=`<rect x="${X}" y="${170-h}" width="64" height="${h}" rx="4" fill="${CL[i]}"/>`+(n?`<text x="${X+32}" y="${165-h}" class="vl">${n}</text>`:'')+`<text x="${X+32}" y="186" class="cat">${CN[i]}</text>`});$('#ch').innerHTML=s}
+inp.forEach(i=>i.oninput=chart);chart();
+$('#ck').onclick=()=>{const v=inp.map(i=>parseFloat(i.value)),o=$('#res');if(v.some(isNaN)){o.innerHTML='<p class="bad">Алдымен кестедегі барлық үш ұяшықты толтырыңдар.</p>';return}
+const[a,b,c]=v,t=[[a>=55&&a<=100,'Отырған кездегі пульс қалыпты шекте (55–100 соғу/мин)'],[b>=60&&b<=110,'Тұрған кездегі пульс қалыпты шекте (60–110 соғу/мин)'],[c>=90&&c<=170,'Жаттығудан кейінгі пульс қалыпты шекте (90–170 соғу/мин)'],[a<b,'Отырған кездегі пульс < тұрған кездегі пульс'],[b<c,'Тұрған кездегі пульс < жаттығудан кейінгі пульс']],s=t.filter(q=>q[0]).length*2;
+o.innerHTML=`<p class="sc">Ұпай: ${s} / 10</p><ul>`+t.map(q=>`<li class="${q[0]?'ok':'bad'}">${q[0]?'✓':'✗'} ${q[1]}</li>`).join('')+'</ul><p>'+(s==10?'Тамаша! Өлшеулерің биологиялық заңдылыққа сәйкес: жүктеме артқан сайын пульс жиілейді.':'Өлшеуді қайталап, секундомермен пульсті мұқият санаңдар.')+'</p>'};
+$('#sb2').onclick=()=>{const m=$('#sm');m.style.display=m.style.display=='block'?'none':'block'};
+/* негізгі цикл */
+const hi=$('#hd i'),sqe=$('#sq');let pt=performance.now();
+function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-pt)/1000,.1);pt=t;now+=dt;
+if(sq.on){sq.t+=dt;kq=(1-Math.cos(sq.t/.55*6.2832))/2;sqe.textContent='Отырып-тұру: '+Math.min(20,Math.floor(sq.t/.55)+1)+' / 20';tgt=base.stand+(peak-base.stand)*Math.min(1,sq.t/D2);
+if(sq.t>=D2){sq.on=0;rec=1;rt=0;fg=0;body=1;kq=0;sqe.style.display='none'}}
+else if(rec){rt+=dt;tgt=base.stand+(peak-base.stand)*E(-rt/55)}
+bpm+=(tgt-bpm)*Math.min(1,dt*2.5);if(now-last>=iv)beat();
+const tb=now-last,th=g(tb,.06,.06)+.55*g(tb,dT+.06,.05);hi.style.transform=`scale(${1+.5*th})`;
+waves=waves.filter(w=>(now-w)*SP<1.3);
+for(let i=0;i<NA;i++){const I=inten(i/NA),c=[115+140*I,13+190*I,13+65*I];for(let j=0;j<6;j++)ar.P[i*6+j].c=c}
+if(sw.run){sw.e+=dt;if(sw.e>=sw.lim){sw.e=sw.lim;sw.run=0;swRes()}}$('#sw').textContent=fmt(sw.e);
+render(th);drawE(tb)}
+setState('sit');requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>№2 зертханалық жұмыс. Жануарлардың ұлпаларын жіктеу</title>
+<meta name="claude:search" content="8-сынып биологиясына арналған виртуалды зертхана: микроскоп арқылы эпителий, бұлшық ет, жүйке және дәнекер ұлпаларының микропрепараттарын қарау, дәптерге сурет үлгісі, салыстыру кестесі. Virtual microscope histology lab, animal tissues, H&E stain.">
+<style>
+:root{--bg:#f3f4f9;--fg:#1c2233;--cd:#fff;--bd:#d2d7e3;--ac:#6a3d9a;--ok:#d4f1db;--no:#fcdcdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13151b;--fg:#e8eaf1;--cd:#1d212a;--bd:#343a49;--ac:#b794f0;--ok:#1d4d2d;--no:#5a2424}}
+:root[data-theme=dark]{--bg:#13151b;--fg:#e8eaf1;--cd:#1d212a;--bd:#343a49;--ac:#b794f0;--ok:#1d4d2d;--no:#5a2424}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,"Times New Roman",serif}
+header{max-width:1500px;margin:auto;padding:16px}h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0}
+main{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:16px;padding:0 16px 28px;max-width:1500px;margin:auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+section{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;min-width:0}
+button,select,textarea{font:inherit;color:var(--fg);background:var(--cd);border:1px solid var(--bd);border-radius:8px}
+button{padding:6px 12px;cursor:pointer}button:hover,button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#mic{width:100%;display:block;touch-action:none;cursor:grab}
+label{display:flex;gap:10px;align-items:center;margin:6px 0}label span{min-width:130px}input[type=range]{flex:1;accent-color:var(--ac)}
+.tw{overflow-x:auto}table{border-collapse:collapse;min-width:780px;width:100%}
+th,td{border:1px solid var(--bd);padding:5px;vertical-align:top;font-size:12px;text-align:left}th{background:var(--bg)}
+select{width:100%;font-size:12px;padding:3px}small{display:block;font-size:11px;margin-top:3px}
+td.ok{background:var(--ok)}td.no{background:var(--no)}
+textarea{width:100%;min-height:110px;padding:8px}
+#skb svg{width:100%;max-width:420px;display:block;margin:auto;border:1px solid var(--bd)}
+#rs{font-weight:bold}
+</style></head><body>
+<header><h1>№2 зертханалық жұмыс. Жануарлардың ұлпаларын жіктеу</h1>
+<p>Мақсаты: дайын микропрепараттарды микроскоп арқылы қарап, ұлпалардың құрылысымен танысу.</p></header>
+<main>
+<section><h2>Виртуалды микроскоп</h2>
+<div class="row" id="tb"></div>
+<svg id="mic" viewBox="0 0 600 600"><defs><clipPath id="vp"><circle cx="300" cy="300" r="270"/></clipPath>
+<filter id="fl" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600"><feGaussianBlur id="gb" stdDeviation="4"/><feComponentTransfer id="ct"><feFuncR type="linear" slope="1"/><feFuncG type="linear" slope="1"/><feFuncB type="linear" slope="1"/></feComponentTransfer></filter>
+<radialGradient id="vg"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs>
+<circle cx="300" cy="300" r="298" fill="#2b2e35"/><circle cx="300" cy="300" r="281" fill="#000" stroke="#8b929d" stroke-width="10"/>
+<g clip-path="url(#vp)"><g filter="url(#fl)"><g id="zm"><g id="sl"></g></g></g><circle cx="300" cy="300" r="270" fill="url(#vg)"/></g><g id="lb"></g></svg>
+<p id="cap"><b></b></p><p id="inf"></p>
+<div class="row" id="zb"><button data-z="40">40x</button><button data-z="100">100x</button><button data-z="400">400x</button></div>
+<label><span>Фокус (айқындық)</span><input id="fo" type="range" min="0" max="100" value="20"></label>
+<label><span>Жарықтандыру</span><input id="br" type="range" min="30" max="100" value="70"></label>
+<button id="lt">Құрылымдық бөліктерді көрсету</button>
+<p><small>Нұсқау: алдымен фокусты дәлдеңіз, содан кейін препаратты тінтуірмен жылжытып қараңыз.</small></p></section>
+<section><h2>Зертханалық дәптер</h2>
+<button id="sb">Дәптерге сурет салу үлгісі</button>
+<div id="sk" hidden><p><b id="skt"></b></p><div id="skb"></div><p><small>Көру аймағын дәптерге шеңбер ішінде сызып, бөліктерін белгілеңіз.</small></p></div>
+<h2 style="margin-top:14px">Салыстыру кестесі</h2>
+<div class="tw"><table id="tbl"></table></div>
+<div class="row"><button id="ck">Тексеру</button><button id="rt">Тазалау</button></div><p id="rs"></p>
+<h2 style="margin-top:14px">Қорытынды</h2>
+<p>Қорытынды: Ұлпалардың әрбір типінің ерекшелігіне сипаттама беріңдер. Дәптерге «ұлпа» түсінігіне анықтама жазыңдар.</p>
+<textarea placeholder="Жауабыңызды осы жерге жазыңыз..."></textarea>
+<div class="row"><button id="ex">Үлгі жауапты көру</button></div>
+<div id="ans" hidden><p><b>Үлгі жауап.</b> Ұлпа – шығу тегі, құрылысы және атқаратын қызметі ұқсас жасушалар мен жасушааралық заттың жиынтығы.</p><ul>
+<li><b>Эпителий ұлпасы:</b> жасушалары бір-біріне тығыз орналасқан, жасушааралық заты өте аз; дененің сыртын, мүшелердің қуысын жауып қорғайды, бездерде зат бөледі.</li>
+<li><b>Бұлшық ет ұлпасы:</b> ұзынша көп ядролы талшықтардан тұрады, көлденең жолақтары анық; жиырылу арқылы қозғалысты қамтамасыз етеді.</li>
+<li><b>Жүйке ұлпасы:</b> жұлдызша тәрізді өсінділі нейрондар мен нейроглиядан тұрады; тітіркенуді қабылдап, жүйке импульсін өткізеді.</li>
+<li><b>Дәнекер ұлпасы:</b> жасушалары бір-бірінен алшақ, жасушааралық заты мол; тірек, қорғаныс және тасымалдау (қан) қызметін атқарады.</li></ul></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);let rs=1;const rnd=()=>(rs=rs*16807%2147483647)/2147483647;
+const CP={cy:'#eeaccb',st:'#8e3f78',nu:'#4a2078',sf:'#7a3f96',dd:'#7a3f96',nl:'#d9b8e6',lt:'#f5d3e5',fb:'#b98bb5',rd:'#e58a9c',dw:5};
+const BW={bw:1,cy:'#fff',st:'#000',nu:'#999',sf:'#fff',dd:'#000',nl:'#fff',lt:'#fff',fb:'#000',rd:'#fff',dw:2};
+const nr=(P,x,y,A)=>{let s='';A.forEach((a,i)=>{a*=Math.PI/180;const c=Math.cos(a),n=Math.sin(a),L=60+i%3*10,x1=x+28*c,y1=y+28*n,x2=x+(28+L)*c,y2=y+(28+L)*n;
+s+=`<path d="M${x1} ${y1}Q${(x1+x2)/2-14*n} ${(y1+y2)/2+14*c} ${x2} ${y2}l${18*Math.cos(a+.5)} ${18*Math.sin(a+.5)}M${x2} ${y2}l${18*Math.cos(a-.5)} ${18*Math.sin(a-.5)}" stroke="${P.dd}" stroke-width="${P.dw}" fill="none" stroke-linecap="round"/>`});
+return s+`<ellipse cx="${x}" cy="${y}" rx="30" ry="26" fill="${P.sf}" stroke="${P.st}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="11" fill="${P.nl}" stroke="${P.st}"/><circle cx="${x}" cy="${y}" r="3" fill="${P.nu}"/>`};
+const S=[
+{n:'Эпителий ұлпасы',bg:'#fdf3f8',i:'Жабын ұлпа: жасушалары бір-біріне тығыз орналасқан, жасушааралық зат өте аз, ядролары қою күлгін. Төменде базальды мембрана көрінеді.',
+d:(P,b)=>{rs=11;let s=`<rect width="600" height="600" fill="${b}"/><rect y="380" width="600" height="220" fill="${P.lt}"/>`;
+[[176,28,66,22,5],[206,50,54,11,14],[258,54,50,11,16],[314,60,46,9,20]].forEach(([y,h,w,rx,ry],j)=>{for(let x=-w*(j%2)/2-w;x<600;x+=w)s+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="${h-2}" rx="7" fill="${P.cy}" stroke="${P.st}" stroke-width="1.6"/><ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${rx}" ry="${ry}" fill="${P.nu}"/>`});
+s+=`<path d="M0 376Q75 369 150 376T300 376T450 376T600 376" stroke="${P.st}" stroke-width="5" fill="none"/>`;
+if(!P.bw)for(let i=0;i<14;i++)s+=`<path d="M${rnd()*500} ${400+rnd()*190}q40-14 90 0t90 0" stroke="${P.fb}" fill="none"/>`;
+for(let i=0;i<5;i++)s+=`<ellipse cx="${60+i*115+rnd()*30}" cy="${440+rnd()*120}" rx="14" ry="5" fill="${P.nu}"/>`;return s},
+c:[[322,344,'ядро',70,-75],[305,364,'цитоплазма',-95,25],[322,372,'жасуша мембранасы',60,50],[345,350,'жасушааралық зат (аз)',90,-30],[150,376,'базальды мембрана',30,40]]},
+{n:'Бұлшық ет ұлпасы',bg:'#f6dde8',i:'Көлденең жолақты бұлшық ет: ұзын көп ядролы талшықтар, көлденең жолақтары анық, ядролары талшықтың шетінде орналасқан.',
+d:(P,b)=>{rs=5;const id='sp'+(P.bw||0);let s=`<defs><pattern id="${id}" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="${P.st}" opacity="${P.bw?.7:.4}"/></pattern></defs><rect width="600" height="600" fill="${b}"/>`;
+for(let k=0;k<9;k++){const y=30+k*68;s+=`<rect x="-5" y="${y}" width="610" height="58" rx="6" fill="${P.rd}" stroke="${P.st}" stroke-width="2"/><rect x="-5" y="${y}" width="610" height="58" fill="url(#${id})"/>`;
+for(let i=1;i<6;i++)s+=`<path d="M0 ${y+i*10}H600" stroke="${P.st}" opacity=".35"/>`;
+for(let n=0;n<3;n++)s+=`<ellipse cx="${(k*97+n*190)%540+30}" cy="${n%2?y+53:y+5}" rx="12" ry="5" fill="${P.nu}"/>`}return s},
+c:[[321,239,'ядро (шеткі)',50,-60],[200,234,'жасуша мембранасы',-40,-45],[150,265,'көлденең жолақ',-20,60],[420,254,'миофибрилла',70,-70],[90,280,'цитоплазма',50,55],[480,297,'жасушааралық зат (аз)',-20,60]]},
+{n:'Жүйке ұлпасы',bg:'#ead5e8',i:'Жұлдызша тәрізді нейрондар өсінділері арқылы түйіседі (синапс); нейрондар арасында ұсақ нейроглия жасушалары орналасқан.',
+d:(P,b)=>{rs=7;let s=`<rect width="600" height="600" fill="${b}"/>`;
+if(!P.bw)for(let i=0;i<70;i++)s+=`<path d="M${rnd()*600} ${rnd()*600}q${rnd()*30-15} ${rnd()*30-15} ${rnd()*40-20} ${rnd()*40-20}" stroke="${P.fb}" opacity=".4" fill="none"/>`;
+s+=`<path d="M165 212C200 320 230 380 276 414M442 222C430 320 380 380 326 414M178 183C250 120 340 130 421 194M300 456C300 520 330 560 350 610" stroke="${P.dd}" stroke-width="${P.dw*.7}" fill="none" stroke-linecap="round"/>`;
+[[150,190,[180,225,270,135,300]],[450,200,[0,-45,-100,50,-150]],[300,430,[170,200,350,10,60,120]]].forEach(([x,y,A])=>s+=nr(P,x,y,A));
+[[276,414],[326,414],[421,194]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="6" fill="${P.sf}" stroke="${P.st}" stroke-width="2"/>`);
+[[230,260],[330,300],[95,300],[520,120],[545,300],[200,520],[420,500],[370,170],[60,90],[250,60],[480,420],[120,430],[126,214],[472,224],[272,456],[400,300]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="6" fill="${P.nu}" stroke="${P.st}"/>`);return s},
+c:[[300,430,'ядро',-90,50],[316,444,'цитоплазма',70,30],[330,430,'жасуша мембранасы',90,-5],[276,414,'синапс',-80,-20],[216,341,'аксон',-70,10],[135,200,'нейрон',-20,-60],[92,183,'дендрит',-10,55],[230,260,'нейроглия',60,-50]]},
+{n:'Дәнекер ұлпасы',bg:'#dcb5d6',i:'Шеміршек – дәнекер ұлпаның бір түрі: жасушалары бір-бірінен алшақ, мол жасушааралық зат пен талшықтарда бос орналасқан.',
+d:(P,b)=>{rs=3;let s=`<rect width="600" height="600" fill="${b}"/>`;
+if(!P.bw)for(let i=0;i<60;i++)s+=`<path d="M${rnd()*600} ${rnd()*600}q30 ${rnd()*20-10} 60 0t60 0" stroke="${P.fb}" opacity=".45" fill="none"/>`;
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){const n=(i+j)%2+1,x=60+i*120+(i*37+j*91)%41-20,y=60+j*120+(i*53+j*29)%41-20;
+s+=`<ellipse cx="${x}" cy="${y}" rx="${n*17+9}" ry="21" fill="${P.lt}" stroke="${P.st}"/>`;
+for(let k=0;k<n;k++){const cx=x+(n-1)*(k?12:-12);s+=`<ellipse cx="${cx}" cy="${y}" rx="${19-(n-1)*3}" ry="14" fill="${P.cy}" stroke="${P.st}"/><ellipse cx="${cx}" cy="${y}" rx="7" ry="6" fill="${P.nu}"/>`}}return s},
+c:[[290,280,'ядро',60,-60],[280,288,'цитоплазма',-80,40],[290,266,'жасуша мембранасы',-60,-50],[350,330,'жасушааралық зат',-90,60]]}];
+const lab=(X,Y,t,dx,dy)=>{const w=t.length*6.8+12,a=dx<0,x=X+dx;return `<path d="M${X} ${Y}L${x} ${Y+dy}" stroke="#111" stroke-width="1.2"/><circle cx="${X}" cy="${Y}" r="3" fill="#fff" stroke="#111"/><rect x="${a?x-w:x}" y="${Y+dy-10}" width="${w}" height="20" rx="4" fill="#fff" stroke="#111"/><text x="${a?x-6:x+6}" y="${Y+dy+4}" text-anchor="${a?'end':'start'}" font-size="12" font-family="sans-serif" fill="#111">${t}</text>`};
+const Z={40:1,100:2.4,400:5};let cur=0,zl=40,z=1,px=0,py=0,L=0;
+function up(){const f=$('fo').value,b=$('br').value/70;$('gb').setAttribute('stdDeviation',Math.abs(f-62)*.11);
+[...$('ct').children].forEach(n=>n.setAttribute('slope',b));
+$('zm').setAttribute('transform',`translate(${300+px} ${300+py}) scale(${z}) translate(-300 -300)`);
+$('lb').innerHTML=L?S[cur].c.map(([x,y,t,a,d])=>{const X=300+(x-300)*z+px,Y=300+(y-300)*z+py;return Math.hypot(X-300,Y-300)<265?lab(X,Y,t,a,d):''}).join(''):''}
+function sk(){const T=S[cur];$('skt').textContent=T.n;$('skb').innerHTML=`<svg viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><clipPath id="skc"><circle cx="300" cy="300" r="270"/></clipPath><g clip-path="url(#skc)">${T.d(BW,'#fff')}</g><circle cx="300" cy="300" r="270" fill="none" stroke="#000" stroke-width="3"/>${T.c.map(([x,y,t,a,d])=>lab(x,y,t,a,d)).join('')}</svg>`}
+function draw(){const T=S[cur];$('sl').innerHTML=T.d(CP,T.bg);[...$('tb').children].forEach((b,i)=>b.classList.toggle('on',i==cur));[...$('zb').children].forEach(b=>b.classList.toggle('on',b.dataset.z==zl));
+$('cap').innerHTML=`<b>${T.n}</b>. Бояу: гематоксилин-эозин. Үлкейту: ${zl}x.`;$('inf').textContent=T.i;if(!$('sk').hidden)sk();up()}
+$('tb').innerHTML=S.map((t,i)=>`<button data-i="${i}">${t.n}</button>`).join('');
+$('tb').onclick=e=>{const i=e.target.dataset.i;if(i!=null){cur=+i;px=py=0;draw()}};
+$('zb').onclick=e=>{const k=e.target.dataset.z;if(k){zl=+k;z=Z[k];px=py=0;draw()}};
+$('fo').oninput=$('br').oninput=up;
+$('lt').onclick=()=>{L=!L;$('lt').classList.toggle('on',!!L);up()};
+$('sb').onclick=()=>{$('sk').hidden=!$('sk').hidden;if(!$('sk').hidden)sk()};
+let dr;const M=$('mic');M.onpointerdown=e=>{dr=[e.clientX,e.clientY,px,py];M.setPointerCapture(e.pointerId)};
+M.onpointermove=e=>{if(!dr)return;const k=600/M.getBoundingClientRect().width,m=(z-1)*270,c=v=>Math.max(-m,Math.min(m,v));px=c(dr[2]+(e.clientX-dr[0])*k);py=c(dr[3]+(e.clientY-dr[1])*k);up()};
+M.onpointerup=M.onpointercancel=()=>dr=0;
+const H=['Эпителий','Бұлшық ет','Жүйке','Дәнекер'],R=[
+['Орналасқан жері',['Тері жабыны, ішкі мүшелер қуысы','Қаңқа бұлшық еттері, жүрек, ішкі мүшелер','Ми, жұлын, жүйке түйіндері','Қан, сүйек, шеміршек, май қабаты']],
+['Ұлпа тип тармағы',['Жалпақ, текше, кірпікшелі, безді','Көлденең жолақты, бірыңғай салалы, жүрек','Орталық және шеткі жүйке ұлпасы','Сұйық, қатты, талшықты дәнекер ұлпа']],
+['Жасуша пішіні',['Жалпақ, текше, цилиндр тәрізді','Ұзынша, талшық, ұршық тәрізді','Жұлдызша тәрізді, өсінділі','Дөңгелек, сопақша, өсінділі']],
+['Негізгі және қосымша ұлпалар',['Негізгі эпителий жасушалары, безді жасушалар','Бұлшық ет талшықтары (миоциттер)','Негізгі (нейрон) және қосымша (нейроглия)','Негізгі жасушалар және жасушааралық зат']],
+['Жасушалар қалай орналасқан?',['Бір-біріне өте тығыз, қабаттасып','Шоғырланып, параллель талшық түрінде','Өсінділері арқылы түйісіп, нейроглиямен қоршалып','Бір-бірінен алшақ, жасушааралық затта бос орналасқан']],
+['Жасуша бояуының ерекшеліктері',['Ядросы қою күлгін, цитоплазмасы ашық қызғылт','Қызыл-қызғылт талшықтар, көлденең жолақтары мен шеткі ядролары анық','Нейрон денесі мен өсінділері қою боялған, серіктес жасушалар ұсақ','Жасуша ядролары қою, ал жасушааралық зат пен талшықтар ашық боялған']]];
+$('tbl').innerHTML=`<tr><th>Белгі${H.map(h=>`<th>${h}`).join('')}`+R.map(([l,o],r)=>`<tr><th>${r+1}. ${l}`+[0,1,2,3].map(c=>`<td><select data-c="${c}"><option value="">— таңдаңыз —`+[0,1,2,3].sort(()=>Math.random()-.5).map(k=>`<option value="${k}">${o[k]}`).join('')+`</select><small></small>`).join('')).join('');
+const SE=()=>document.querySelectorAll('#tbl select');
+$('tbl').onchange=e=>{const s=e.target;s.parentNode.className='';s.nextSibling.textContent=s.value?s.options[s.selectedIndex].text:''};
+$('ck').onclick=()=>{let n=0;SE().forEach(s=>{const ok=s.value===s.dataset.c;n+=ok;s.parentNode.className=ok?'ok':'no'});$('rs').textContent=`Нәтиже: ${Math.round(n*10/24)} / 10 ұпай (дұрыс жауап: ${n} / 24)`};
+$('rt').onclick=()=>{SE().forEach(s=>{s.value='';s.parentNode.className='';s.nextSibling.textContent=''});$('rs').textContent=''};
+$('ex').onclick=()=>$('ans').hidden=!$('ans').hidden;
+draw();
+</script></body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>С дәруменін анықтау: виртуалды зертхана</title>
+<meta name="claude:search" content="Grade 8 biology virtual lab in Kazakh. Students titrate six juices (black currant, sauerkraut, orange, lemon, potato, apple) with diluted iodine and starch until the solution turns blue-violet, fill a calculation table, rank juices by vitamin C and get a 10-point score. Similar to a school iodine titration simulator.">
+<style>
+:root{--bg:#e8f0f1;--cd:#fff;--tx:#15262b;--mt:#587076;--bd:#c5d5d8;--ac:#0f766e;--ok:#c9efd8;--er:#f8d0d0;--hl:#fff1c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a1d;--cd:#16262a;--tx:#e3eff0;--mt:#92aeb3;--bd:#2c4247;--ac:#4fd1c0;--ok:#1b4a30;--er:#562424;--hl:#40371a}}
+:root[data-theme=dark]{--bg:#0e1a1d;--cd:#16262a;--tx:#e3eff0;--mt:#92aeb3;--bd:#2c4247;--ac:#4fd1c0;--ok:#1b4a30;--er:#562424;--hl:#40371a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;max-width:1220px;margin:auto;padding:12px}
+@media(max-width:880px){.w{grid-template-columns:1fr}}
+header{grid-column:1/-1}h1{font-size:1.35rem;margin:0 0 4px}header p{margin:0;color:var(--mt)}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+h2{font-size:1.05rem;margin:0 0 8px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:7px 9px}
+input,select,textarea{width:100%;box-sizing:border-box}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--ac)}button:disabled{opacity:.45;cursor:not-allowed}
+button.p{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+#ch{display:grid;grid-template-columns:1fr 1fr;gap:6px}#ch button{text-align:left;display:flex;gap:6px;align-items:center}#ch .on{border:2px solid var(--ac);background:var(--hl)}
+#ch i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--mt)}
+.st{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.st>div{flex:1;min-width:200px;display:grid;gap:7px}
+#cnt{font:700 2rem ui-monospace,monospace;background:#0b1d17;color:#6dffa3;border-radius:8px;padding:2px 12px;display:inline-block}
+.hint{background:var(--hl);border-left:5px solid #c28a00;padding:9px;border-radius:8px;font-weight:600}
+#ms{min-height:2.8em;color:var(--mt)}
+.gl{fill:none;stroke:var(--mt);stroke-width:3}#lq{transition:transform .7s,fill .8s}#sl{transition:opacity 1s}
+.dp{animation:f .5s ease-in forwards}@keyframes f{to{transform:translateY(78px);opacity:.3}}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{border:1px solid var(--bd);padding:5px;text-align:left}th{font-size:.85rem}
+.ok{background:var(--ok)!important}.bad{background:var(--er)!important}
+#rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}#rk label{font-size:.85rem;color:var(--mt)}
+#sc{font-weight:700;margin-top:8px}#ma{display:none;margin-top:8px;background:var(--hl);padding:10px;border-radius:8px}
+</style></head><body><div class="w">
+<header><h1>№5 зертханалық жұмыс. Азық-түлік құрамындағы С дәруменін анықтау</h1><p>Мақсаты: азық-түлік құрамындағы С дәруменін анықтаудың қарапайым әдістерін меңгеру.</p></header>
+<main>
+<div class="c"><h2>Шырын сынамасын таңдаңыз (әрқайсысы 20 мл)</h2><div id="ch"></div></div>
+<div class="c"><h2>Титрлеу үстелі</h2><div class="st">
+<svg viewBox="0 0 240 300" width="220" aria-label="Сынауық және бюретка"><defs><clipPath id="cp"><path d="M80 110V250a40 40 0 0 0 80 0V110z"/></clipPath></defs>
+<rect class="gl" x="112" y="6" width="16" height="58" rx="3"/><rect id="bu" x="114" y="8" width="12" height="54" fill="#8a4b14"/><path d="M116 64h8l-3 14h-2z" fill="var(--mt)"/>
+<g clip-path="url(#cp)"><rect id="lq" x="70" y="150" width="100" height="200" fill="#a0365f" style="transform:translateY(15px)"/><rect id="sl" x="70" y="150" width="100" height="50" fill="#fff" opacity="0"/></g>
+<path class="gl" d="M80 110V250a40 40 0 0 0 80 0V110"/><rect x="74" y="106" width="92" height="6" rx="3" fill="var(--mt)"/><g id="dr"></g></svg>
+<div><button id="b1" class="p" onclick="stc()">1. 5 мл крахмал суспензиясын қосу және араластыру</button>
+<button id="b2" onclick="add(.5)">2. Сұйылтылған йодты тамызу (+0,5 мл)</button><button id="b3" onclick="add(1)">2. Сұйылтылған йодты тамызу (+1,0 мл)</button>
+<div>Жұмсалған йод мөлшері (мл): <span id="cnt">0,0</span></div>
+<button id="bR" class="p" onclick="rec()">Кестеге жазу</button><button onclick="rst()">Сынаманы қайта бастау</button></div></div>
+<p id="ms"></p><div class="hint">1 мл сұйылтылған йод = 0,875 мг С дәрумені</div></div>
+</main>
+<aside>
+<div class="c"><h2>Лабораториялық дәптер</h2><div class="t"><table><thead><tr><th>Шырын түрі</th><th>Жұмсалған йод мөлшері (мл)</th><th>Есептелген С дәруменінің мөлшері (мг)</th><th>Реакция нәтижесі</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p style="color:var(--mt);margin:6px 0 0">Есептеу: С дәруменінің мөлшері (мг) = йод (мл) × 0,875</p></div>
+<div class="c"><h2>7-қадам. Реттеу</h2><p style="margin-top:0">С дәрумені мөлшерінің арту реті бойынша орналастырыңдар: ең азынан ең көбіне қарай.</p><div id="rk"></div>
+<button class="p" style="margin-top:10px" onclick="chk()">Тексеру</button><div id="sc"></div></div>
+<div class="c"><h2>Қорытынды</h2><p style="margin-top:0">Қорытынды: Йод сынамасы бояуының өзгеру дәрежесі және жұмсалған йод мөлшері бойынша әртүрлі өсімдік шырынындағы С дәруменінің мөлшері туралы қорытынды жасаңдар.</p>
+<textarea rows="5" placeholder="Қорытындыңызды осында жазыңыз..."></textarea><button style="margin-top:8px" onclick="ma.style.display=ma.style.display=='block'?'none':'block'">Үлгі жауапты көру</button>
+<div id="ma">Барлық сынамада С дәрумені тотыққаннан кейін артық йод крахмалмен әрекеттесіп, көкшіл-күлгін түс пайда болды. Түс өзгеру үшін ең көп йод қара қарақат шырынына (≈ 22–25 мл, яғни ≈ 19–22 мг С дәрумені), ең аз йод алма шырынына (≈ 1–1,5 мл, яғни ≈ 0,9–1,3 мг) жұмсалды. С дәруменінің мөлшері өсу бойынша: алма &lt; картоп &lt; лимон &lt; апельсин &lt; ашыған қырыққабат &lt; қара қарақат. Демек, қара қарақат шырыны С дәруменіне ең бай.</div></div>
+</aside></div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',BL='#2a1a78';
+const rg=(a,b)=>Array.from({length:(b-a)*2+1},(_,i)=>a+i/2),pk=a=>a[Math.random()*a.length|0];
+const num=v=>parseFloat(String(v).replace(',','.')),mx=(c,t,a)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*(1-a)+parseInt(t.substr(i,2),16)*a).toString(16).padStart(2,'0')).join('');
+const J=[['Қара қарақат шырыны','#a0365f',22,25],['Ашыған қырыққабат шырыны','#e6dca0',8,10],['Апельсин шырыны','#f2a52b',6,7],['Лимон шырыны','#f1e27a',5,5.5],['Картоп шырыны','#e9e4d0',2,3],['Алма шырыны','#d9c36a',1,1.5]].map(([t,c,a,b])=>({t,c,n:pk(rg(a,b))}));
+const S=J.map(()=>({st:0,io:0,rec:0})),O=J.map((_,i)=>i).sort((a,b)=>J[a].n-J[b].n);let cur=0;
+const msg=t=>$('ms').textContent=t;
+function chips(){$('ch').innerHTML=J.map((j,i)=>`<button class="${i==cur?'on':''}" onclick="sel(${i})"><i style="background:${j.c}"></i>${j.t}${S[i].rec?' ✔':''}</button>`).join('')}
+function paint(){const j=J[cur],s=S[cur];$('lq').style.fill=s.io>0&&s.io>=j.n?BL:s.st==2?mx(j.c,'#ffffff',.3):j.c}
+function draw(k){const s=S[cur];$('lq').style.transform=s.st?'none':'translateY(15px)';$('sl').style.opacity=s.st==1?.9:0;
+$('bu').setAttribute('height',54*(1-s.io/30));$('bu').setAttribute('y',8+54*s.io/30);$('cnt').textContent=s.io.toFixed(1).replace('.',',');
+$('b2').disabled=$('b3').disabled=s.st<2;$('b1').disabled=s.st>0;$('bR').disabled=!s.io;if(!k)paint()}
+function sel(i){cur=i;draw();chips();msg(S[i].st?'Сынама жұмысқа дайын.':'Алдымен крахмал суспензиясын қосыңыз.')}
+function stc(){const s=S[cur];s.st=1;draw();msg('Крахмал қосылды, араластырылуда...');setTimeout(()=>{s.st=2;draw();msg('Крахмал араласты. Енді сұйылтылған йодты тамшылатыңыз.')},1100)}
+function drops(n){for(let i=0;i<n;i++)setTimeout(()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',120);c.setAttribute('cy',84);c.setAttribute('r',3.5);c.setAttribute('fill','#8a4b14');c.setAttribute('class','dp');c.onanimationend=()=>c.remove();$('dr').append(c)},i*160)}
+function add(v){const j=J[cur],s=S[cur],was=s.io>=j.n;if(s.io+v>30)return msg('Бюреткадағы йод таусылды (30 мл).');s.io+=v;const n=v*4;drops(n);draw(1);
+setTimeout(()=>{paint();msg(s.io>=j.n?(was?'Йод артық қосылды. Дәл нәтиже үшін сынаманы қайта бастаңыз.':'Көкшіл-күлгін түс пайда болды! С дәрумені толық тотықты, енді нәтижені кестеге жазыңыз.'):'Түсі өзгерген жоқ: йод әлі С дәруменімен әрекеттесіп жатыр.')},n*160+500)}
+function rec(){const j=J[cur],s=S[cur];s.rec=1;$('m'+cur).value=s.io.toFixed(1);$('r'+cur).value=s.io>=j.n?'1':'0';chips();msg('Нәтиже кестеге жазылды. Есептелген С дәруменін кестеге өзіңіз енгізіңіз.')}
+function rst(){S[cur]={st:0,io:0,rec:0};draw();chips();msg('Сынама жаңартылды. Алдымен крахмал суспензиясын қосыңыз.')}
+$('tb').innerHTML=J.map((j,i)=>`<tr><td>${j.t}</td><td><input id="m${i}" type="number" step="0.5" min="0"></td><td><input id="c${i}" inputmode="decimal"></td><td><select id="r${i}"><option value="">Таңдаңыз<option value="1">Көкшіл түске айналды<option value="0">Түсі өзгермеді</select></td></tr>`).join('');
+$('rk').innerHTML=J.map((_,i)=>`<label>${i+1}-орын${i==0?' (ең аз)':i==5?' (ең көп)':''}<select id="k${i}"><option value="">Таңдаңыз`+J.map((j,x)=>`<option value="${x}">${j.t}`).join('')+`</select></label>`).join('');
+function chk(){let a=0,r=0,k=0;const mk=(e,v)=>{e.classList.toggle('ok',v);e.classList.toggle('bad',!v);return v};
+J.forEach((j,i)=>{const m=num($('m'+i).value),c=num($('c'+i).value),v=$('r'+i).value;
+const o1=mk($('m'+i),Math.abs(m-j.n)<=1),o2=mk($('c'+i),Math.abs(c-m*.875)<=.05);if(o1&&o2)a++;
+if(mk($('r'+i),!isNaN(m)&&v===(m>=j.n?'1':'0')))r++});
+O.forEach((x,i)=>{if(mk($('k'+i),$('k'+i).value==x))k++});
+const t=a+(r==6?1:0)+(k>>1);$('sc').textContent=`Балл: ${t} / 10 (есептеулер: ${a}/6, реакция нәтижесі: ${r==6?1:0}/1, реттілік: ${k>>1}/3)`}
+chips();draw();msg('Сынаманы таңдап, алдымен крахмал суспензиясын қосыңыз.');
+</script></body></html>

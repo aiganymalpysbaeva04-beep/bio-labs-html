@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>№6 зертханалық жұмыс: қанның формалы элементтері</title>
+<meta name="claude:search" content="Interactive 3D virtual biology lab in Kazakh (laboratory work No. 6) for grade 8. Students rotate and zoom a microscope view of blood cells of human, frog, horse and camel or llama, label red cells, white cells and platelets, answer guiding questions and fill a comparison table scored out of 10. Also called blood smear simulator or blood cells lab.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f8;--cd:#fff;--fg:#1d2733;--mu:#5b6b7a;--bd:#d3dbe4;--ac:#b3202f;--ok:#2e9e5b;--no:#d64545}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--cd:#1b232c;--fg:#e6edf3;--mu:#9aa9b8;--bd:#2f3b47;--ac:#e0584a}}
+:root[data-theme="dark"]{--bg:#12171d;--cd:#1b232c;--fg:#e6edf3;--mu:#9aa9b8;--bd:#2f3b47;--ac:#e0584a}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{font-size:1.2rem;margin:0 0 4px}h2{font-size:1rem;margin:14px 0 6px}.sub{color:var(--mu);margin:0 0 10px;font-size:.88rem}
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.g{grid-template-columns:1fr}}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.tb,.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:.85rem}
+button,select,textarea{font:inherit;color:var(--fg)}
+.b{border:1px solid var(--bd);background:var(--cd);padding:6px 10px;border-radius:8px;cursor:pointer}
+.b.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.vw{position:relative;height:clamp(320px,58vh,560px);border-radius:12px;overflow:hidden;background:radial-gradient(circle,#f8dde0,#d697a4 75%);cursor:grab;touch-action:none}
+.vw::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.6))}
+canvas{width:100%;height:100%;display:block}
+.lb,.tip{position:absolute;z-index:2;background:rgba(20,20,30,.88);color:#fff;font-size:.74rem;padding:2px 7px;border-radius:5px;pointer-events:none;white-space:nowrap}
+.lb{transform:translate(-50%,-140%)}.tip{display:none}
+select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:5px}
+select.ok{background:rgba(46,158,91,.22);border-color:var(--ok)}select.bad{background:rgba(214,69,69,.22);border-color:var(--no)}
+.q{margin-bottom:10px}.q p{margin:0 0 4px;font-weight:600}.fb{font-size:.8rem;color:var(--mu)}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.76rem}
+th,td{border:1px solid var(--bd);padding:4px;vertical-align:top;text-align:left}th{background:var(--bg)}
+#sc{font-weight:700;font-size:1.05rem;margin-left:6px}textarea{min-height:90px;resize:vertical}
+.smp{display:none;margin-top:8px;padding:8px 10px;background:var(--bg);border-left:4px solid var(--ok);border-radius:6px;font-size:.88rem}
+</style></head><body>
+<h1>№6 зертханалық жұмыс. Түрлі ағзалар қанының формалы элементтерін зерттеу</h1>
+<p class="sub">Мақсаты: дайын микропрепараттар арқылы әртүрлі ағзалар қанының формалы элементтерінің құрылысының ерекшеліктерін зерттеу.</p>
+<div class="g">
+<section class="cd">
+<div class="tb" id="tb"></div>
+<div class="vw" id="vw"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
+<div class="bar" style="margin-top:8px"><span>Үлкейту:</span>
+<button class="b z" data-d="16">×40</button><button class="b z" data-d="10.5">×100</button><button class="b z" data-d="5.5">×400</button>
+<b id="zv"></b><label><input type="checkbox" id="cl"> Жасушаларды белгілеу</label></div>
+<p class="sub" id="inf"></p><p id="sel" style="font-size:.88rem;margin:0 0 6px"></p>
+<p class="sub">Тінтуірмен сүйреп айналдырыңыз, дөңгелекшемен үлкейтіңіз, жасушаның үстіне апарып немесе басып атауын көріңіз.</p>
+</section>
+<section class="cd">
+<h2 style="margin-top:0">Зертханалық дәптер</h2>
+<p class="sub">Жұмыс барысы: 1) ағзаны таңдап, препаратты ×40, ×100, ×400 үлкейтіп қараңыз; 2) сұрақтарға жауап беріңіз; 3) кестені толтырып, «Тексеру» батырмасын басыңыз.</p>
+<h2>1. Бақылау сұрақтары</h2><div id="qs"></div>
+<h2>2. Салыстыру кестесі</h2>
+<div class="w"><table><thead><tr><th>Сипаттамасы</th><th>Эритроциттер</th><th>Лейкоциттер</th><th>Тромбоциттер</th></tr></thead><tbody id="tbd"></tbody></table></div>
+<div class="bar" style="margin-top:10px"><button class="b on" id="ck">Тексеру</button><button class="b" id="rs">Тазалау</button><span id="sc"></span></div>
+<h2>3. Қорытынды</h2>
+<textarea id="ta" placeholder="Қорытындыңызды осында жазыңыз: қан жасушаларының пішіні, мөлшері, саны және ядросы туралы..."></textarea>
+<div class="bar" style="margin-top:8px"><button class="b" id="sb">Үлгі қорытындыны көру</button></div>
+<div class="smp" id="sm"><b>Үлгі қорытынды.</b> Қанның формалы элементтері — эритроциттер, лейкоциттер және тромбоциттер. Эритроциттер ең көп (1 мм³ қанда 4,5–5 млн); адамда екі жағы ойыс диск тәрізді, адам, жылқы және түйе қанында ядросыз, ал бақада сопақша әрі ядролы. Жылқы эритроциттері адамдікінен ұсақ, түйеде сопақша. Лейкоциттер ең ірі (10–20 мкм), ядролы, саны ең аз (4–9 мың). Тромбоциттер ең ұсақ (2–4 мкм), ядросыз пластинкалар, саны орташа (180–320 мың).</div>
+</section></div>
+<script>
+const T=THREE,$=i=>document.getElementById(i),cv=$('cv'),vw=$('vw'),tip=$('tip'),rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.min(b,Math.max(a,v)),
+sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),S=new T.Scene(),C=new T.PerspectiveCamera(45,1,.1,100);
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+S.add(new T.AmbientLight(0xffffff,.7));
+const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(5,8,8);S.add(dl);
+const pl=new T.PointLight(0xffc0c8,.5);pl.position.set(-8,-4,6);S.add(pl);
+let W=1,H=1,th=0,ph=Math.PI/2,d=16,td=16,dr=null,hv=null,cells=[],picks=[],LB=[];
+function rs(){W=vw.clientWidth;H=vw.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+// эритроцит пішіні: екі жағы ойыс диск (Эванс–Фунг профилі)
+const zf=r=>.5*Math.sqrt(1-r*r)*(.2072+2.0026*r*r-1.1228*r**4),pr=[];
+for(let i=0;i<=16;i++)pr.push(new T.Vector2(i/16,-zf(i/16)));
+for(let i=15;i>=0;i--)pr.push(new T.Vector2(i/16,zf(i/16)));
+const lg=new T.LatheGeometry(pr,28),sg=new T.SphereGeometry(1,20,14),ig=new T.IcosahedronGeometry(1,1);
+const mt=(c,o)=>new T.MeshPhongMaterial(Object.assign({color:c,shininess:60,side:2},o));
+const M={rbc:mt(0xc0252f),wbc:mt(0xe6e9f5,{transparent:true,opacity:.62}),nuc:mt(0x4b2a8a,{shininess:20}),plt:mt(0xb86bb0)};
+const WB=[['лимфоцит',[[0,0,0,.65]]],['нейтрофил',[[-.45,.25,.3,.3],[.25,.45,0,.3],[.2,-.4,.35,.3],[.5,-.15,-.3,.28]]],['моноцит',[[-.3,0,0,.5],[.35,.1,0,.42]]]];
+const ORG={
+h:{t:'Адам қаны',c:0xc0252f,n:70,s:[1,1,1],nu:0,w:4,p:14,i:'Адам қаны: эритроциттер — екі жағы ойыс, ядросыз дискілер; лейкоциттер ірі, ядролы (лимфоцит, нейтрофил, моноцит); тромбоциттер — ұсақ, пішіні тұрақсыз бөлшектер.'},
+f:{t:'Бақаның қаны',c:0xdc6a4c,n:30,s:[2.1,1.5,1.3],nu:1,w:3,p:0,i:'Бақа қаны: эритроциттер ірі, сопақша, ортасында айқын ядросы бар; лейкоциттер де кездеседі.'},
+o:{t:'Жылқының қаны',c:0xa71c2b,n:85,s:[.72,.72,.72],nu:0,w:3,p:12,i:'Жылқы қаны: эритроциттер ұсақ, дөңгелек, екі жағы ойыс, ядросыз; лейкоциттер мен тромбоциттер бар.'},
+c:{t:'Түйе / Лама қаны',c:0xd0404a,n:56,s:[1.45,.95,.8],nu:0,w:3,p:10,i:'Түйе мен лама қаны: эритроциттері сопақша пішінді, бірақ ядросыз.'}};
+const D={'Эритроцит':'қанның ең көп жасушалары, гемоглобині бар, оттегін тасымалдайды.','Лейкоцит':'ірі, ядролы, түссіз жасушалар, ағзаны қорғайды.','Тромбоцит':'ең ұсақ, ядросыз жасуша бөлшектері, қан ұюына қатысады.','Ядро':'жасушаның тұқым қуалайтын ақпаратын сақтайды; сүтқоректілердің эритроциттерінде ядро болмайды.'};
+const mm=(g,m,n,s,p)=>{const x=new T.Mesh(g,m);x.userData.n=n;x.scale.set(...s);p&&x.position.set(...p);return x};
+const nr=k=>cells.filter(g=>g.userData.k==k).sort((a,b)=>a.position.lengthSq()-b.position.lengthSq())[0];
+function build(k){
+ cells.forEach(g=>S.remove(g));LB.forEach(l=>l[1].remove());cells=[];picks=[];LB=[];hv=null;tip.style.display='none';
+ Object.values(M).forEach(m=>m.emissive.setHex(0));
+ const o=ORG[k];M.rbc.color.setHex(o.c);
+ const add=(kd,n,f)=>{for(let i=0;i<n;i++){const g=new T.Group();g.userData={k:kd,r:[rnd(-.5,.5),rnd(-.5,.5),rnd(-.5,.5)]};f(g,i);
+  g.position.set(rnd(-10,10),rnd(-6.5,6.5),rnd(-4,2));g.rotation.set(rnd(0,6.3),rnd(0,6.3),rnd(0,6.3));S.add(g);cells.push(g)}};
+ add('rbc',o.n,g=>{g.add(mm(lg,M.rbc,'Эритроцит'+(o.nu?' (ядролы)':' (ядросыз)'),o.s));o.nu&&g.add(mm(sg,M.nuc,'Ядро',[.75,.65,.55]))});
+ add('wbc',o.w,(g,i)=>{const w=WB[i%3];g.add(mm(sg,M.wbc,'Лейкоцит: '+w[0],[1,1,1]));w[1].forEach(q=>g.add(mm(sg,M.nuc,'Ядро',[q[3],q[3],q[3]],q.slice(0,3))));g.scale.setScalar(1.6)});
+ add('plt',o.p,g=>g.add(mm(ig,M.plt,'Тромбоцит',[rnd(.25,.4),rnd(.12,.2),rnd(.2,.3)])));
+ S.traverse(m=>m.isMesh&&picks.push(m));
+ const tg=['rbc','wbc','plt'].map(k=>{const g=nr(k);return g&&g.children[0]}),ng=nr(o.nu?'rbc':'wbc');
+ tg.push(ng&&ng.children.find(c=>c.userData.n=='Ядро'));
+ tg.filter(Boolean).forEach(m=>{const e=document.createElement('div');e.className='lb';e.textContent=m.userData.n;vw.appendChild(e);LB.push([m,e])});
+ $('inf').textContent=o.i;$('sel').textContent='';
+}
+const tb=$('tb');
+for(const k in ORG){const b=document.createElement('button');b.className='b';b.textContent=ORG[k].t;b.onclick=()=>{build(k);[...tb.children].forEach(x=>x.classList.toggle('on',x==b))};tb.appendChild(b)}
+const rc=new T.Raycaster(),ms=new T.Vector2();
+function pk(e){const r=cv.getBoundingClientRect();ms.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(ms,C);const h=rc.intersectObjects(picks)[0];return h&&h.object}
+function hov(e){const o=pk(e);if(o!==hv){hv&&hv.material.emissive.setHex(0);hv=o;o&&o.material.emissive.setHex(0x5a4a10)}
+ tip.style.display=o?'block':'none';if(o){const r=vw.getBoundingClientRect();tip.textContent=o.userData.n;tip.style.left=e.clientX-r.left+12+'px';tip.style.top=e.clientY-r.top+12+'px'}}
+cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=cl(ph-dy*.008,.3,Math.PI-.3);dr.x=e.clientX;dr.y=e.clientY;tip.style.display='none'}else hov(e)};
+cv.onpointerup=e=>{if(dr&&dr.m<5){const o=pk(e);if(o){const n=o.userData.n;$('sel').textContent='Таңдалды: '+n+' — '+D[Object.keys(D).find(k=>n.startsWith(k))]}}dr=null};
+cv.onpointerleave=()=>{if(hv){hv.material.emissive.setHex(0);hv=null}tip.style.display='none'};
+cv.addEventListener('wheel',e=>{e.preventDefault();td=cl(td*(1+e.deltaY*.001),5.5,16)},{passive:false});
+const zb=[...document.querySelectorAll('.z')];zb.forEach(b=>b.onclick=()=>td=+b.dataset.d);
+const v=new T.Vector3();let t0=0;
+function an(t){requestAnimationFrame(an);const dt=Math.min((t-t0)/1000,.05);t0=t;
+ cells.forEach(g=>{const r=g.userData.r;g.rotation.x+=r[0]*dt;g.rotation.y+=r[1]*dt;g.rotation.z+=r[2]*dt;g.position.x+=.15*dt;if(g.position.x>10)g.position.x=-10});
+ d+=(td-d)*.1;C.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));C.lookAt(0,0,0);
+ $('zv').textContent='×'+Math.round(40*Math.pow(10,Math.log(16/d)/Math.log(16/5.5))/10)*10;
+ zb.forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.d-td)<.3));
+ const on=$('cl').checked;
+ LB.forEach(([m,e])=>{m.getWorldPosition(v);v.project(C);e.style.display=on&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1?'block':'none';e.style.left=(v.x+1)/2*W+'px';e.style.top=(1-v.y)/2*H+'px'});
+ R.render(S,C)}
+tb.children[0].click();requestAnimationFrame(an);
+// дәптер
+const Q=[
+['Жалпы қандай жасушалар көп?',['Эритроциттер','Лейкоциттер','Тромбоциттер'],'Дұрыс жауап: эритроциттер (1 мм³ қанда 4,5–5 млн).'],
+['Қандай ағза эритроциттерінде ядро болады?',['Бақа','Адам','Жылқы','Түйе'],'Дұрыс жауап: бақа (құс, балық сияқты сүтқоректілерден басқасында ядро бар).'],
+['Адам мен жылқы эритроциттерінің айырмашылығы неде?',['Мөлшерінде: жылқыныкі ұсағырақ, екеуінде де ядро жоқ','Жылқы эритроциттерінде ядро бар, адамдікінде жоқ','Адамдікі сопақша, жылқыныкі дөңгелек'],'Дұрыс жауап: мөлшерінде — жылқыныкі ұсағырақ, бірақ екеуінде де ядро жоқ.'],
+['Түйе қанының ерекшелігі?',['Эритроциттері сопақша, бірақ ядросыз','Эритроциттері дөңгелек, ядросы бар','Эритроциттері мүлде жоқ'],'Дұрыс жауап: эритроциттері сопақша, бірақ ядросыз.']];
+const TR=[
+['Пішіні',['Екі жағы ойыс диск (адамда) / сопақша (бақада)','Тұрақсыз, амеба тәрізді / дөңгелек','Тұрақсыз, ұсақ пластинка тәрізді']],
+['Мөлшері',['Орташа (7–8 мкм), бақада өте ірі','Ең ірі қан жасушалары (10–20 мкм)','Ең ұсақ қан пластинкалары (2–4 мкм)']],
+['Жасуша саны',['Ең көп (1 мм³ қанда 4,5–5 млн)','Ең аз (1 мм³ қанда 4–9 мың)','Орташа (1 мм³ қанда 180–320 мың)']],
+['Ядросы',['Сүтқоректілерде (адам, жылқы, түйе) ЖОҚ; бақада БАР','Бар (ірі, бөлінген немесе дөңгелек ядролы)','Жоқ (ядросыз жасуша пластинкалары)']]];
+const op=a=>'<option value="">— таңдаңыз —</option>'+sh(a.map((t,j)=>[t,j])).map(([t,j])=>`<option value="${j}">${t}</option>`).join('');
+function init(){
+ $('qs').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}) ${q[0]}</p><select id="q${i}">${op(q[1])}</select><div class="fb" id="f${i}"></div></div>`).join('');
+ $('tbd').innerHTML=TR.map(([n,o])=>`<tr><th>${n}</th>${[0,1,2].map(c=>`<td><select data-c="${c}">${op(o)}</select></td>`).join('')}</tr>`).join('');
+ $('sc').textContent='';}
+init();
+$('rs').onclick=init;
+$('ck').onclick=()=>{let s=0;
+ Q.forEach((q,i)=>{const e=$('q'+i),ok=e.value==='0';s+=ok;e.className=ok?'ok':'bad';$('f'+i).textContent=(ok?'✓ Дұрыс! ':'✗ Қате. ')+q[2]});
+ document.querySelectorAll('#tbd select').forEach(e=>{const ok=e.value===e.dataset.c;s+=ok/2;e.className=ok?'ok':'bad'});
+ $('sc').textContent='Нәтиже: '+String(s).replace('.',',')+' / 10'+(s>=9?' — тамаша!':s>=6?' — жақсы, қателерді түзетіп көріңіз':' — препаратты қайта қарап шығыңыз')};
+$('sb').onclick=()=>{const m=$('sm');m.style.display=m.style.display=='block'?'none':'block'};
+</script></body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>№4 зертханалық жұмыс: даражарнақтылар мен қосжарнақтылар</title>
+<meta name="claude:search" content="8-сынып биологиясына арналған виртуалды зертхана. Бидай мен қызғалдақтың (даражарнақты) және үрмебұршақ пен алманың (қосжарнақты) тұқымын, тамырын, жапырағын, гүлін, сабағын SVG суреттерімен зерттеп, салыстыру кестесін толтырады. Monocot vs dicot virtual lab, interactive quiz table.">
+<style>
+:root{--bg:#eef3f1;--cd:#fff;--tx:#17302b;--mu:#4f6862;--bd:#c9d8d3;--ac:#1f6f5c;--stg:#f2f8f6;--ok:#bfe8cd;--no:#f5c4c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a18;--cd:#182623;--tx:#e3f0ec;--mu:#9ab5ad;--bd:#2e4640;--ac:#2f8f78;--stg:#1f2f2b;--ok:#1f5a3a;--no:#6b2b2b}}
+:root[data-theme="dark"]{--bg:#101a18;--cd:#182623;--tx:#e3f0ec;--mu:#9ab5ad;--bd:#2e4640;--ac:#2f8f78;--stg:#1f2f2b;--ok:#1f5a3a;--no:#6b2b2b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 20px 0;max-width:1300px;margin:auto}
+h1{font-size:1.3rem;margin:0}h2{font-size:1.05rem;margin:0 0 6px}p{margin:4px 0}.mu{color:var(--mu)}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 20px 24px;max-width:1300px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);cursor:pointer}
+button.on,.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.stage{background:var(--stg);border:1px solid var(--bd);border-radius:10px;overflow:auto;max-height:70vh}
+#sv{display:block;width:100%}
+#sv text{font-size:11px;fill:var(--tx);stroke:var(--stg);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.lb{display:none}#sv.on .lb{display:inline}
+.lb path{stroke:var(--tx);stroke-width:1;fill:none}
+.coat,.hL,.hR{transition:transform 1s ease,opacity 1s ease;transform-box:fill-box;transform-origin:center}
+#sv[data-s="1"] .coat,#sv[data-s="2"] .coat{transform:translate(-40px,-50px) rotate(-30deg);opacity:0}
+#sv[data-s="2"] .hL{transform:translateX(-22px)}#sv[data-s="2"] .hR{transform:translateX(22px)}
+#cap{min-height:3em}
+.tw{overflow-x:auto}table{width:100%;min-width:540px;border-collapse:collapse;font-size:.85rem}
+td,th{border:1px solid var(--bd);padding:4px;vertical-align:middle}th{background:var(--ac);color:#fff}
+td.m{font-weight:600;text-align:center}td.ok{background:var(--ok)}td.no{background:var(--no)}
+select,textarea{width:100%;font:inherit;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px}
+select{font-size:.82rem}textarea{min-height:100px;padding:8px}
+#ans{display:none;border-left:4px solid var(--ac);background:var(--stg);padding:8px 12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>№4 зертханалық жұмыс. Даражарнақты және қосжарнақты өсімдіктер кластарының белгілерін зерттеу</h1>
+<p class="mu">Мақсаты: нақты өсімдіктің қандай класқа жататынын анықтауды үйрену. Үлгіні таңдап, бөліктерін зерттеңіз, содан кейін кестені толтырыңыз.</p>
+</header>
+<main>
+<section>
+<h2>Тұқымды бөлу және гербарийді үлкейту</h2>
+<div class="row" id="tabs"></div>
+<div class="row" id="pts"></div>
+<div class="stage"><svg id="sv" class="on" viewBox="0 0 400 240"></svg></div>
+<div class="row">
+<button class="pri" id="go">Тұқым қабығын аршу және бөлу</button>
+<span id="zm" class="row" style="margin:0"></span>
+<label><input type="checkbox" id="lb" checked> Бөліктерін көрсету</label>
+</div>
+<p id="cap"></p>
+</section>
+<section>
+<h2>Зертханалық дәптер</h2>
+<p class="mu">Әр белгі үшін екі класқа сәйкес жауапты таңдаңыз.</p>
+<div class="tw"><table><thead><tr><th>Даражарнақтылар класы</th><th>Белгісі</th><th>Қосжарнақтылар класы</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="row"><button class="pri" id="chk">Тексеру</button><b id="sc"></b></div>
+<p><b>Қорытынды: Қарастырған өсімдіктердің кластарын дұрыс анықтағандарыңды дәлелдеңдер.</b></p>
+<textarea placeholder="Қорытындыңызды осында жазыңыз..."></textarea>
+<div class="row"><button id="sa">Үлгі жауапты көру</button></div>
+<div id="ans">Бидай мен қызғалдақ даражарнақтылар класына жатады: тұқымында 1 тұқымжарнақ және эндосперм бар, тамыр жүйесі шашақ тамырлы, жапырағы жай, қынапты, сағақсыз, жүйкелері параллель немесе доға тәрізді, гүлсерігі қарапайым, гүл бөліктері 3-ке еселі, сабағында камбий мен сүрек жоқ, сондықтан сабағы жуандап өспейді. Үрмебұршақ пен алма қосжарнақтылар класына жатады: тұқымында 2 тұқымжарнақ бар, тамыр жүйесі кіндік тамырлы, жапырағы сағақты, қауырсын немесе саусақ салалы жүйкелі, гүлсерігі қосарланған (тостағанша мен күлте), гүл бөліктері 4-ке немесе 5-ке еселі, сабағында камбий мен сүрек бар, сондықтан сабағы жуандап өседі.</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),sv=$('#sv');
+const N=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const L=(a,b,x,y,t)=>`<g class="lb"><path d="M${a} ${b}L${x} ${y}"/><text x="${x}" y="${y}" dy="3" text-anchor="${x<a?'end':'start'}">${t}</text></g>`;
+const D=[[
+()=>`<g class="hL"><path d="M200 78A66 42 0 0 0 200 162Z" fill="#f3e3b0" stroke="#c9a85c"/><ellipse cx="172" cy="150" rx="22" ry="9" fill="#7fb35a" transform="rotate(-15 172 150)"/><path d="M168 142q-4-16 2-26" stroke="#4d8a35" stroke-width="3" fill="none"/><path d="M152 156l-8 8" stroke="#a0724a" stroke-width="3"/>${L(172,152,130,205,'Тұқымжарнақ (1)')}${L(146,162,100,180,'Тамыршық')}${L(170,118,120,70,'Өскіншек')}</g><g class="hR"><path d="M200 78A66 42 0 0 1 200 162Z" fill="#f3e3b0" stroke="#c9a85c"/>${N(6,i=>`<circle cx="${220+i%3*14}" cy="${100+(i/3|0)*28}" r="3" fill="#e2cf92"/>`)}${L(236,120,300,120,'Эндосперм')}</g><g class="coat"><ellipse cx="200" cy="120" rx="72" ry="48" fill="#b9772f"/><path d="M200 74q6 46 0 92" stroke="#7a4a18" fill="none"/>${L(260,92,300,50,'Тұқым қабығы')}</g>`,
+()=>`<path d="M192 20h16v52h-16z" fill="#8bc16b"/>${N(9,i=>{const a=(i-4)*20;return`<path d="M200 70Q${200+a*1.2} 130 ${200+a*1.9} 215" stroke="#a0724a" stroke-width="2" fill="none"/>`})}${L(200,40,260,30,'Сабақ')}${L(250,151,290,115,'Қосалқы тамырлар')}${L(150,151,125,220,'Шашақ тамыр жүйесі')}`,
+()=>`<rect x="186" y="170" width="28" height="62" rx="7" fill="#6fae52"/><path d="M188 175C160 110 190 50 200 10C210 50 240 110 212 175Z" fill="#8bc16b" stroke="#4d8a35"/>${N(5,i=>`<path d="M${192+i*4} 175Q${200+(i-2)*14} 95 200 16" stroke="#4d8a35" fill="none"/>`)}${L(222,100,270,70,'Параллель жүйкелену')}${L(185,60,110,40,'Жапырақ тақтасы')}${L(212,205,270,205,'Қынап (сағақсыз)')}${L(182,140,120,140,'Жай жапырақ')}`,
+()=>`${N(6,i=>`<ellipse cx="200" cy="72" rx="22" ry="44" fill="${i%2?'#f08aa0':'#e75a7c'}" stroke="#b83358" transform="rotate(${i*60} 200 120)"/>`)}${N(6,i=>`<circle cx="200" cy="100" r="5" fill="#f2c94c" transform="rotate(${i*60+30} 200 120)"/>`)}<circle cx="200" cy="120" r="9" fill="#6fae52"/>${L(244,92,285,30,'Қарапайым гүлсерік')}${L(210,103,300,125,'Аталықтар (6)')}${L(200,122,300,165,'Аналық')}`,
+()=>`<circle cx="200" cy="120" r="90" fill="#cfe3b0" stroke="#6fae52" stroke-width="5"/>${N(18,i=>{const r=78*Math.sqrt((i+.5)/18),a=i*2.4,x=(200+r*Math.cos(a)).toFixed(0),y=(120+r*Math.sin(a)).toFixed(0);return`<circle cx="${x}" cy="${y}" r="7" fill="#7fb35a" stroke="#2f6d28"/><circle cx="${x}" cy="${y}" r="3" fill="#c0392b"/>`})}${L(236,97,300,60,'Өткізгіш шоқтар')}${L(270,120,300,125,'Негізгі тін')}${L(289,135,300,195,'Эпидермис')}`
+],[
+()=>`<g class="hL"><path d="M200 76A60 44 0 0 0 200 164Z" fill="#efe2a8" stroke="#c9a85c"/><path d="M194 106q-8-14-2-26" stroke="#4d8a35" stroke-width="3" fill="none"/><path d="M194 136q-4 14 4 24" stroke="#a0724a" stroke-width="4" fill="none"/>${L(150,120,110,80,'1-тұқымжарнақ')}${L(194,92,130,40,'Өскіншек')}${L(196,152,130,200,'Тамыршық')}</g><g class="hR"><path d="M200 76A60 44 0 0 1 200 164Z" fill="#efe2a8" stroke="#c9a85c"/>${L(240,120,292,125,'2-тұқымжарнақ')}</g><g class="coat"><ellipse cx="200" cy="120" rx="66" ry="48" fill="#8a4b2a"/><ellipse cx="200" cy="166" rx="7" ry="3" fill="#f1e6d0"/>${L(250,96,300,50,'Тұқым қабығы')}</g>`,
+()=>`<path d="M192 20h16l-2 100q-2 60-6 102q-4-42-6-102z" fill="#a0724a"/>${['M198 90q-40 5-70 50','M202 90q40 5 70 50','M197 130q-35 10-55 50','M203 130q35 10 55 50','M199 170q-20 8-30 30','M201 170q20 8 30 30'].map(d=>`<path d="${d}" stroke="#a0724a" stroke-width="3" fill="none"/>`).join('')}${L(200,50,270,40,'Бас (кіндік) тамыр')}${L(128,140,115,100,'Бүйір тамырлары')}`,
+()=>`<path d="M110 232V190" stroke="#6b8f3c" stroke-width="3"/><path d="M110 190C60 170 60 90 110 20C160 90 160 170 110 190Z" fill="#8bc16b" stroke="#4d8a35"/><path d="M110 190V25" stroke="#4d8a35"/>${[160,135,110,85,60].map(y=>{const w=y>100?32:22;return`<path d="M110 ${y+4}l-${w} -16M110 ${y+4}l${w} -16" stroke="#4d8a35" fill="none"/>`}).join('')}<path d="M290 232V120" stroke="#6b8f3c" stroke-width="3"/>${[[290,90,18,32,0],[268,112,14,26,-50],[312,112,14,26,50]].map(([x,y,a,b,r])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#8bc16b" stroke="#4d8a35" transform="rotate(${r} ${x} ${y})"/>`).join('')}${L(130,100,175,60,'Қауырсын жүйке')}${L(135,160,160,195,'Жай жапырақ')}${L(110,215,70,230,'Сағақ')}${L(290,185,250,232,'Күрделі жапырақ')}`,
+()=>`${N(5,i=>`<ellipse cx="200" cy="48" rx="10" ry="38" fill="#5c9a44" transform="rotate(${i*72+36} 200 120)"/>`)}${N(5,i=>`<ellipse cx="200" cy="64" rx="28" ry="40" fill="#fff0f3" stroke="#e9a0b4" transform="rotate(${i*72} 200 120)"/>`)}${N(12,i=>`<circle cx="200" cy="100" r="3.5" fill="#f2c94c" transform="rotate(${i*30} 200 120)"/>`)}<circle cx="200" cy="120" r="7" fill="#6fae52"/>${L(253,103,300,80,'Күлте (5)')}${L(259,39,300,20,'Тостағанша (5)')}${L(197,101,120,145,'Аталықтар')}${L(200,122,150,200,'Аналық')}`,
+()=>`<circle cx="200" cy="120" r="90" fill="#cfe3b0" stroke="#6fae52" stroke-width="5"/><circle cx="200" cy="120" r="62" fill="none" stroke="#3f8f3a" stroke-width="6"/><circle cx="200" cy="120" r="55" fill="none" stroke="#f2c94c" stroke-width="3"/><circle cx="200" cy="120" r="40" fill="none" stroke="#d9b27c" stroke-width="24"/><circle cx="200" cy="120" r="28" fill="#f7f0dc"/>${N(12,i=>`<path d="M200 92v-24" stroke="#b8905a" transform="rotate(${i*30} 200 120)"/>`)}${L(254,89,310,60,'Флоэма')}${L(254,120,310,110,'Камбий')}${L(235,140,310,160,'Сүрек')}${L(205,125,310,200,'Өзек')}${L(238,187,310,225,'Қыртыс')}`
+]];
+const C=[['Бидай дәнінде 1 тұқымжарнақ және эндосперм (қор жиналатын ұлпа) бар.','Шашақ тамыр жүйесі: бас тамыр жоқ, сабақ негізінен бірдей жіңішке қосалқы тамырлар шашақ болып өседі.','Жапырағы жай, қынапты, сағақсыз; жүйкелері параллель немесе доға тәрізді.','Гүлсерігі қарапайым; гүл бөліктері 3-ке еселі: 3+3 жапырақша, 6 аталық.','Өткізгіш шоқтар негізгі тінде шашыраңқы орналасқан, камбий жоқ, сондықтан сабағы жуандап өспейді.'],
+['Үрмебұршақ тұқымында 2 тұқымжарнақ бар, оларда қор заттар жиналады.','Кіндік тамыр жүйесі: айқын бас тамыр және одан тараған бүйір тамырлар.','Жапырақтары жай (алма) және күрделі (үрмебұршақ), сағақты; жүйкелері қауырсын немесе саусақ салалы (торлы).','Гүлсерігі қосарланған: тостағанша мен күлте бөлек; гүл бөліктері 5-ке еселі (кейде 4-ке).','Өткізгіш шоқтар шеңбер бойымен орналасқан; камбий мен сүрек бар, сондықтан сабағы жуандап өседі.']];
+const R=[['Тұқымдағы тұқымжарнағының саны','1 тұқымжарнақ','2 тұқымжарнақ'],['Тамыр жүйесінің типтері','Шашақ тамыр жүйесі','Кіндік тамыр жүйесі'],['Жапырақтарының жүйкелену типтері','Параллель және доға жүйкелі','Қауырсын және саусақ салалы (торлы) жүйкелі'],['Жапырақтарының типтері','Негізінен жай, қынапты, сағақсыз','Жай және күрделі, сағақты'],['Тостаған жапырақшаларының болуы','Жоқ (гүлсерігі қарапайым)','Бар (гүлсерігі қосарланған: тостағанша мен күлте)'],['Гүл бөліктерінің еселенуі','3-ке еселі','4-ке немесе 5-ке еселі'],['Камбий және сүрегінің болуы','Жоқ (сабағы жуандап өспейді)','Бар (сабағы жуандап өседі)'],['Тіршілік формалары','Негізінен біржылдық және көпжылдық шөптесін өсімдіктер','Ағаштар, бұталар және шөптесін өсімдіктер']];
+let sp=0,pt=0,T=[];
+const mk=(el,items,f)=>{el.innerHTML=items.map(t=>`<button>${t}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>f(i))};
+const on=(el,i)=>[...el.children].forEach((b,j)=>b.classList.toggle('on',i==j));
+function r(){sv.innerHTML=D[sp][pt]();sv.dataset.s=0;on($('#tabs'),sp);on($('#pts'),pt);$('#cap').textContent=C[sp][pt]}
+mk($('#tabs'),['Үлгі №1 (Бидай / Қызғалдақ - Даражарнақты)','Үлгі №2 (Үрмебұршақ / Алма - Қосжарнақты)'],i=>{sp=i;r()});
+mk($('#pts'),['Тұқым','Тамыр','Жапырақ','Гүл','Сабақ қимасы'],i=>{pt=i;r()});
+mk($('#zm'),['1x','2x'],i=>{sv.style.width=(i+1)*100+'%';on($('#zm'),i)});
+on($('#zm'),0);
+$('#lb').onchange=e=>sv.classList.toggle('on',e.target.checked);
+$('#go').onclick=()=>{T.forEach(clearTimeout);pt=0;r();T=[setTimeout(()=>sv.dataset.s=1,60),setTimeout(()=>sv.dataset.s=2,1300)]};
+const sel=(a,r)=>`<select data-a="${a}"><option value="">— таңдаңыз —</option>${[1,2].sort(()=>Math.random()-.5).map(v=>`<option value="${v}">${r[v]}</option>`).join('')}</select>`;
+$('#tb').innerHTML=R.map(x=>`<tr><td>${sel(1,x)}</td><td class="m">${x[0]}</td><td>${sel(2,x)}</td></tr>`).join('');
+$('#tb').onchange=e=>e.target.closest('td').className='';
+$('#chk').onclick=()=>{let k=0;document.querySelectorAll('select').forEach(s=>{const g=s.value==s.dataset.a;k+=g;s.closest('td').className=g?'ok':'no'});$('#sc').textContent=`Нәтиже: ${(k*10/16).toFixed(1).replace('.',',').replace(/,0$/,'')} / 10 балл (дұрыс ұяшық: ${k}/16)${k==16?' — тамаша!':''}`};
+$('#sa').onclick=()=>{const a=$('#ans').style;a.display=a.display=='block'?'none':'block'};
+r();
+</script>
+</body>
+</html>
