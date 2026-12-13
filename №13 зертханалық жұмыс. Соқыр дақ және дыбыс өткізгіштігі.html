@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><title>№13 зертханалық жұмыс: Соқыр дақ және дыбыс өткізгіштігі</title>
+<meta name="claude:search" content="Қазақша 8-сынып биология виртуалды зертханасы: таза WebGL 3D көз алмасы, соқыр дақты анықтау, шыны сынауықтардағы түс араластыру, камертонмен ауа және сүйек өткізгіштігін өлшеу. Оқушы 3D көріністі айналдырып, нәтижені кестеге жазып, тексеру жасайды. Virtual biology lab, blind spot, tuning fork, eye anatomy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9eef0;--pn:#fff;--tx:#162026;--mu:#53636b;--ac:#0b7a75;--ab:#dff3f1;--bd:#c5d2d6;--ok:#137a3b;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1215;--pn:#151e23;--tx:#e3ecef;--mu:#8fa2ab;--ac:#4fd1c5;--ab:#17333a;--bd:#27363d;--ok:#4ade80;--er:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1215;--pn:#151e23;--tx:#e3ecef;--mu:#8fa2ab;--ac:#4fd1c5;--ab:#17333a;--bd:#27363d;--ok:#4ade80;--er:#ff8a80;color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:10px;padding:10px;box-sizing:border-box}
+#L{display:flex;flex-direction:column;gap:8px;min-height:0}
+#vp{position:relative;flex:1;min-height:300px;border-radius:10px;overflow:hidden;background:#0a0f14}
+#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#lb{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lb span{position:absolute;left:0;top:0;font-size:11px;background:rgba(8,14,20,.78);color:#fff;padding:2px 6px;border-radius:5px;white-space:nowrap;margin:-8px 0 0 8px}
+#in{position:absolute;right:8px;top:8px;background:#fff;color:#111;padding:4px 6px;border-radius:8px;font-size:11px;display:flex;flex-direction:column;gap:2px}
+#hint{position:absolute;left:8px;bottom:6px;color:#9fb3bb;font-size:11px}
+#ct,#nb{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow:auto}
+#ct{max-height:44%}#nb{min-height:0}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+h2,h3,h4{margin:4px 0 6px}h2{font-size:18px}h3{font-size:14px}h4{font-size:13px}
+.b{font:inherit;border:1px solid var(--bd);background:var(--pn);color:var(--tx);padding:6px 10px;border-radius:7px;cursor:pointer}
+.b:hover{border-color:var(--ac)}.b.on{background:var(--ac);color:var(--pn);border-color:var(--ac)}
+.b:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:4px 6px;box-sizing:border-box}
+input[type=number]{width:80px}input[type=range]{width:100%}textarea{width:100%}
+.card{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:0 0 8px}
+p{margin:4px 0}.mu{color:var(--mu)}
+table{border-collapse:collapse;width:100%;text-align:center}th,td{border:1px solid var(--bd);padding:5px}td input{width:70px;text-align:center}
+.ok{color:var(--ok)}.er{color:var(--er)}ul{padding-left:18px;margin:6px 0}
+@media(max-width:860px){html,body{height:auto}body{grid-template-columns:1fr}#vp{height:58vh;flex:none}#ct{max-height:none}}
+</style></head><body>
+<div id="L"><div id="vp"><canvas id="gl"></canvas><div id="lb"></div>
+<div id="in"><b>Көру өрісі</b><canvas id="vf" width="140" height="56"></canvas></div>
+<div id="hint">Тышқанды сүйреп айналдыр · дөңгелекпен жақындат</div></div>
+<div id="ct"><nav><button class="b on" data-i="0">1-тәжірибе</button><button class="b" data-i="1">2-тәжірибе</button><button class="b" data-i="2">3-тәжірибе</button></nav>
+<div class="e"><h3>1-тәжірибе: Соқыр дақты анықтау (3D Көз алмасы және Карточка)</h3>
+<div class="row"><button class="b on" id="eR">Сол көзді жабу (Оң көзбен қарау)</button><button class="b" id="eL">Оң көзді жабу (Сол көзбен қарау)</button></div>
+<label>Көзден арақашықтық (5 см – 50 см): <b id="dv">40 см</b><input type="range" id="ds" min="5" max="50" value="40"></label><p id="s1"></p></div>
+<div class="e" hidden><h3>2-тәжірибе: Түстерді алмастыру (3D Шыны сынауықтар мен бояулар)</h3>
+<div class="row"><button class="b mx">Жасыл + Көк (Көкшіл)</button><button class="b mx">Сары + Қызыл (Қызғылт сары)</button><button class="b mx">Қызыл + Көк (Күлгін)</button><button class="b mx">Қызғылт сары + Жасыл (Қоңырқай-сары)</button></div>
+<p id="s2" class="mu">Батырманы бас: қылқалам бояуды алып, ортаңғы сынауыққа батырады.</p></div>
+<div class="e" hidden><h3>3-тәжірибе: Ауа және сүйек өткізгіштігі (3D Камертондар C128 және C2048)</h3>
+<div class="row"><button class="b fk on" data-f="128">128 Гц (С128)</button><button class="b fk" data-f="2048">2048 Гц (С2048)</button></div>
+<div class="row"><button class="b" id="st">1. Камертонды соғу (Дірілдету)</button><button class="b" id="ai">2. Ауа өткізгіштігі (Құлақ түтігіне жақындату)</button><button class="b" id="bn">3. Сүйек өткізгіштігі (Емізікше өсіндіге тақау)</button></div>
+<p>Секундомер: <b id="sw">0.0 с</b></p><p id="s3" class="mu">Алдымен камертонды соғ, содан кейін өткізгіштікті таңда.</p></div></div></div>
+<aside id="nb"><h2>Зертханалық жұмыс №13</h2><p class="mu">Соқыр дақты анықтау. Түстерді алмастыра отырып, сүйек және ауа өткізгіштігін анықтау.</p>
+<div class="card"><h4>Мақсаты</h4><p>Торлы қабықтағы соқыр дақты табу. Түстерді алмастыра отырып, сүйек және ауа өткізгіштігін анықтау.</p></div>
+<div class="card"><h4>1-тәжірибе: Соқыр дақ байқалған қашықтық</h4>
+<p><label>Оң көз, см <input id="xr" type="number" min="0" max="60"></label> <button class="b" id="wr">Қазіргі қашықтықты жазу</button></p>
+<p><label>Сол көз, см <input id="xl" type="number" min="0" max="60"></label> <button class="b" id="wl">Қазіргі қашықтықты жазу</button></p></div>
+<div class="card"><h4>2-тәжірибе: Түстерді араластыру нәтижесі</h4><textarea id="r2" rows="4" placeholder="Мысалы: Жасыл + Көк → Көкшіл"></textarea></div>
+<div class="card"><h4>3-тәжірибе: Нәтижелер кестесі</h4>
+<table><thead><tr><th rowspan="2">Камертон</th><th colspan="2">Зерттелуші дыбысты еститін уақыт, секундпен</th></tr><tr><th>Ауа өткізгіштігі</th><th>Сүйек өткізгіштігі</th></tr></thead>
+<tbody><tr><th>С128 Гц</th><td><input id="t128a" type="number" min="0"></td><td><input id="t128b" type="number" min="0"></td></tr>
+<tr><th>С2048 Гц</th><td><input id="t2048a" type="number" min="0"></td><td><input id="t2048b" type="number" min="0"></td></tr></tbody></table></div>
+<p><button class="b on" id="chk">Тексеру</button></p><div id="res" aria-live="polite"></div>
+<div class="card"><h4>14. Қорытынды жаса: Соқыр дақтың пайда болу себебін және дыбыстың ауа мен сүйек арқылы өткізілу уақытының айырмашылығын түсіндір.</h4>
+<textarea id="cl" rows="5" placeholder="Қорытындыңды осында жаз..."></textarea><p><button class="b" id="mdl">Үлгі қорытындыны көру</button></p>
+<p id="mt" hidden>Көру жүйкесі торлы қабықтан шығатын жерде жарық сезетін жасушалар (таяқшалар мен сауыттар) болмайды. Сәуле осы нүктеге түскенде көру жүйкесі сигнал алмайды, сондықтан бейне көрінбейді. Бұл соқыр дақ. Екі көз бір-бірін толықтырады, сондықтан күнделікті өмірде оны байқамаймыз. Ауа арқылы дыбыс сыртқы есту түтігі, құлақ жарғағы және есту сүйекшелері арқылы күшейіп ұлуға жетеді, сондықтан ол ұзағырақ естіледі (шамамен 25–35 с). Сүйек арқылы дыбыс бас сүйегінің тығыз тіндерінде әлсіреп барады, сондықтан есту уақыты қысқа (шамамен 12–18 с). Дені сау адамда ауа өткізгіштігінің уақыты сүйек өткізгіштігінен ұзақ.</p></div></aside>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cv=$('#gl'),gl=cv.getContext('webgl',{antialias:true});
+if(!gl)document.body.innerHTML='<p style="padding:20px">Браузеріңіз WebGL қолдамайды.</p>';
+const VS=`attribute vec3 p,n;uniform mat4 uM,uVP;uniform mat3 uN;varying vec3 wp,wn;varying float ly;void main(){vec4 w=uM*vec4(p,1.);wp=w.xyz;wn=uN*n;ly=p.y;gl_Position=uVP*w;}`;
+const FS=`precision highp float;varying vec3 wp,wn;varying float ly;uniform vec4 uC,uC2,uMt;uniform vec3 uE,uEye,uCut;uniform float uT;
+void main(){if(wp.y>uCut.x||wp.x>uCut.y||wp.x<uCut.z)discard;
+vec3 n=normalize(wn),v=normalize(uEye-wp);if(dot(n,v)<0.)n=-n;vec3 c=uC.rgb;
+if(uC2.a>0.)c=mix(c,uC2.rgb,smoothstep(0.,.5,uC2.a*1.5-(1.-ly)+.12*sin(ly*14.+uT*2.)*uC2.a*(1.-uC2.a)));
+vec3 L=normalize(vec3(.5,1.,.6)),L2=normalize(vec3(-.6,.4,-.5)),h=normalize(L+v),r=reflect(-v,n);
+float ao=mix(.5,1.,smoothstep(-8.,2.,wp.y))*(.72+.28*(.5+.5*n.y));
+float d=max(dot(n,L),0.)*.75+max(dot(n,L2),0.)*.25;
+vec3 env=mix(vec3(.12,.14,.2),vec3(.9,.95,1.),smoothstep(-.3,.8,r.y))+.4*pow(max(dot(r,L),0.),30.);
+vec3 col=c*(vec3(.3,.32,.38)*ao+d*ao)+pow(max(dot(n,h),0.),uMt.y)*uMt.x;
+col=mix(col,env*c*1.3,uMt.z);float f=pow(1.-max(dot(n,v),0.),3.)*uMt.w;col=mix(col,env,f*.7)+uE;
+gl_FragColor=vec4(col,clamp(uC.a+f*.5,0.,1.));}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'n');gl.linkProgram(pr);gl.useProgram(pr);
+gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+const U={};'uM uN uVP uC uC2 uMt uE uEye uCut uT'.split(' ').forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+// math
+const mul=(a,b)=>{const o=[];for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o},
+M=(...a)=>a.reduce(mul),T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],S=(x,y=x,z=x)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1],
+RX=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},RZ=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]},
+sub=(a,b)=>a.map((v,i)=>v-b[i]),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},
+sc3=(v,k)=>v.map(x=>x*k),ss=(a,b,x)=>{x=Math.min(Math.max((x-a)/(b-a),0),1);return x*x*(3-2*x)},mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const persp=(f,a,n,z)=>{const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0]},
+look=(e,t)=>{const f=nz(sub(t,e)),s=nz(cr(f,[0,1,0])),u=cr(s,f);return[s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,-(s[0]*e[0]+s[1]*e[1]+s[2]*e[2]),-(u[0]*e[0]+u[1]*e[1]+u[2]*e[2]),f[0]*e[0]+f[1]*e[1]+f[2]*e[2],1]},
+ori=(a,b,r,l)=>{const d=sub(b,a),L=Math.hypot(...d),y=d.map(v=>v/L),x=nz(cr(y,Math.abs(y[1])>.9?[1,0,0]:[0,1,0])),z=cr(x,y);l=l??L;return[x[0]*r,x[1]*r,x[2]*r,0,y[0]*l,y[1]*l,y[2]*l,0,z[0]*r,z[1]*r,z[2]*r,0,a[0],a[1],a[2],1]},
+NM=m=>{const a=[m[0],m[1],m[2]],b=[m[4],m[5],m[6]],c=[m[8],m[9],m[10]],bc=cr(b,c),d=a[0]*bc[0]+a[1]*bc[1]+a[2]*bc[2]||1;return[...bc,...cr(c,a),...cr(a,b)].map(v=>v/d)};
+// meshes
+const mk=(P,Ix)=>{const b=gl.createBuffer(),i=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(P),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(Ix),gl.STATIC_DRAW);return{b,i,n:Ix.length}},
+grid=(nu,nv,f)=>{const P=[],Ix=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)P.push(...f(i/nu,j/nv));for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;Ix.push(a,b,a+1,b,b+1,a+1)}return{P,Ix}},
+join=(...g)=>{let P=[],Ix=[];g.forEach(x=>{const o=P.length/6;P=P.concat(x.P);Ix=Ix.concat(x.Ix.map(i=>i+o))});return mk(P,Ix)},TAU=6.2832,
+sph=join(grid(24,32,(u,v)=>{const t=u*Math.PI,f=v*TAU,x=Math.sin(t)*Math.cos(f),y=Math.cos(t),z=Math.sin(t)*Math.sin(f);return[x,y,z,x,y,z]})),
+tor=join(grid(32,12,(u,v)=>{const a=u*TAU,b=v*TAU,r=.28,c=1+r*Math.cos(b);return[c*Math.cos(a),r*Math.sin(b),c*Math.sin(a),Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a)]})),
+cyl=k=>join(grid(1,24,(u,v)=>{const a=v*TAU,r=1-u*(1-k);return[r*Math.cos(a),u,r*Math.sin(a),Math.cos(a),0,Math.sin(a)]}),grid(1,24,(u,v)=>{const a=v*TAU,r=u*k;return[r*Math.cos(a),1,r*Math.sin(a),0,1,0]}),grid(1,24,(u,v)=>{const a=v*TAU;return[u*Math.cos(a),0,u*Math.sin(a),0,-1,0]})),
+cy=cyl(1),cyp=cyl(.15),cyh=cyl(1.4),
+box=(()=>{const P=[],Ix=[];[[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]].forEach(([ax,s],f)=>{const a=(ax+1)%3,b=(ax+2)%3;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([p,q])=>{const v=[0,0,0],n=[0,0,0];v[ax]=s;v[a]=p;v[b]=q;n[ax]=s;P.push(...v.map(x=>x*.5),...n)});const o=f*4;Ix.push(o,o+1,o+2,o,o+2,o+3)});return mk(P,Ix)})();
+let cut,c2;const NC=()=>{cut=[1e3,1e3,-1e3];c2=[0,0,0,0]},MT={m:[.9,100,.9,0],g:[1,120,0,1],d:[.25,24,0,0],n:[0,1,0,0],l:[.6,50,0,.5]};NC();
+function dr(m,Mx,c,mt=MT.d,e=[0,0,0]){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);
+gl.uniformMatrix4fv(U.uM,false,Mx);gl.uniformMatrix3fv(U.uN,false,NM(Mx));gl.uniform4fv(U.uC,c);gl.uniform4fv(U.uC2,c2);gl.uniform4fv(U.uMt,mt);gl.uniform3fv(U.uE,e);gl.uniform3fv(U.uCut,cut);gl.depthMask(c[3]>.97);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+const sT=(el,t)=>{if(el._t!==t){el.textContent=t;el._t=t}};
+// ===== 1-тәжірибе: көз =====
+const ER=3,Rr=2.85,N=[1.5,0,0],K=.4,SS=5.76,s1={r:1,d:40,cz:1.15,v:[1,1],a:[0,0],dp:[-2.6,0,-1.1],rh:[-1,0,0],xc:20},
+hit=P=>{const d=nz(sub(N,P)),b=N[0]*d[0],t=-b+Math.sqrt(b*b-N[0]*N[0]+Rr*Rr);return[N[0]+t*d[0],0,t*d[2]]},vf=$('#vf').getContext('2d');
+function inset(){const x=vf;x.fillStyle='#fff';x.fillRect(0,0,140,56);const[a,b]=s1.v;x.globalAlpha=a;x.strokeStyle='#1a33c0';x.lineWidth=3;x.beginPath();x.moveTo(30,14);x.lineTo(30,42);x.moveTo(16,28);x.lineTo(44,28);x.stroke();
+x.globalAlpha=b;x.fillStyle='#000';x.beginPath();x.arc(108,28,11,0,7);x.fill();x.globalAlpha=1;x.strokeStyle='#e33';x.lineWidth=1.5;x.beginPath();x.arc(s1.r?30:108,28,17,0,7);x.stroke()}
+function draw1(t){const sg=s1.r?1:-1,hs=K*SS/2;s1.cz+=(sg*hs-s1.cz)*.08;
+const xc=N[0]+K*(s1.d+1.5),xo=xc-.1,zx=s1.cz-hs,zc=s1.cz+hs,ob=[[xo,0,zx],[xo,0,zc]],cl=[[.3,.85,1],[1,.6,.15]],
+an=ob.map(P=>Math.atan2(sg*P[2],P[0]-N[0])*57.3),vs=an.map(a=>ss(2.5,4.5,Math.abs(a-15)));
+const dp=hit([N[0]+Math.cos(.2618)*10,0,sg*Math.sin(.2618)*10]),rh=nz(dp),g=(1-Math.min(...vs))*(.6+.4*Math.sin(t*5));Object.assign(s1,{v:vs,a:an,dp,rh,xc});
+dr(box,M(T(10,-5.2,0),S(70,.4,26)),[.3,.23,.17,1]);
+cut=[0,2.25,-1e3];dr(sph,S(ER),[.96,.95,.92,1],[.3,30,0,0]);
+cut=[0,1.2,-1e3];dr(sph,S(Rr),[.9,.42,.3,1],[.15,10,0,0]);
+cut=[0,1e3,-1e3];dr(cy,ori(sc3(rh,2.7),sc3(rh,8),.5),[.96,.86,.55,1]);dr(cy,ori(sc3(rh,2.78),sc3(rh,2.9),.5),[.98,.9,.6,1],MT.n,[g*.9,g*.55,0]);
+dr(tor,M(T(2.35,0,0),RZ(1.5708),S(1.5,.35,1.5)),[.2,.42,.55,1],[.5,40,0,0]);NC();
+dr(box,M(T(xc,0,s1.cz),S(.12,4.2,6.4)),[.97,.95,.88,1],[.05,10,0,0]);
+dr(box,M(T(xo,0,zx),S(.06,1.3,.2)),[.1,.2,.75,1]);dr(box,M(T(xo,0,zx),S(.06,.2,1.3)),[.1,.2,.75,1]);
+dr(cy,M(T(xo+.03,0,zc),RZ(1.5708),S(.55,.06,.55)),[.02,.02,.02,1]);
+dr(cy,ori([xc+.1,-5,s1.cz],[xc+.1,-2.1,s1.cz],.12),[.6,.62,.66,1],MT.m);dr(cy,ori([xc+.1,-5,s1.cz],[xc+.1,-4.85,s1.cz],.9),[.5,.52,.56,1],MT.m);
+cut=[0,1e3,-1e3];dr(sph,M(T(1.75,0,0),S(.5,1,1)),[.95,.85,.5,.55],MT.g);cut=[0,1e3,2.2];dr(sph,M(T(1.8,0,0),S(1.5,2,2)),[.85,.95,1,.18],MT.g);NC();
+if(g>.02)dr(sph,M(T(...dp),S(.8)),[1,.8,.2,.4*g],MT.n,[g,g*.6,0]);
+ob.forEach((P,i)=>{const I=hit(P),k=vs[i],o=cl[i],e=sc3(o,.8);[.7,-.7].forEach(z=>{const A=[2.3,0,z];dr(cy,ori(P,A,.04),[...o,.5],MT.n,e);dr(cy,ori(A,I,.04),[...o,.8*k],MT.n,e)});dr(sph,M(T(...sc3(I,.985)),S(.22)),[...o,k],MT.n,e)});
+const mn=Math.min(...vs),ix=vs[0]<vs[1]?0:1;
+sT($('#s1'),mn<.25?`Соқыр дақ табылды! ${['Крест','Қара дөңгелек'][ix]} жоғалды: сәуле көру жүйкесі шығатын жерге түсті (бұрыш ≈ ${an[ix].toFixed(0)}°). Қашықтықты жазып ал.`:`Бір көзді жап, ашық көзбен ${s1.r?'крестке':'қара дөңгелекке'} қарап, карточканы жақындат немесе алыстат. Екінші фигура жоғалатын қашықтықты тап.`);inset()}
+// ===== 2-тәжірибе: түстер =====
+const PC=[[.85,.1,.1],[.98,.85,.1],[.1,.62,.2],[.1,.25,.85],[1,.5,.05]],PN=['Қызыл','Сары','Жасыл','Көк','Қызғылт сары'],W=[.75,.88,.95],
+MX=[[2,3,'Көкшіл',[.1,.7,.8]],[1,0,'Қызғылт сары',[1,.5,.05]],[0,3,'Күлгін',[.5,.15,.7]],[4,2,'Қоңырқай-сары',[.7,.55,.15]]],
+bl=i=>[-6.5+(i-2)*1.45,.5,2.2+(i%2?.55:-.55)],TX=[-2.2,0,2.2],HP=[-3.5,6.5,3.2],s2={A:PC[2],B:PC[3],c0:W,c1:W,k:1,bp:HP,q:[],bc:[.9,.82,.65],busy:0};
+function mix(i){if(s2.busy)return;const[a,b,nm,rs]=MX[i];s2.busy=1;Object.assign(s2,{A:PC[a],B:PC[b],c0:W,c1:W,k:1,bc:[.9,.82,.65]});sT($('#s2'),'Бояулар араластырылуда...');
+const go=(p,d,f)=>s2.q.push({to:p,d,f}),up=[0,7.6,0],dip=(j,tg)=>{const P=bl(j),H=[P[0],2.4,P[2]];go(H,.8);go(P,.45,()=>s2.bc=PC[j]);go(H,.45);go(up,.9);go([0,3.4,0],.6,()=>{s2.c0=mx(s2.c0,s2.c1,s2.k);s2.c1=tg;s2.k=0})};
+dip(a,mx(W,PC[a],.85));go(up,.6);dip(b,rs);go(up,.7);
+go(HP,1.2,()=>{s2.busy=0;sT($('#s2'),`Нәтиже: ${PN[a]} + ${PN[b]} = ${nm}. Ортаңғы сынауықты бастапқы түстермен салыстыр.`);const r=$('#r2');r.value+=(r.value?'\n':'')+`${PN[a]} + ${PN[b]} → ${nm}`})}
+function draw2(t,dt){s2.k=Math.min(1,s2.k+dt/2.2);const q=s2.q;
+if(q.length){const s=q[0];s.t=(s.t||0)+dt;s.f0=s.f0||s2.bp.slice();const u=Math.min(s.t/s.d,1),e=u*u*(3-2*u);s2.bp=s.f0.map((v,i)=>v+(s.to[i]-v)*e);if(u>=1){q.shift();s.f&&s.f()}}
+const wd=[.45,.3,.2,1],bp=s2.bp,dv=nz([.15,1,.08]);
+dr(box,M(T(-1,-.3,0),S(26,.5,14)),[.38,.27,.18,1]);dr(box,M(T(0,.18,0),S(8.4,.36,2.8)),wd);dr(box,M(T(0,2.6,0),S(7.4,.3,1.5)),wd);[-3.6,3.6].forEach(x=>dr(box,M(T(x,1.5,0),S(.3,2.6,1.8)),wd));
+dr(sph,M(T(-6.5,.2,2.2),S(4.2,.15,2.4)),[.9,.85,.75,1],[.5,60,0,0]);PC.forEach((c,i)=>{const p=bl(i);dr(sph,M(T(p[0],.4,p[2]),S(.45,.2,.45)),[...c,1],[.9,80,0,0])});
+const e=bp.map((v,i)=>v+dv[i]*1.1),f=bp.map((v,i)=>v+dv[i]*1.9),h=bp.map((v,i)=>v+dv[i]*6.5);
+dr(cyp,ori(e,bp,.17),[...s2.bc,1]);dr(cy,ori(e,f,.18),[.9,.9,.95,1],MT.m);dr(cyh,ori(f,h,.15),[.55,.3,.14,1],[.6,50,0,0]);
+const bc=mx(s2.c0,s2.c1,Math.max(0,Math.min(1,(s2.k-.5)*2)));
+TX.forEach((x,i)=>{const L=ori([x,.8,0],[x,4.27,0],.46);if(i==1){c2=[...s2.c1,s2.k];dr(cy,L,[...s2.c0,.85],MT.l);c2=[0,0,0,0];dr(sph,M(T(x,.8,0),S(.46)),[...bc,.85],MT.l)}else{const c=i?s2.B:s2.A;dr(cy,L,[...c,.85],MT.l);dr(sph,M(T(x,.8,0),S(.46)),[...c,.85],MT.l)}});
+TX.forEach(x=>{dr(cy,ori([x,.8,0],[x,6,0],.56),[.8,.92,1,.16],MT.g);dr(sph,M(T(x,.8,0),S(.56)),[.8,.92,1,.16],MT.g);dr(tor,M(T(x,6,0),S(.6,.45,.6)),[.85,.95,1,.35],MT.g)})}
+// ===== 3-тәжірибе: камертон =====
+const PO={idle:{p:[5.4,-3,1.2],a:0},air:{p:[-.3,-3.05,3.45],a:0},away:{p:[-.3,-3.05,5.6],a:0},bone:{p:[-1.45,-1.05,2.7],a:.6}},CO=[-.3,-.1,.35],SK=[.9,.66,.55,1],
+s3={f:128,st:0,ts:-99,m:0,t0:0,T:0,p:[5.4,-3,1.2],a:0};let ac,os,gn;
+const stp=()=>{try{os&&os.stop()}catch(e){}os=0},now=()=>performance.now()/1000;
+function snd(f,v,T){try{ac=ac||new AudioContext();stp();os=ac.createOscillator();gn=ac.createGain();os.frequency.value=f;os.connect(gn);gn.connect(ac.destination);const n=ac.currentTime;gn.gain.setValueAtTime(v,n);gn.gain.exponentialRampToValueAtTime(.0005,n+T);os.start();os.stop(n+T+.1)}catch(e){}}
+function fin(){const m=s3.m,id='#t'+s3.f+(m=='air'?'a':'b');$(id).value=s3.T;sT($('#sw'),s3.T.toFixed(1)+' с');sT($('#s3'),`Дыбыс ${s3.T} секундтан кейін естілмей қалды (${m=='air'?'ауа':'сүйек'} өткізгіштігі, С${s3.f}). Нәтиже кестеге жазылды, қаласаң өзгерте аласың.`);s3.m=0;s3.st=0;stp()}
+function fork(p,a,va,t){const v=va*.09*Math.sin(t*(s3.f==128?38:76)),B=M(T(...p),RX(a)),c=[.82,.84,.88,1],m=MT.m;
+dr(cy,M(B,S(.1,1.3,.1)),c,m);dr(sph,M(B,S(.16)),c,m);dr(box,M(B,T(0,1.35,0),S(.74,.2,.34)),c,m);[-1,1].forEach(s=>dr(box,M(B,T(s*(.26+v),3.1,0),S(.2,3.5,.34)),c,m))}
+function draw3(t,dt){const n=now();let el=0;if(s3.m){el=n-s3.t0;if(el>=s3.T){fin();el=0}else sT($('#sw'),el.toFixed(1)+' с')}
+const away=s3.m=='air'&&el%5>4,g=PO[s3.m=='air'?(away?'away':'air'):s3.m=='bone'?'bone':'idle'];s3.p=mx(s3.p,g.p,.08);s3.a+=(g.a-s3.a)*.08;
+const rem=s3.m?Math.max(0,1-el/s3.T):0,glow=s3.m?.4+.3*Math.sin(t*12):0,mp=.5+.5*Math.sin(t*4);
+dr(box,M(T(0,-4.6,0),S(24,.4,14)),[.2,.26,.3,1]);
+dr(sph,M(T(2.55,-.3,0),S(.4,.55,.35)),SK);dr(cy,ori([-.2,-4.5,0],[-.2,-2.7,0],1.25),SK);
+dr(sph,M(T(-.3,0,2.55),S(.75,1.2,.2)),[.9,.62,.52,1]);dr(cy,ori([-.3,0,2.75],[-.3,0,.95],.2),[.4,.12,.12,1]);dr(cy,ori([-.3,0,.98],[-.3,0,.92],.26),[.8,.8,.85,1]);
+dr(sph,M(T(-1.45,-1.05,2.2),S(.55,.75,.45)),[.9,.65,.55,1]);dr(tor,M(T(-1.45,-1.05,2.72),RX(1.5708),S(.5)),[.3,.9,.8,.6],MT.n,[0,.7*mp,.6*mp]);
+[0,1,2].forEach(i=>dr(sph,M(T(-.3,.1+i*.05,.8-i*.2),S(.1)),[.9,.88,.8,1]));
+for(let i=0;i<28;i++){const a=i*.5,r=.4*(1-i/36);dr(sph,M(T(CO[0]+r*Math.cos(a),CO[1]+i*.025-.35,CO[2]+r*Math.sin(a)),S(.17*(1-i/60))),[.95,.75,.3,1],[.8,60,.4,0],[glow,glow*.6,0])}
+fork(s3.p,s3.a,Math.exp(-(n-s3.ts)/18),t);
+dr(sph,M(T(-.9,-.45,1.35),S(.85,.7,.95)),[.93,.9,.8,.55]);
+if(s3.m){const air=s3.m=='air',P=air?[[-.3,0,3.3],[-.3,0,.95],CO]:[[-1.45,-1.05,2.6],[-.9,-.6,1.4],CO],L=[0,1].map(i=>Math.hypot(...sub(P[i+1],P[i]))),tot=L[0]+L[1],o=air?[.3,.8,1]:[1,.7,.2];
+for(let i=0;i<6;i++){let u=((t*.45+i/6)%1)*tot;const j=u>L[0]?1:0;u-=j?L[0]:0;const a=P[j],d=nz(sub(P[j+1],a)),p=a.map((v,k)=>v+d[k]*u),r=air&&!j?.3+u*.18:.3;dr(tor,ori(p,p.map((v,k)=>v+d[k]),r,r),[...o,.6*rem*(away?.25:1)],MT.n,sc3(o,.8))}}
+dr(sph,S(2.35,3,2.15),[.93,.9,.8,.28],[.4,40,0,.5]);dr(sph,S(2.7,3.3,2.5),[.95,.72,.6,.2],[.5,40,0,1])}
+// ===== камера, белгілер, цикл =====
+const cam=[{y:0,p:.95,d:27,t:[9,0,0]},{y:.12,p:.32,d:19,t:[-2.5,2.7,.5]},{y:.15,p:.2,d:16,t:[1,-.5,1.5]}],LB=[[],[],[]];let sc=0,VP,T0=0;
+const addL=(i,x,f)=>{const e=document.createElement('span');e.textContent=x;$('#lb').append(e);LB[i].push([e,f])};
+addL(0,'Қасаң қабық',()=>[3.3,.2,0]);addL(0,'Көз бұршағы',()=>[1.75,0,.1]);addL(0,'Торлы қабық',()=>[-1.4,0,(s1.r?1:-1)*2.5]);addL(0,'Соқыр дақ',()=>s1.dp);addL(0,'Көру жүйкесі',()=>sc3(s1.rh,5.6));addL(0,'Карточка',()=>[s1.xc,2.4,s1.cz]);
+addL(1,'Бастапқы түс 1',()=>[-2.2,6.6,0]);addL(1,'Қоспа (нәтиже)',()=>[0,6.6,0]);addL(1,'Бастапқы түс 2',()=>[2.2,6.6,0]);addL(1,'Бояу палитрасы',()=>[-6.5,.9,2.2]);
+addL(2,'Сыртқы есту түтігі',()=>[-.3,.55,2.8]);addL(2,'Емізікше өсінді',()=>[-1.45,-1.8,2.5]);addL(2,'Ұлу',()=>CO);addL(2,'Құлақ жарғағы',()=>[-.3,.45,.95]);addL(2,'Камертон',()=>[s3.p[0],s3.p[1]+5.2,s3.p[2]]);
+let dg=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);dg=[e.clientX,e.clientY]};
+cv.onpointermove=e=>{if(!dg)return;const c=cam[sc];c.y-=(e.clientX-dg[0])*.008;c.p=Math.max(-1.45,Math.min(1.45,c.p+(e.clientY-dg[1])*.008));dg=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=()=>dg=0;cv.onwheel=e=>{e.preventDefault();const c=cam[sc];c.d=Math.max(6,Math.min(70,c.d*Math.exp(e.deltaY*.001)))};
+function frame(ms){const t=ms/1000,dt=Math.min(t-T0,.05),w=cv.clientWidth,h=cv.clientHeight,q=Math.min(devicePixelRatio||1,2);T0=t;requestAnimationFrame(frame);if(!w||!h)return;
+if(cv.width!=(w*q|0)||cv.height!=(h*q|0)){cv.width=w*q;cv.height=h*q}
+gl.viewport(0,0,cv.width,cv.height);gl.depthMask(true);gl.clearColor(.06,.08,.12,1);gl.clear(16640);
+const c=cam[sc],e=[c.t[0]+c.d*Math.cos(c.p)*Math.sin(c.y),c.t[1]+c.d*Math.sin(c.p),c.t[2]+c.d*Math.cos(c.p)*Math.cos(c.y)];
+VP=mul(persp(.8,w/h,.5,200),look(e,c.t));gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform3fv(U.uEye,e);gl.uniform1f(U.uT,t%100);NC();[draw1,draw2,draw3][sc](t,dt);
+LB.forEach((a,i)=>a.forEach(([el,f])=>{if(i!=sc){el.hidden=true;return}const p=f(),x=VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12],y=VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13],z=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];el.hidden=z<=0;el.style.transform=`translate(${(x/z*.5+.5)*w}px,${(.5-y/z*.5)*h}px)`}))}
+requestAnimationFrame(frame);
+// ===== интерфейс =====
+$$('[data-i]').forEach(b=>b.onclick=()=>{sc=+b.dataset.i;$$('[data-i]').forEach(x=>x.classList.toggle('on',x==b));$$('.e').forEach((x,i)=>x.hidden=i!=sc);$('#in').hidden=sc!=0});
+const eye=r=>{s1.r=r;$('#eR').classList.toggle('on',!!r);$('#eL').classList.toggle('on',!r)};$('#eR').onclick=()=>eye(1);$('#eL').onclick=()=>eye(0);
+$('#ds').oninput=e=>{s1.d=+e.target.value;$('#dv').textContent=s1.d+' см'};$('#wr').onclick=()=>$('#xr').value=s1.d;$('#wl').onclick=()=>$('#xl').value=s1.d;
+$$('.mx').forEach((b,i)=>b.onclick=()=>mix(i));
+$$('.fk').forEach(b=>b.onclick=()=>{if(s3.m)return;s3.f=+b.dataset.f;s3.st=0;stp();$$('.fk').forEach(x=>x.classList.toggle('on',x==b))});
+$('#st').onclick=()=>{if(s3.m)return;s3.st=1;s3.ts=now();snd(s3.f,.05,40);sT($('#s3'),`С${s3.f} камертоны соғылды, тілдері дірілдеп тұр. Енді өткізгіштікті таңда.`)};
+function run(m){if(s3.m)return;if(!s3.st){sT($('#s3'),'Алдымен камертонды соғ (1-түйме)!');return}
+s3.m=m;s3.T=m=='air'?25+Math.round(Math.random()*10):12+Math.round(Math.random()*6);s3.t0=now();snd(s3.f,.3,s3.T);
+sT($('#s3'),m=='air'?'Ауа өткізгіштігі: дыбыс құлақ түтігі, құлақ жарғағы арқылы ұлуға барады. Әр 5 секунд сайын камертон 1 секундқа алыстатылады (құлақ үйренбеуі үшін). Дыбыс сөнгенше күт.':'Сүйек өткізгіштігі: діріл емізікше өсінді мен бас сүйегі арқылы ұлуға барады. Дыбыс сөнгенше күт.')}
+$('#ai').onclick=()=>run('air');$('#bn').onclick=()=>run('bone');$('#mdl').onclick=()=>$('#mt').hidden=!$('#mt').hidden;
+$('#chk').onclick=()=>{let s=0;const L=[],v=i=>parseFloat($(i).value.replace(',','.')),add=(ok,t)=>L.push(`<li class="${ok?'ok':'er'}">${ok?'✔':'✘'} ${t}</li>`);
+[['#xr','Оң көз'],['#xl','Сол көз']].forEach(([i,n])=>{const x=v(i),ok=x>=15&&x<=25;if(ok)s+=2;add(ok,`${n}: ${isNaN(x)?'мән енгізілмеген':x+' см'}. Соқыр дақ 15–25 см аралығында байқалады.`)});
+const rs=$('#r2').value.toLowerCase().split('\n').map(l=>l.split(/[→=]/).pop());let n=0;['көкшіл','қызғылт сары','күлгін','қоңыр'].forEach(k=>rs.some(r=>r.includes(k))&&n++);s+=n*.5;add(n==4,`Түстерді араластыру: ${n}/4 дұрыс нәтиже.`);
+[128,2048].forEach(f=>{const a=v('#t'+f+'a'),b=v('#t'+f+'b'),ok=a>0&&b>0&&a>b;if(ok)s+=1.5;add(ok,`С${f} Гц: ${isNaN(a+b)?'мәндер толық емес':`ауа ${a} с, сүйек ${b} с`}. Дені сау адамда ауа өткізгіштігінің уақыты сүйек өткізгіштігінен ұзақ.`)});
+const ok=$('#cl').value.trim().length>=40;if(ok)s++;add(ok,'Қорытынды жазылған (кемінде 40 таңба).');
+$('#res').innerHTML=`<b>Балл: ${s} / 10</b><ul>${L.join('')}</ul>`;sendLabResult(s,10,13)};
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>

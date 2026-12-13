@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><title>№9 зертханалық жұмыс — Сүйектің құрылысы</title>
+<meta name="claude:search" content="Interactive 3D virtual biology lab in Kazakh for Grade 8: macro and microscopic bone structure, 3D osteon, and the bone chemistry experiment with normal, decalcified and calcined bones. Rotate and zoom the models, stretch or bend the bones, fill in the lab table and check your score. Similar to a virtual dissection or anatomy simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1ea;--pn:#fff;--tx:#23201a;--mt:#6b6458;--ac:#b4562a;--bd:#d9d2c3;--ok:#2e9e5b;--no:#d1453b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14120f;--pn:#1f1c17;--tx:#eee8dc;--mt:#a39b8b;--ac:#d0693a;--bd:#3a352c}}
+:root[data-theme=dark]{--bg:#14120f;--pn:#1f1c17;--tx:#eee8dc;--mt:#a39b8b;--ac:#d0693a;--bd:#3a352c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+header{padding:10px 14px}h1{font-size:18px;margin:0}header p{margin:3px 0 0;color:var(--mt);font-size:13px}h2,h3{margin:4px 0 8px;font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding:0 12px 16px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--bd);background:var(--pn);color:var(--tx);border-radius:8px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+canvas{width:100%;height:min(64vh,540px);display:block;border-radius:10px;background:radial-gradient(circle at 50% 40%,#3a4660,#10141f);touch-action:none;cursor:grab}
+#st{min-height:42px;font-size:13px;color:var(--mt);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{border:1px solid var(--bd);padding:4px;vertical-align:top}th{background:var(--bg);text-align:left}
+select{width:100%;font:inherit;font-size:12px;padding:3px;background:var(--pn);color:var(--tx);border:2px solid var(--bd);border-radius:6px}
+select.ok{border-color:var(--ok);background:rgba(46,158,91,.2)}select.no{border-color:var(--no);background:rgba(209,69,59,.2)}
+textarea{width:100%;min-height:90px;font:inherit;padding:6px;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px}
+#sc{font-weight:600;margin:4px 0 10px}#mo{background:var(--bg);border-left:4px solid var(--ac);padding:8px 10px;border-radius:6px}
+</style></head><body>
+<header><h1>№9 зертханалық жұмыс. Сүйектің макро- және микроскопиялық құрылысы</h1><p>«Сүйектің химиялық құрамы» деген көрнекі көрсетілетін тәжірибе. Мақсаты: табиғи және өзгертілген сүйектің микроскопиялық және макроскопиялық құрылысын зерттеу негізінде сүйектің химиялық құрамы мен құрылымының әртүрлі құрамбөліктерінің рөлін анықтау.</p></header>
+<main><section class="pn"><div class="ctl" id="tabs"></div><div class="ctl" id="ctl"></div><canvas id="cv" aria-label="3D көрініс"></canvas><p id="st"></p></section>
+<section class="pn"><h2>Зертханалық дәптер</h2><table id="tb"></table><div class="ctl" style="margin-top:8px"><button id="chk">Тексеру</button></div><p id="sc"></p>
+<h3>Қорытынды</h3><p>Қорытынды: Сүйек элементтері мен сүйек ұлпасының, оның химиялық құрамбөліктері мен қасиеттерінің өзара байланысы туралы қорытынды жасаңдар.</p>
+<textarea id="cc" placeholder="Қорытындыңызды осы жерге жазыңыз..."></textarea><div class="ctl" style="margin-top:8px"><button id="mdl">Үлгі қорытындыны көру</button></div>
+<p id="mo" hidden>Сүйектің құрамында органикалық (оссеин) және бейорганикалық (кальций тұздары) заттар бар. Органикалық заттар сүйекке иілгіштік пен серпімділік береді: сүйекті тұз қышқылына салғанда минералды тұздар еріп кетеді, сондықтан ол жұмсарып, түйінге дейін иіледі. Минералды тұздар сүйекке қаттылық пен беріктік береді: сүйекті күйдіргенде органикалық заттар жанып кетеді, сүйек морт болып, сынып үгітіледі. Тек екі құрамбөліктің қатынасы ғана сүйекті әрі берік, әрі серпімді етеді. Тығыз және кемікті зат, сүйек кемігі қуысы мен остеондардың құрылысы сүйектің жеңіл әрі жүктемеге төзімді болуын қамтамасыз етеді.</p></section></main>
+<script>
+const $=i=>document.getElementById(i),cv=$('cv'),X=cv.getContext('2d'),PI=Math.PI,C=Math.cos,Sn=Math.sin;
+let W,H,S=100,yaw=0,pit=.12,zm=1,mode=0,P=[],LB=[],show=0,peelOn=0,peel=0,act=0,at=0,dn=0,D=1,OFF=[0,0,0],XF=0,sd=1;
+const R=()=>(sd=sd*16807%2147483647)/2147483647,h=k=>(Sn(k*12.9898)*43758.5453%1+1)%1,
+sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)},jit=(c,k,a)=>{const m=1-a/2+a*h(k);return c.map(x=>x*m)};
+// ---- 3D engine ----
+const G=(f,nu,nv,c,o={})=>{const g=[];for(let i=0;i<=nu;i++){g[i]=[];for(let j=0;j<=nv;j++){let p=f(i/nu,j/nv);if(XF)p=XF(p);g[i][j]=[p[0]+OFF[0],p[1]+OFF[1],p[2]+OFF[2]]}}
+for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=(i+.5)/nu,v=(j+.5)/nv;if(o.k&&o.k(u,v))continue;P.push({p:[g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]],c:typeof c=='function'?c(u,v,i*nv+j):c,a:o.a,s:o.s})}},
+L=(a,b,c,w=1.5)=>P.push({l:1,p:[a.map((x,i)=>x+OFF[i]),b.map((x,i)=>x+OFF[i])],c,w}),
+V=(pf,a0,a1,nt,na,c,o)=>G((u,v)=>{const[r,y]=pf(u),a=a0+(a1-a0)*v;return[r*C(a),y,r*Sn(a)]},nt,na,c,o),
+E=(c,rx,ry,rz,col)=>G((u,v)=>{const t=u*PI,a=v*2*PI;return[c[0]+rx*Sn(t)*C(a),c[1]+ry*C(t),c[2]+rz*Sn(t)*Sn(a)]},4,6,col,{s:.8}),
+pr=p=>{const[x,y,z]=p,a=C(yaw),b=Sn(yaw),c=C(pit),d=Sn(pit),z1=-x*b+z*a;return[x*a+z*b,y*c-z1*d,y*d+z1*c]},
+pj=v=>{const k=1/(1-v[2]/12);return[W/2+v[0]*S*k,H/2-v[1]*S*k]},rg=c=>`rgb(${c})`,
+shade=(c,n,sp)=>{const d=Math.max(0,n[0]*.35+n[1]*.55+n[2]*.76),s=Math.pow(Math.max(0,n[0]*.19+n[1]*.29+n[2]*.94),28)*(sp||.4)*110,k=.3+.85*d,f=x=>Math.min(255,x*k+s)|0;return`rgb(${f(c[0])},${f(c[1])},${f(c[2])})`};
+function draw(){X.clearRect(0,0,W,H);S=Math.min(W/7.4,H/5.4)*zm;
+const q=P.map(o=>{const v=o.p.map(pr);return{o,v,z:v.reduce((a,b)=>a+b[2],0)/v.length}}).sort((a,b)=>a.z-b.z);
+for(const{o,v}of q){const s=v.map(pj);
+if(o.l){X.strokeStyle=rg(o.c);X.lineWidth=o.w;X.beginPath();X.moveTo(...s[0]);X.lineTo(...s[1]);X.stroke();continue}
+if(o.d){X.globalAlpha=o.a;X.fillStyle=rg(o.c);X.beginPath();X.arc(s[0][0],s[0][1],o.d*S/100,0,7);X.fill();X.globalAlpha=1;continue}
+const d1=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]],d2=[v[3][0]-v[1][0],v[3][1]-v[1][1],v[3][2]-v[1][2]];
+let n=[d1[1]*d2[2]-d1[2]*d2[1],d1[2]*d2[0]-d1[0]*d2[2],d1[0]*d2[1]-d1[1]*d2[0]];const m=Math.hypot(...n)||1,sg=n[2]<0?-1:1;n=n.map(x=>x/m*sg);
+X.globalAlpha=o.a||1;X.fillStyle=X.strokeStyle=shade(o.c,n,o.s);X.beginPath();s.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath();X.fill();if(!o.a){X.lineWidth=.7;X.stroke()}X.globalAlpha=1}
+X.textBaseline='middle';
+if(show&&LB.length){X.font='bold 12px system-ui,sans-serif';const g=[[],[]];LB.forEach(([t,p])=>{const a=pj(pr(p));g[a[0]<W/2?0:1].push({t,a})});
+g.forEach((q,i)=>{q.sort((m,n)=>m.a[1]-n.a[1]);let y=-9;q.forEach(l=>{y=Math.max(l.a[1],y+24);const w=X.measureText(l.t).width+14,bx=i?W-w-6:6,yy=Math.min(y,H-14);
+X.strokeStyle=X.fillStyle='#ffcf5a';X.lineWidth=1.3;X.beginPath();X.moveTo(l.a[0],l.a[1]);X.lineTo(i?bx:bx+w,yy);X.stroke();X.beginPath();X.arc(l.a[0],l.a[1],3.5,0,7);X.fill();
+X.fillStyle='rgba(12,16,26,.88)';X.fillRect(bx,yy-11,w,22);X.strokeRect(bx,yy-11,w,22);X.fillStyle='#fff';X.fillText(l.t,bx+7,yy)})})}
+if(mode==2){X.font=`bold ${Math.max(10,Math.min(13,S/8))}px system-ui,sans-serif`;X.textAlign='center';X.fillStyle='#fff';
+['Қалыпты сүйек','Кальцийсіздендірілген сүйек','Күйдірілген сүйек'].forEach((t,k)=>{const a=pj(pr([-2.45+2.45*k,-2.15,0]));t.split(' ').forEach((w,i)=>X.fillText(w,a[0],a[1]+i*15))});X.textAlign='left'}}
+// ---- Mode 1: macro structure ----
+const A0=PI/2-.95,A1=PI/2+.95,fR=t=>.3+.38*(t<.17?(1+C(PI*t/.17))/2:t>.83?(1+C(PI*(1-t)/.17))/2:0),fI=t=>fR(t)-.05-.08*sm((Math.min(t,1-t)-.17)/.1),fy=t=>-1.5+3*t;
+function m1(){OFF=[-1.7,0,0];const e=A0+2*PI,cm=[232,220,190];
+V(t=>[fR(t),fy(t)],A1,e,34,40,(u,v,k)=>jit(cm,k,.07),{s:.5});
+V(t=>[fI(t),fy(t)],A1,e,34,40,u=>u>.2&&u<.8?[240,196,64]:[168,84,72],{s:.3});
+for(const a of[A0,A1])G((u,v)=>{const r=fI(u)+(fR(u)-fI(u))*v;return[r*C(a),fy(u),r*Sn(a)]},34,2,[214,196,152]);
+for(const s of[-1,1])V(p=>[.68*C(p*PI/2),s*(1.5+.2*Sn(p*PI/2))],A1,e,6,40,[176,214,232],{s:1});
+G((u,v)=>{const t=.2+.6*u,l=peel*.6*Math.max(0,1-v*4)**1.5*Sn(PI*u),r=fR(t)+.025+l,a=A1+(e-A1)*v;return[r*C(a),fy(t),r*Sn(a)]},16,40,(u,v,k)=>jit([204,92,96],k,.08),{a:.62,s:.6});
+sd=7;for(const s of[-1,1])for(let i=0;i<44;i++){const a=R()*2*PI,t0=.19+R()*.04,r0=fI(t0)*.96,r1=R()*.3,t1=.03+R()*.08,d=R()-.5;let q;for(let j=0;j<=4;j++){const w=j/4,t=t0+(t1-t0)*w,r=(r0+(r1-r0)*w)*(1+.2*Sn(PI*w)),aa=a+d*w,p=[r*C(aa),fy(s>0?1-t:t),r*Sn(aa)];if(q)L(q,p,[238,224,190],1.6);q=p}}
+OFF=[1.9,0,0];const fw=v=>.15+.85*v,ft=u=>.07+.05*Sn(PI*u),fp=(u,v,s)=>[(u-.5)*2*fw(v),(v-.5)*2.6,s*ft(u)+.35*(u-.5)**2],cut=(u,v)=>u>.45&&v>.3&&v<.75;
+G((u,v)=>fp(u,v,1),16,16,(u,v,k)=>jit(cm,k,.07),{k:cut,s:.5});
+G((u,v)=>fp(u,v,-1),16,16,(u,v,k)=>jit([218,206,174],k,.07),{s:.4});
+G((u,v)=>fp(u,v,.55),16,16,(u,v,k)=>jit([176,92,80],k,.15),{k:(u,v)=>!cut(u,v)});
+for(const U of[0,1])G((a,b)=>fp(U,a,b*2-1),16,1,[222,208,176]);G((a,b)=>fp(a,1,b*2-1),16,1,[222,208,176]);
+for(let i=0;i<90;i++){const u=.45+R()*.55,v=.3+R()*.45;L(fp(u,v,.6),fp(Math.min(1,u+.16*(R()-.5)),v+.2*(R()-.5),.6),[244,230,200],1.3)}
+const rm=(fR(.5)+fI(.5))/2;
+LB=[['Тығыз сүйек заты',[-1.7+rm*C(A1),.3,rm*Sn(A1)]],['Кемікті зат (трабекулалар бағыты)',[-1.6,1.2,0]],['Сүйекқап (надкостница)',[-2.01,.4,-.1]],['Гиалинді (тегіс) шеміршек',[-1.9,1.69,0]],['Сары сүйек кемігі бар қуыс',[-1.7,-.2,-.17]],['Тығыз сүйек заты',[1.5,.26,.13]],['Кемікті зат',[2.21,.13,.1]]]}
+// ---- Mode 2: osteon ----
+function m2(){OFF=[0,-.8,0];sd=3;const B0=PI/2-.9,B1=PI/2+.9,e=B0+2*PI,cl=[];
+const oc=(c,u,w)=>{E(c,.05,.03,.03,[112,66,150]);cl.push(c);for(let j=0;j<5;j++){const f=j*1.3+R(),l=.07+.05*R();L(c,c.map((x,i)=>x+l*(C(f)*u[i]+Sn(f)*w[i])),[96,60,120],1.2)}};
+for(let k=0;k<6;k++){const ri=.36+.15*k,ro=ri+.12,tp=1.9-.28*k,c=k%2?[206,182,142]:[228,208,168];
+V(u=>[ro,tp*u],B1,e,1,48,(u,v,i)=>jit(c,i,.06),{s:.5});V(u=>[ri,tp*u],B1,e,1,48,[176,146,108],{s:.3});
+G((u,v)=>{const r=ri+(ro-ri)*u,a=B1+(e-B1)*v;return[r*C(a),tp,r*Sn(a)]},1,48,c,{s:.6});
+for(const a of[B0,B1])G((u,v)=>{const r=ri+(ro-ri)*u;return[r*C(a),tp*v,r*Sn(a)]},1,1,[214,190,150]);
+for(let j=0;j<5;j++){const a=j%2?B0:B1,r=ri+(ro-ri)*(.25+.5*R());oc([r*C(a),tp*(.1+.8*R()),r*Sn(a)],[C(a),0,Sn(a)],[0,1,0])}
+for(let j=0;j<2;j++){const a=B1+(e-B1)*R(),r=ri+(ro-ri)*(.3+.4*R());oc([r*C(a),tp+.01,r*Sn(a)],[C(a),0,Sn(a)],[-Sn(a),0,C(a)])}}
+OFF=[-.1,-.8,0];V(u=>[.085,2.2*u],0,2*PI,1,14,[200,40,50],{s:.9});OFF=[.12,-.8,0];V(u=>[.06,2*u],0,2*PI,1,14,[70,100,210],{s:.9});
+LB=[['Сүйек цилиндрлерінің пластиналары',[.87*C(B1),-.27,.87*Sn(B1)]],['Остеоциттер және олардың өсінділері',[cl[8][0],cl[8][1]-.8,cl[8][2]]],['Остеонның орталық қуысы (Гаверс өзегі мен қан тамырлары)',[-.1,1.4,0]]]}
+// ---- Mode 3: chemistry experiment ----
+const bR=s=>.2+.17*(s<.14?(1+C(PI*s/.14))/2:s>.86?(1+C(PI*(1-s)/.14))/2:0),
+AR=(p,d,l)=>{const q=p.map((x,i)=>x+d[i]*l),e=[d[1],-d[0],0];L(p,q,[255,150,40],3);for(const g of[1,-1])L(q,q.map((x,i)=>x-.14*d[i]+g*.08*e[i]),[255,150,40],3)};
+function m3(){const f=act?Math.min(1,at/2.2):0,e=sm(f);OFF=[0,0,0];G((u,v)=>[-4+8*u,-1.95,-1.1+2.2*v],1,1,[34,42,60],{a:.8});
+for(let k=0;k<3;k++){OFF=[-2.45+2.45*k,0,0];const A=act=='s',B=act=='b',st=A?[.008,.16,.004][k]*e:0,tb=k==2&&B&&f>.45?Math.min(at-.99,1.4):0,
+th=B?[.4*e,7.6*e,Math.min(f,.45)*.6][k]:0,zz=B&&k==1?1.3*e:0,len=3*(1+st),N=40,c=[];let x=0,y=0;
+for(let i=0;i<=N;i++){const s=i/N,t=th*sm((s-.1)/.8);c.push({s,t,p:[x,y,zz*(s-.5)]});x+=Sn(t)*len/N;y+=C(t)*len/N}
+const ex=c[N].p[0]/2,ey=c[N].p[1]/2;c.forEach(q=>{q.p[0]-=ex;q.p[1]-=ey});
+const tp=(s,a,q=1)=>{const o=c[Math.min(N,Math.round(s*N))],r=bR(o.s)*q/Math.sqrt(1+st);return[o.p[0]+r*C(a)*C(o.t),o.p[1]-r*C(a)*Sn(o.t),o.p[2]+r*Sn(a)]},
+cf=(u,v,i)=>k==2?(u<.15||u>.85||h(i*.37+3)<.28?jit([64,56,52],i,.3):jit([222,220,212],i,.1)):jit(k?[230,208,116]:[238,228,198],i,.06),o={a:k==1?.82:0,s:k==1?.9:k?.12:.7},
+bone=(s0,s1,nu)=>{G((u,v)=>tp(s0+(s1-s0)*u,v*2*PI),nu,16,cf,o);G((u,v)=>tp(s0,v*2*PI,1-u),2,16,cf,o);G((u,v)=>tp(s1,v*2*PI,1-u),2,16,cf,o)};
+if(!tb)bone(0,1,N);else{for(let i=0;i<5;i++){const cc=c[i*8+4].p,vx=(h(i+1)-.5)*1.6,vy=h(i+5)*.8,vz=h(i+9)-.5,w=(h(i+7)-.5)*6;
+XF=p=>{const a=w*tb,x=p[0]-cc[0],y=p[1]-cc[1];return[cc[0]+x*C(a)-y*Sn(a)+vx*tb,cc[1]+x*Sn(a)+y*C(a)+Math.max(vy*tb-1.4*tb*tb,-1.7-cc[1]),p[2]+vz*tb*.5]};bone(i/5,(i+1)/5,8)}XF=0;
+for(let j=0;j<60;j++){const m=c[20].p;P.push({d:2,a:.7,c:[210,208,200],p:[[m[0]+OFF[0]+(h(j)-.5)*.5+(h(j+60)-.5)*1.4*tb,Math.max(-1.8,m[1]+h(j+30)*1.2*tb-1.2*tb*tb+(h(j+90)-.5)*.3),m[2]+(h(j+120)-.5)*1.2*tb]]})}}
+const l=.15+.5*f;if(A&&!tb){AR([0,len/2+.05,0],[0,1,0],l);AR([0,-len/2-.05,0],[0,-1,0],l)}if(B&&!tb)AR([1.3,0,0],[-1,0,0],l)}
+LB=[]}
+// ---- UI ----
+const TB=['1. Макроскопиялық құрылыс (3D Түтікшелі және Жалпақ сүйек)','2. Микроскопиялық құрылыс (3D Остеон)','3. Сүйектің химиялық құрамы (3D Тәжірибе)'],
+INFO=['Тінтуірді сүйреп 360° айналдырыңыз, дөңгелекпен үлкейтіңіз. Сол жақта — ортан жілік (түтікшелі сүйек), оң жақта — жауырын (жалпақ сүйек).','Остеон — сүйек цилиндрлерінің телескоптық қабаттары. Айналдырып, орталық Гаверс өзегін және остеоциттерді қараңыз.','Үш сүйекке күш түсіріп, нәтижені бақылаңыз да, оң жақтағы кестені толтырыңыз.'],
+MSG={s:'Созу нәтижесі: қалыпты сүйек өзгермейді; кальцийсіздендірілген сүйек аздап созылды; күйдірілген сүйек созылмайды.',b:'Ию нәтижесі: қалыпты сүйек иілмейді; кальцийсіздендірілген сүйек түйінге дейін иілді; күйдірілген сүйек сынып, үгітіліп кетті.'},
+go=a=>{act=a;at=0;dn=0;$('st').textContent='Күш түсірілуде…'},
+BT=[[['Құрылымдық бөліктерін көрсету',()=>show^=1,1],['Сүйекқапты ажыратып көру',()=>peelOn^=1,1]],[['Құрылымдық бөліктерін көрсету',()=>show^=1,1]],[['Созу күшін түсіру (Созу)',()=>go('s')],['Ию күшін түсіру (Ию)',()=>go('b')],['Бастапқы күйге қайтару',()=>{act=0;at=0;dn=0;$('st').textContent=INFO[2]}]]],
+GL=[['＋',()=>zm=Math.min(3,zm*1.2)],['－',()=>zm=Math.max(.4,zm/1.2)],['Көріністі қалпына келтіру',()=>{yaw=0;pit=.12;zm=1}]];
+function setM(m){mode=m;show=peelOn=act=at=dn=0;peel=0;yaw=0;pit=.12;zm=1;[...$('tabs').children].forEach((b,i)=>b.className=i==m?'on':'');const c=$('ctl');c.innerHTML='';
+[...BT[m],...GL].forEach(([t,f,tg])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f();if(tg)b.classList.toggle('on');D=1};c.append(b)});$('st').textContent=INFO[m];D=1}
+TB.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>setM(i);$('tabs').append(b)});
+let dr=null;cv.onpointerdown=e=>{dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!dr)return;yaw+=(e.clientX-dr[0])*.008;pit=Math.max(-1.5,Math.min(1.5,pit+(e.clientY-dr[1])*.008));dr=[e.clientX,e.clientY];D=1};
+cv.onpointerup=cv.onpointercancel=()=>dr=null;
+cv.addEventListener('wheel',e=>{e.preventDefault();zm=Math.max(.4,Math.min(3,zm*(e.deltaY<0?1.1:.9)));D=1},{passive:false});
+function rs(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;X.setTransform(d,0,0,d,0,0);D=1}addEventListener('resize',rs);
+let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+if(act&&at<3.4){at+=dt;D=1;if(at>(act=='b'?3:2.3)&&!dn){dn=1;$('st').textContent=MSG[act]}}
+if(Math.abs(peel-peelOn)>.002){peel+=(peelOn-peel)*Math.min(1,dt*5);D=1}
+if(D){D=0;P=[];LB=[];sd=1;XF=0;OFF=[0,0,0];[m1,m2,m3][mode]();draw()}requestAnimationFrame(loop)}
+// ---- Lab notebook ----
+const RW=[['Созу',['Өзгермейді, өте берік','Аздап созылады, серпімді','Созылмайды, морт үзіледі']],
+['Ию',['Иілмейді, қатты әрі серпімді','Оңай иіледі, түйіндеуге болады','Иілмейді, бірден сынып үгітіледі']],
+['Құрамының өзгеруі',['Өзгермеген (органикалық + бейорганикалық заттар бар)','Бейорганикалық заттар (кальций тұздары) тұз қышқылында еріп кеткен, тек органикалық зат (оссеин) қалған','Органикалық заттар жанып кеткен, тек бейорганикалық (минералды) заттар қалған']],
+['Алынған нәтиже себептері',['Органикалық заттар серпімділік, ал минералды тұздар қаттылық береді','Органикалық зат (оссеин) сүйекке иілгіштік пен серпімділік қасиет береді','Минералды тұздар қаттылық береді, бірақ органикалық затсыз сүйек морт сынғыш болады']]];
+$('tb').innerHTML='<tr><th>Тәжірибе</th><th>Қалыпты</th><th>Кальцийсіздендірілген</th><th>Күйдірілген</th></tr>'+RW.map(r=>{const o=[0,1,2].sort(()=>Math.random()-.5);
+return`<tr><th>${r[0]}</th>`+[0,1,2].map(j=>`<td><select data-j="${j}"><option value="">— таңдаңыз —</option>${o.map(x=>`<option value="${x}">${r[1][x]}</option>`).join('')}</select></td>`).join('')+'</tr>'}).join('');
+$('tb').onchange=e=>e.target.className='';
+$('chk').onclick=()=>{let c=0;document.querySelectorAll('#tb select').forEach(s=>{const ok=s.value===s.dataset.j;c+=ok;s.className=ok?'ok':'no'});$('sc').textContent=`Ұпай: ${Math.round(c*10/12)} / 10 (дұрыс ұяшықтар: ${c} / 12)`;sendLabResult(c,12,9)};
+$('mdl').onclick=()=>$('mo').hidden=false;
+rs();setM(0);requestAnimationFrame(loop);
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>

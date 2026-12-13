@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8">
+<title>№10 зертханалық жұмыс. Бұлшық ет ұлпасының құрылысын зерттеу</title>
+<meta name="claude:search" content="Интерактивті 3D виртуалды зертхана, 8-сынып биологиясы, №10 зертханалық жұмыс. Үш түрлі бұлшық ет ұлпасының (бірыңғай салалы, қаңқа, жүрек) гематоксилин-эозинмен боялған препаратын микроскоптағыдай айналдырып, үлкейтіп қарап, салыстыру кестесін толтырады. Жиырылу анимациясы, дәптерге сызба. Басқа атаулары: виртуалды микроскоп, гистология зертханасы.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f1f8;--cd:#fff;--tx:#2b1d35;--mu:#6d5a78;--on:#7a2a74;--ab:#f2e2f0;--bd:#dac7de;--ok:#d3f0db;--no:#fad4d8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16101a;--cd:#211828;--tx:#f0e6f4;--mu:#b9a6c4;--on:#a2429a;--ab:#35263d;--bd:#463753;--ok:#15402a;--no:#4d1d24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#16101a;--cd:#211828;--tx:#f0e6f4;--mu:#b9a6c4;--on:#a2429a;--ab:#35263d;--bd:#463753;--ok:#15402a;--no:#4d1d24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!important}
+body{margin:0;padding:12px;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+h1{font-size:1.25rem;margin:4px 0}h2,h3{margin:8px 0 4px}.mu{color:var(--mu)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px}.v{position:sticky;top:8px}
+@media(max-width:980px){.g{grid-template-columns:1fr}.v{position:static}}
+.w{max-width:min(100%,80vh);margin:8px auto}#cv{width:100%;aspect-ratio:1;display:block;border-radius:12px;touch-action:none;cursor:grab}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+button{font:inherit;font-size:.85rem;padding:7px 11px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);cursor:pointer}
+button.on{background:var(--on);color:#fff;border-color:var(--on)}
+table{border-collapse:collapse;width:100%;min-width:600px}th,td{border:1px solid var(--bd);padding:5px;vertical-align:top}
+th{background:var(--ab);font-size:.82rem}tbody th{text-align:left}
+select{width:100%;font:inherit;font-size:.78rem;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px}
+td.ok{background:var(--ok)}td.no{background:var(--no)}
+textarea{width:100%;min-height:110px;font:inherit;background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:6px}
+.m{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.m>div{background:#fff;color:#000;border-radius:12px;padding:12px;max-width:1000px;width:100%;max-height:100%;overflow:auto}
+.m canvas{width:100%;height:auto;border:1px solid #000;display:block;margin:8px 0}.m button{background:#fff;color:#000;border-color:#000}
+</style></head><body>
+<h1>№10 зертханалық жұмыс. Бұлшық ет ұлпасының құрылысын зерттеу</h1>
+<p class="mu"><b>Мақсаты:</b> дайын микропрепараттар арқылы бұлшық ет ұлпасының әртүрлі тип тармақтары жасушаларының құрылысымен танысу.</p>
+<div class="g">
+<section class="cd v">
+ <div class="bar" id="ms"><button data-m="0" class="on">1. Бірыңғай салалы бұлшық ет</button><button data-m="1">2. Көлденең жолақты қаңқа бұлшық еті</button><button data-m="2">3. Көлденең жолақты жүрек бұлшық еті</button></div>
+ <div class="w"><canvas id="cv"></canvas></div>
+ <div class="bar"><b>Үлкейту:</b><button data-z="0" class="on">40x</button><button data-z="1">100x</button><button data-z="2">400x</button>
+ <button id="an" class="on">Жиырылу анимациясы</button><button id="lb">Құрылымдық бөліктерін көрсету</button><button id="sk">Дәптерге сурет салу үлгісі</button></div>
+ <p id="inf"></p><p class="mu" style="font-size:.85rem">Тышқанды басып сүйреңіз — 360° айналады; дөңгелекпен немесе батырмалармен үлкейтуді өзгертіңіз.</p>
+</section>
+<section class="cd">
+ <h2>Зертханалық дәптер</h2>
+ <ol class="mu"><li>Препаратты таңдаңыз және айналдырып қараңыз.</li><li>Үлкейтуді 40x → 100x → 400x өзгертіңіз.</li><li>«Құрылымдық бөліктерін көрсету» батырмасын басыңыз.</li><li>Кестені толтырып, «Тексеру» батырмасын басыңыз.</li><li>Дәптерге сурет салыңыз және қорытынды жасаңыз.</li></ol>
+ <div style="overflow-x:auto"><table><thead><tr><th rowspan="2">Белгілері, ерекшеліктері</th><th rowspan="2">Бірыңғай салалы</th><th colspan="2">Көлденең жолақты</th></tr><tr><th>Қаңқа</th><th>Жүрек</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p><button id="ck" class="on">Тексеру</button> <b id="rs"></b></p>
+ <h3>Қорытынды</h3>
+ <p>Қорытынды: Бұлшық ет ұлпасының тип тармақтарының құрылысындағы ұқсастықтар мен айырмашылықтар туралы қорытынды жасаңдар.</p>
+ <textarea placeholder="Қорытындыңызды осында жазыңыз..."></textarea>
+ <button id="ex">Үлгі қорытындыны көру</button>
+ <div id="smp" class="cd" hidden style="margin-top:8px"><b>Үлгі қорытынды:</b> Бұлшық ет ұлпасының үш түрі де жиырылғыштық қасиетке ие, ұзынша пішінді жасушалардан (талшықтардан) тұрады, құрамында жиырылғыш ақуыздар болады. Айырмашылығы: бірыңғай салалы бұлшық етте ұршық тәрізді жасушаның ортасында 1 ядро орналасады, көлденең жолақтары жоқ; ол ішкі мүшелер қабырғасында орналасып, баяу әрі еріктен тыс жиырылады, тез шаршамайды. Қаңқа бұлшық еті — ұзын, тармақталмаған көп ядролы талшықтар; ядролары мембрана астында шеткі жағында орналасады, көлденең жолақтары айқын, адам еркімен тез әрі күшті жиырылады, тез шаршайды. Жүрек бұлшық еті де көлденең жолақты, бірақ талшықтары тармақталып, ендірме дискілер арқылы торланып байланысқан, 1–2 ядросы ортасында орналасады, еріктен тыс ырғақты жиырылады және өмір бойы шаршамайды.</div>
+</section></div>
+<div class="m" id="md" hidden><div><b>Дәптерге сурет салу үлгісі (қара-ақ сызба)</b> <button id="cl">Жабу</button><canvas id="sk2" width="960" height="400"></canvas></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>mul(a,1/(Math.hypot(...a)||1)),lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),
+ln=(a,b,n)=>Array.from({length:n+1},(_,i)=>lerp(a,b,i/n)),PI=Math.PI;
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,NUC=[72,40,122];
+let polys,anch;
+function quad(p,c,col,al){let n=nrm(crs(sub(p[2],p[0]),sub(p[1],p[3])));if(dot(n,sub(mul(add(add(p[0],p[1]),add(p[2],p[3])),.25),c))<0)n=mul(n,-1);polys.push({p,n,col,al})}
+function tube(P,rf,cf,al,M){const n=P.length-1,R=P.map((c,i)=>{const T=nrm(sub(P[Math.min(i+1,n)],P[Math.max(i-1,0)])),N=nrm(crs(T,[0,0,1])),B=crs(T,N),r=rf(i/n);
+ return Array.from({length:M+1},(_,j)=>{const a=j/M*6.2832;return add(c,add(mul(N,r*Math.cos(a)),mul(B,r*Math.sin(a))))})});
+ for(let i=0;i<n;i++)for(let j=0;j<M;j++)quad([R[i][j],R[i+1][j],R[i+1][j+1],R[i][j+1]],P[i],cf(i,j),al)}
+const bump=r=>t=>r*Math.pow(Math.sin(PI*t),.6);
+function smooth(){let f;const R=.25;
+ for(let iy=0;iy<4;iy++)for(let iz=0;iz<3;iz++){const y=(iy-1.5)*.4+(iz%2)*.2-.1,z=(iz-1)*.42,L=3.4+rnd()*.9,x=(rnd()-.5)*2,ty=(rnd()-.5)*.25,P=ln([x-L/2,y-ty,z],[x+L/2,y+ty,z],24),j=rnd()*14-7,col=[238+j*.5,164+j,194+j];
+  tube(P,bump(R),()=>col,.84,9);tube(P.slice(9,16),bump(.085),()=>NUC,1,8);if(iy==3&&iz==0)f=P}
+ anch=[['Жасуша мембранасы (сарколемма)',add(f[7],[0,.21,0])],['Ядро (ортасында 1 ядро)',f[12]],['Цитоплазма (көлденең жолақтары жоқ)',f[19]]]}
+function skel(){const R=.4;let ap;
+ [[-.85,-.4],[0,-.4],[.85,-.4],[-.42,.4],[.42,.4]].forEach(([y,z],k)=>{const P=ln([-3.2,y,z],[3.2,y,z],80),j=(rnd()-.5)*10;
+  tube(P,()=>R,i=>lerp([242+j,182+j,212+j],[182+j,68+j,126+j],.5+.5*Math.cos(6.2832*(i+.5)/5)),.86,10);
+  for(let q=0;q<4;q++){const a=6+q*18+(rnd()*8|0),first=q==0&&k==2,ph=first?0:rnd()*6.28,off=R-.08,dy=Math.cos(ph)*off,dz=Math.sin(ph)*off;
+   tube(P.slice(a,a+8).map(p=>[p[0],p[1]+dy,p[2]+dz]),bump(.11),()=>NUC,1,8);if(first)ap=[P[a+4][0],y+dy,z+dz]}});
+ anch=[['Жасуша мембранасы (сарколемма)',[-2.4,1.25,-.4]],['Ядро (шеткі, мембрана астында)',ap],['Цитоплазма',[-2.5,0,-.8]],['Көлденең жолақтар (миофибриллалар)',[1.2,-.85,-.8]]]}
+function card(){const PP=[];
+ [[[-3.2,.85,.1],[3.2,.85,.1],72,.34,[24,48],[8,30,39,60]],[[-3.2,-.85,-.1],[3.2,-.85,-.1],72,.34,[18,45,62],[5,27,50]],
+  [[-1.9,.85,.1],[-.6,-.85,-.1],26,.3,[13],[3,16]],[[.9,-.85,-.1],[2.1,.85,.1],26,.3,[13],[3,16]],
+  [[-3.2,.05,0],[-1.25,0,0],24,.3,[10],[1,14]],[[1.5,0,0],[3.2,0,0],21,.3,[9],[2,12]]].forEach(([a,b,N,R,D,ns])=>{const P=ln(a,b,N);PP.push(P);
+  tube(P,()=>R,i=>D.some(d=>i==d||i==d+1)?[100,34,92]:lerp([238,166,202],[198,100,150],(.5+.5*Math.cos(6.2832*(i+.5)/5))*.75),.86,10);
+  ns.forEach(s=>tube(P.slice(s,s+8),bump(.115),()=>NUC,1,8))});
+ const f=[0,0,-.34];anch=[['Жасуша мембранасы (сарколемма)',add(PP[0][6],[0,.34,0])],['Ядро (ортасында 1–2 ядро)',PP[0][12]],['Цитоплазма',add(PP[0][18],f)],['Көлденең жолақтар (миофибриллалар)',add(PP[1][38],f)],['Ендірме дискілер',add(PP[0][25],f)]]}
+const G=[smooth,skel,card].map(f=>{polys=[];anch=[];f();return{P:polys,A:anch}});
+const INF=['Бірыңғай салалы: ұршық тәрізді жасушалар бір-біріне тығыз жанасқан; әр жасушаның ортасында 1 ядро бар; цитоплазма біркелкі боялған, көлденең жолақтары жоқ.','Қаңқа бұлшық еті: ұзын цилиндр тәрізді, тармақталмайтын көп ядролы талшықтар; көлденең жолақтар айқын; ядролар мембрана астында шеткі жағында орналасқан.','Жүрек бұлшық еті: тармақталған, өзара біріккен талшықтар; ендірме дискілер мен көлденең жолақтар бар; ядро 1–2, жасушаның ортасында.'];
+const cv=$('#cv'),ctx=cv.getContext('2d'),zs=[1,2.3,5],L3=nrm([-.5,.7,-.6]),H3=nrm(add(L3,[0,0,-1]));
+let yaw=.5,pit=.3,zi=0,zm=1,an=1,lab=0,md=0,drag=0,lw=0;
+function setZ(i){zi=Math.max(0,Math.min(2,i));$$('[data-z]').forEach(b=>b.classList.toggle('on',+b.dataset.z==zi))}
+function setM(k){md=k;$$('[data-m]').forEach(b=>b.classList.toggle('on',+b.dataset.m==k));$('#inf').textContent=INF[k]}
+function draw(ts){
+ const dpr=devicePixelRatio||1,W=Math.round(cv.clientWidth*dpr)||600,cx=W/2,F=W*1.2,D=9,tm=ts/1000;
+ if(cv.width!=W)cv.width=cv.height=W;
+ zm+=(zs[zi]-zm)*.12;
+ let a=0;if(an)a=md==0?.06*(.5+.5*Math.sin(tm*1.4)):md==1?.07*Math.pow(Math.max(0,Math.sin(tm*3.6)),2):.07*Math.pow(Math.max(0,Math.sin(tm*5)),4);
+ const sx=1-a,sy=1+a*.55,c1=Math.cos(yaw),s1=Math.sin(yaw),c2=Math.cos(pit),s2=Math.sin(pit);
+ const rot=v=>{const x=v[0]*c1+v[2]*s1,z=-v[0]*s1+v[2]*c1;return[x,v[1]*c2+z*s2,-v[1]*s2+z*c2]};
+ const pj=v=>{const r=rot([v[0]*sx,v[1]*sy,v[2]*sy]),m=F*zm/(D+r[2]);return[cx+r[0]*m,cx-r[1]*m,r[2]]};
+ const out=[];
+ for(const q of G[md].P){
+  const s=q.p.map(pj);
+  if(s.every(p=>p[0]<0)||s.every(p=>p[0]>W)||s.every(p=>p[1]<0)||s.every(p=>p[1]>W))continue;
+  let n=rot(q.n);if(n[2]>0)n=mul(n,-1);
+  const df=Math.max(0,dot(n,L3)),sp=Math.pow(Math.max(0,dot(n,H3)),28)*82,k=.5+.62*df,z=(s[0][2]+s[1][2]+s[2][2]+s[3][2])/4,f=Math.min(1.08,Math.max(.8,1.05-.05*z));
+  out.push({s,z,c:`rgba(${q.col.map(v=>Math.min(255,v*k*f+sp)|0)},${q.al})`})}
+ out.sort((p,q)=>q.z-p.z);
+ const R0=cx-8*dpr;ctx.fillStyle='#0d0a12';ctx.fillRect(0,0,W,W);
+ ctx.save();ctx.beginPath();ctx.arc(cx,cx,R0,0,6.2832);ctx.clip();
+ const g=ctx.createRadialGradient(cx,cx,0,cx,cx,R0);g.addColorStop(0,'#fcf3f8');g.addColorStop(.8,'#f0dfeb');g.addColorStop(1,'#d8bfd2');ctx.fillStyle=g;ctx.fillRect(0,0,W,W);
+ ctx.lineWidth=.8*dpr;ctx.lineJoin='round';
+ for(const o of out){ctx.fillStyle=ctx.strokeStyle=o.c;ctx.beginPath();o.s.forEach((v,i)=>ctx[i?'lineTo':'moveTo'](v[0],v[1]));ctx.closePath();ctx.fill();ctx.stroke()}
+ ctx.restore();
+ ctx.strokeStyle='#2b2233';ctx.lineWidth=10*dpr;ctx.beginPath();ctx.arc(cx,cx,R0+4*dpr,0,6.2832);ctx.stroke();
+ const fs=Math.max(11,W/dpr/46)*dpr;ctx.font=`600 ${fs}px system-ui,sans-serif`;ctx.textBaseline='top';ctx.fillStyle='#fff';
+ ctx.fillText('Үлкейту: '+['40x','100x','400x'][zi],12*dpr,10*dpr);
+ if(lab)G[md].A.forEach(([t,pt],i)=>{const [x,y]=pj(pt),tw=ctx.measureText(t).width+14*dpr,lf=i%2==0,ph=fs*1.8,bx=lf?10*dpr:W-10*dpr-tw,by=50*dpr+i*fs*2.6;
+  ctx.strokeStyle='#4a1252';ctx.lineWidth=1.8*dpr;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lf?bx+tw:bx,by+ph/2);ctx.stroke();
+  ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(x,y,4.5*dpr,0,6.3);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.95)';ctx.fillRect(bx,by,tw,ph);ctx.strokeRect(bx,by,tw,ph);ctx.fillStyle='#3a1646';ctx.fillText(t,bx+7*dpr,by+ph*.2)});
+}
+requestAnimationFrame(function f(t){draw(t);requestAnimationFrame(f)});
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.008;pit+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY]}};
+cv.onpointerup=cv.onpointercancel=()=>drag=0;
+cv.onwheel=e=>{e.preventDefault();if(Date.now()-lw>250){lw=Date.now();setZ(zi+(e.deltaY<0?1:-1))}};
+$$('[data-m]').forEach(b=>b.onclick=()=>setM(+b.dataset.m));$$('[data-z]').forEach(b=>b.onclick=()=>setZ(+b.dataset.z));
+$('#an').onclick=e=>{an^=1;e.target.classList.toggle('on')};$('#lb').onclick=e=>{lab^=1;e.target.classList.toggle('on')};
+setM(0);
+/* Кесте */
+const T=[['Ядро саны',['1 ядро','Көп ядролы','1–2 ядро']],
+['Ядроның орналасуы',['Жасушаның дәл ортасында','Шеткі жағында, мембрана астында','Жасушаның ортасында']],
+['Жасушалардың пішіні',['Ұршық тәрізді, ұштары сүйір','Ұзын цилиндр тәрізді талшықтар','Тармақталған цилиндр тәрізді талшықтар']],
+['Цитоплазманың боялуы',['Біркелкі боялған, көлденең жолақтары жоқ','Көлденең жолақты (күңгірт және ашық жолақтар кезектеседі)','Көлденең жолақты']],
+['Жасушалардың өзара байланысуы',['Бір-біріне тығыз жанасып, қабат түзеді','Өзара байланыспаған, параллель шоғырланған','Ендірме дискілер арқылы өзара торланып байланысқан']],
+['Ағзада орналасуы',['Ішкі мүшелер қабырғасында (асқазан, ішек, қан тамырлары)','Қаңқа сүйектеріне бекінген','Жүрек қабырғасында (миокард)']],
+['Қызметінің ерекшеліктері',['Баяу, ырғақты, еріктен тыс жиырылады, тез шаршамайды','Тез, күшті, адам еркіне бағынып жиырылады, тез шаршайды','Жылдам, ырғақты, еріктен тыс, өмір бойы шаршамай жиырылады']]];
+$('#tb').innerHTML=T.map(([h,o])=>`<tr><th>${h}</th>${[0,1,2].map(c=>`<td><select data-c="${c}"><option value="">— таңдаңыз —</option>${[0,1,2].sort(()=>Math.random()-.5).map(i=>`<option value="${i}">${o[i]}</option>`).join('')}</select></td>`).join('')}</tr>`).join('');
+$('#tb').onchange=e=>e.target.parentNode.className='';
+$('#ck').onclick=()=>{let n=0;$$('#tb select').forEach(s=>{const ok=s.value!==''&&+s.value==+s.dataset.c;n+=ok;s.parentNode.className=ok?'ok':'no'});
+ $('#rs').textContent=`Дұрыс жауап: ${n} / 21 · Балл: ${Math.round(n*10/21)} / 10`;sendLabResult(n,21,10)};
+$('#ex').onclick=()=>$('#smp').hidden=!$('#smp').hidden;
+/* Дәптерге сызба */
+function sketch(){const c=$('#sk2').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,960,400);c.fillStyle=c.strokeStyle='#000';c.lineWidth=2;c.textAlign='center';c.textBaseline='alphabetic';
+ c.font='bold 16px system-ui,sans-serif';['1. Бірыңғай салалы','2. Қаңқа бұлшық еті','3. Жүрек бұлшық еті'].forEach((t,i)=>c.fillText(t,160+i*320,30));
+ c.font='13px system-ui,sans-serif';['Ұршық тәрізді жасуша, ортасында 1 ядро','Ұзын талшық, шеткі көп ядро, жолақтар','Тармақталған талшық, ендірме диск, 1–2 ядро'].forEach((t,i)=>c.fillText(t,160+i*320,385));
+ const sp=(x,y,L,h)=>{c.beginPath();c.moveTo(x-L/2,y);c.quadraticCurveTo(x,y-2*h,x+L/2,y);c.quadraticCurveTo(x,y+2*h,x-L/2,y);c.fillStyle='#fff';c.fill();c.stroke();c.beginPath();c.ellipse(x,y,L*.13,h*.45,0,0,6.3);c.stroke()};
+ [[135,90],[185,135],[125,180],[190,225],[140,270],[180,315]].forEach(([x,y])=>sp(x,y,210,22));
+ const fb=(S,w,ds,ns)=>{c.lineCap='butt';c.lineJoin='round';
+  [[w+5,'#000'],[w,'#fff']].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;S.forEach(s=>{c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(s[2],s[3]);c.stroke()})});
+  c.strokeStyle='#000';c.lineWidth=1;
+  S.forEach(([a,b,d,e])=>{const l=Math.hypot(d-a,e-b),ux=(d-a)/l,uy=(e-b)/l;for(let q=6;q<l-3;q+=9){const x=a+ux*q,y=b+uy*q;c.beginPath();c.moveTo(x-uy*w*.4,y+ux*w*.4);c.lineTo(x+uy*w*.4,y-ux*w*.4);c.stroke()}});
+  c.lineWidth=4;ds.forEach(([x,y])=>{c.beginPath();c.moveTo(x,y-w/2);c.lineTo(x,y+w/2);c.stroke()});
+  c.lineWidth=2;ns.forEach(([x,y,rx,ry])=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,6.3);c.fillStyle='#fff';c.fill();c.stroke()})};
+ fb([[330,100,630,100],[330,190,630,190],[330,280,630,280]],46,[],[[400,83,16,5.5],[520,117,16,5.5],[590,83,16,5.5],[370,173,16,5.5],[470,207,16,5.5],[580,173,16,5.5],[410,263,16,5.5],[500,297,16,5.5],[595,263,16,5.5]]);
+ fb([[655,100,945,100],[655,280,945,280],[745,100,825,280],[860,280,930,100],[655,190,785,190],[895,190,945,190]],36,[[700,100],[860,100],[705,280],[790,280],[710,190]],[[780,100,15,8],[748,280,15,8],[915,280,15,8],[755,190,13,7],[925,190,12,7]])}
+$('#sk').onclick=()=>{$('#md').hidden=0;sketch()};$('#cl').onclick=()=>$('#md').hidden=1;$('#md').onclick=e=>{if(e.target.id=='md')e.target.hidden=1};
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>

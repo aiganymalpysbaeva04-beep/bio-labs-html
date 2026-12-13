@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="kk"><head><meta charset="utf-8">
+<html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>№3 зертханалық жұмыс – Виртуалды зертхана</title>
 <meta name="claude:search" content="Interactive Kazakh-language virtual biology lab for Grade 8. A digital herbarium with a magnifier shows five plant groups (algae, mosses, ferns, gymnosperms, angiosperms) with labelled organs, plus a comparison table to fill in, a self-check score and a conclusion task. Looks like a green herbarium notebook.">
@@ -100,7 +101,16 @@ $('#hd').innerHTML='<th>Белгілері</th>'+H.map(h=>`<th>${h}</th>`).join(
 const PH='Таңдаңыз ▾';
 R.forEach(([n,a])=>{const A=a.split('|'),U=[...new Set(A)].sort(()=>Math.random()-.5),tr=document.createElement('tr');tr.innerHTML=`<th>${n}</th>`+A.map(x=>`<td><div class="c" data-a="${x}"><span>${PH}</span><select aria-label="${n}"><option value="">${PH}</option>${U.map(u=>`<option>${u}</option>`).join('')}</select></div></td>`).join('');$('#tb').append(tr)});
 document.querySelectorAll('.c select').forEach(s=>s.onchange=()=>{const c=s.parentNode;c.firstChild.textContent=s.value||PH;c.classList.remove('ok','bad')});
-$('#chk').onclick=()=>{let k=0;document.querySelectorAll('.c').forEach(c=>{const g=c.dataset.a===c.lastChild.value;k+=g;c.classList.toggle('ok',g);c.classList.toggle('bad',!g)});$('#res').textContent=`Дұрыс жауап: ${k} / 28 · Балл: ${(k*10/28).toFixed(1)} / 10`};
+$('#chk').onclick=()=>{let k=0;document.querySelectorAll('.c').forEach(c=>{const g=c.dataset.a===c.lastChild.value;k+=g;c.classList.toggle('ok',g);c.classList.toggle('bad',!g)});$('#res').textContent=`Дұрыс жауап: ${k} / 28 · Балл: ${(k*10/28).toFixed(1)} / 10`;sendLabResult(k,28,3)};
 $('#mb').onclick=()=>{const m=$('#mod'),o=m.style.display!='block';m.style.display=o?'block':'none';$('#mb').textContent=o?'Үлгі жауапты жасыру':'Үлгі жауапты көру'};
 show(0);
-</script></body></html>
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>

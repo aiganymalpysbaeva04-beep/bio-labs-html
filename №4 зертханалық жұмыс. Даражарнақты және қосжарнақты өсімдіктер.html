@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>№4 зертханалық жұмыс: даражарнақтылар мен қосжарнақтылар</title>
@@ -100,9 +101,18 @@ $('#go').onclick=()=>{T.forEach(clearTimeout);pt=0;r();T=[setTimeout(()=>sv.data
 const sel=(a,r)=>`<select data-a="${a}"><option value="">— таңдаңыз —</option>${[1,2].sort(()=>Math.random()-.5).map(v=>`<option value="${v}">${r[v]}</option>`).join('')}</select>`;
 $('#tb').innerHTML=R.map(x=>`<tr><td>${sel(1,x)}</td><td class="m">${x[0]}</td><td>${sel(2,x)}</td></tr>`).join('');
 $('#tb').onchange=e=>e.target.closest('td').className='';
-$('#chk').onclick=()=>{let k=0;document.querySelectorAll('select').forEach(s=>{const g=s.value==s.dataset.a;k+=g;s.closest('td').className=g?'ok':'no'});$('#sc').textContent=`Нәтиже: ${(k*10/16).toFixed(1).replace('.',',').replace(/,0$/,'')} / 10 балл (дұрыс ұяшық: ${k}/16)${k==16?' — тамаша!':''}`};
+$('#chk').onclick=()=>{let k=0;document.querySelectorAll('select').forEach(s=>{const g=s.value==s.dataset.a;k+=g;s.closest('td').className=g?'ok':'no'});$('#sc').textContent=`Нәтиже: ${(k*10/16).toFixed(1).replace('.',',').replace(/,0$/,'')} / 10 балл (дұрыс ұяшық: ${k}/16)${k==16?' — тамаша!':''}`;sendLabResult(k,16,4)};
 $('#sa').onclick=()=>{const a=$('#ans').style;a.display=a.display=='block'?'none':'block'};
 r();
+</script>
+
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
 </script>
 </body>
 </html>

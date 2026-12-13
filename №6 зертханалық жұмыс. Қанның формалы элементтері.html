@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>№6 зертханалық жұмыс: қанның формалы элементтері</title>
 <meta name="claude:search" content="Interactive 3D virtual biology lab in Kazakh (laboratory work No. 6) for grade 8. Students rotate and zoom a microscope view of blood cells of human, frog, horse and camel or llama, label red cells, white cells and platelets, answer guiding questions and fill a comparison table scored out of 10. Also called blood smear simulator or blood cells lab.">
@@ -140,6 +141,15 @@ $('rs').onclick=init;
 $('ck').onclick=()=>{let s=0;
  Q.forEach((q,i)=>{const e=$('q'+i),ok=e.value==='0';s+=ok;e.className=ok?'ok':'bad';$('f'+i).textContent=(ok?'✓ Дұрыс! ':'✗ Қате. ')+q[2]});
  document.querySelectorAll('#tbd select').forEach(e=>{const ok=e.value===e.dataset.c;s+=ok/2;e.className=ok?'ok':'bad'});
- $('sc').textContent='Нәтиже: '+String(s).replace('.',',')+' / 10'+(s>=9?' — тамаша!':s>=6?' — жақсы, қателерді түзетіп көріңіз':' — препаратты қайта қарап шығыңыз')};
+ $('sc').textContent='Нәтиже: '+String(s).replace('.',',')+' / 10'+(s>=9?' — тамаша!':s>=6?' — жақсы, қателерді түзетіп көріңіз':' — препаратты қайта қарап шығыңыз');sendLabResult(s,10,6)};
 $('sb').onclick=()=>{const m=$('sm');m.style.display=m.style.display=='block'?'none':'block'};
-</script></body></html>
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>

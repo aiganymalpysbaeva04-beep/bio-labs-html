@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><title>№14 зертханалық жұмыс: Терінің сезімталдығы</title>
+<meta name="claude:search" content="Interactive 3D WebGL virtual biology lab in Kazakh for Grade 8. Students orbit a 3D hand and wrist, probe a 1 cm² skin grid with blunt, ice-cooled and warm pins, mark tactile and cold receptors with ink dots, and compare counts in a results table. Resembles a skin sensitivity lab simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#f1f4f8;--fg:#17202b;--cd:#fff;--mu:#566274;--bd:#d3dae4;--ac:#0f766e;--ok:#15803d;--bad:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1117;--fg:#e5ebf3;--cd:#151c26;--mu:#9aa6b9;--bd:#283242;--ac:#14867c;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme=dark]{--bg:#0c1117;--fg:#e5ebf3;--cd:#151c26;--mu:#9aa6b9;--bd:#283242;--ac:#14867c;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:14px;padding:12px;max-width:1500px;margin:auto}
+@media(max-width:880px){main{grid-template-columns:1fr}}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+#w{position:relative;background:#0b1016;border-radius:10px 10px 0 0;overflow:hidden}
+canvas{display:block;width:100%;height:min(68vh,640px);min-height:320px;touch-action:none;cursor:crosshair}
+#ts{position:absolute;left:50%;top:12px;font-weight:700;font-size:20px;padding:5px 16px;border-radius:99px;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;white-space:nowrap}
+#ts.s{animation:f 1.6s}@keyframes f{0%{opacity:0;transform:translate(-50%,-8px)}12%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+#lg{position:absolute;left:8px;bottom:8px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:8px;pointer-events:none}
+.lb{position:absolute;left:0;top:0;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px;pointer-events:none;white-space:nowrap}
+#ct{border-radius:0 0 10px 10px;display:grid;gap:8px}
+button{font:inherit;border:1px solid var(--bd);background:var(--cd);color:var(--fg);padding:6px 10px;border-radius:8px;cursor:pointer;margin:2px 2px 2px 0}
+button:hover{border-color:var(--ac)}button.on,.pr{background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1{font-size:19px;line-height:1.3;margin:2px 0 8px}h2{font-size:15px;margin:16px 0 6px}p{margin:6px 0}ol{margin:6px 0;padding-left:20px}small{color:var(--mu)}
+aside{min-width:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.g2 b{display:block;font-size:30px;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--bd);padding:5px 6px;text-align:center}td:first-child,th:first-child{text-align:left}
+textarea{width:100%;min-height:110px;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit}
+#sm{display:none;border-left:4px solid var(--ac)}
+</style></head><body><main>
+<section><div id="w"><canvas id="c"></canvas><div id="ts"></div>
+<div id="lg"><span style="color:#ff6b5e">●</span> Мейснер денешіктері (тактильді)<br><span style="color:#69b8ff">●</span> Краузе колбалары (суықты қабылдайтын)<br><span style="color:#ffa63d">●</span> Ыстықты қабылдайтын нүктелер (қосымша)</div></div>
+<div id="ct" class="cd">
+<div><b>Тері аймағы:</b> <span id="zb"></span></div>
+<div><b>Құрал:</b> <span id="tb"></span></div>
+<div><button id="au" class="pr"></button><button id="cl">Аймақты тазарту</button></div>
+<small>Тінтуірмен сүйреп 360° айналдырыңыз, дөңгелекпен жақындатыңыз. Түйреуішпен сынау үшін 1 см² торды басыңыз.</small></div></section>
+<aside>
+<h1>№14 зертханалық жұмыс. Терінің сезімталдығын зерттеу</h1>
+<p><b>Мақсаты:</b> терінің беткі жағында орналасқан тактильді және суықты қабылдайтын рецепторлардың орналасу жиілігін анықтау.</p>
+<ol><li>Доғал түйреуішпен тексеріп, тактильді сезім пайда болған жерді қызыл сия нүктесімен белгілеңіз.</li>
+<li>Мұзда салқындатылған түйреуішпен тексеріп, суық сезім пайда болған жерді көк сия қоршауымен белгілеңіз.</li>
+<li>Екінші аймақта жұмысты қайталап, нәтижені кестеге жазыңыз.</li></ol>
+<small id="zn"></small>
+<div class="g2"><div class="cd" style="border-left:6px solid #e5484d"><small>Қызыл нүктелер (Тактильді рецепторлар саны / 1 см²)</small><b id="a">0</b></div>
+<div class="cd" style="border-left:6px solid #3b82f6"><small>Көк қоршаулар (Суықты қабылдайтын рецепторлар саны / 1 см²)</small><b id="b">0</b></div></div>
+<small>Қосымша: ыстықты қабылдайтын нүктелер — <span id="h">0</span></small>
+<h2>Нәтижелер кестесі</h2>
+<div style="overflow-x:auto"><table><tr><th>Көрсеткіш</th><th>Алақанның сыртқы беті (1 см²)</th><th>Білек буыны (1 см²)</th></tr>
+<tr><td>Тактильді рецепторлар саны (қызыл сия, орташа ~25)</td><td id="t0">0</td><td id="t1">0</td></tr>
+<tr><td>Суықты қабылдайтын рецепторлар саны (көк сия, орташа ~12)</td><td id="k0">0</td><td id="k1">0</td></tr>
+<tr><td>Рецепторлар арақатынасы (Тактильді / Суық ≈ 2:1)</td><td id="q0">—</td><td id="q1">—</td></tr></table></div>
+<p><button id="ck" class="pr">Тексеру</button></p><div id="rs"></div>
+<h2>Қорытынды</h2>
+<p><b>Қорытынды:</b> Тері анализаторының физиологиялық ерекшеліктері мен тактильді және суық рецепторларының орналасу тығыздығы туралы қорытынды жасаңдар.</p>
+<textarea placeholder="Қорытындыңызды осында жазыңыз…"></textarea>
+<p><button id="sb">Үлгі қорытындыны көру</button></p>
+<div id="sm" class="cd">Тері — сезім мүшесі, ал тері анализаторы тітіркенуді қабылдап, жүйке арқылы ми қыртысына жеткізеді. Алақанның сыртқы бетінің де, білек буынының да 1 см² ауданында орта есеппен 25 тактильді рецептор (Мейснер денешіктері) және 12 суықты қабылдайтын рецептор (Краузе колбалары) болады, яғни тактильді рецепторлар суыққа қарағанда шамамен 2 есе көп. Рецепторлар терінің бетінде біркелкі емес, жекелеген нүктелер түрінде орналасқан, сондықтан түйреуішпен тексергенде сезім әр жерде әртүрлі. Рецепторлар неғұрлым тығыз орналасса, терінің сезімталдығы соғұрлым жоғары болады.</div>
+</aside></main>
+<script>
+const $=s=>document.querySelector(s),c=$('#c'),gl=c.getContext('webgl',{antialias:true});
+if(!gl)$('#w').innerHTML='<p style="color:#fff;padding:20px">Браузеріңіз WebGL технологиясын қолдамайды.</p>';else go();
+function go(){
+const VS=`attribute vec3 aP,aN;uniform mat4 uVP;uniform vec3 uS,uT;varying vec3 vP,vN;void main(){vP=aP*uS+uT;vN=aN/uS;gl_Position=uVP*vec4(vP,1.);}`;
+const FS=`precision highp float;varying vec3 vP,vN;uniform vec3 uCam,uCol,uCut;uniform float uK,uEm,uA,uF;
+float h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+float nz(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){vec3 N=normalize(vN),V=normalize(uCam-vP),L=normalize(vec3(.4,1.,.8)),c=uCol,o;float a=uA;
+bool bk=dot(N,V)<0.;if(bk)N=-N;
+float nl=max(dot(N,L),0.),fr=pow(1.-max(dot(N,V),0.),3.);
+vec3 R=reflect(-V,N),env=mix(vec3(.12,.14,.18),vec3(.95,.97,1.),smoothstep(-.3,.9,R.y));
+float sp=pow(max(dot(R,L),0.),uK==1.?90.:30.);
+if(uK<.5){
+if(abs(vP.x-uCut.x)<.5&&vP.z>uCut.y-.5&&vP.y>uCut.z-1.3)discard;
+float n=nz(vP*9.)*.6+nz(vP*38.)*.4;
+if(bk)c=vec3(.33,.08,.07)*(.6+.5*n);else{c*=.88+.24*n;c*=1.-.14*smoothstep(.78,.92,nz(vP*55.));}
+float w=max((dot(N,L)+.5)/1.5,0.);
+o=c*(.28+.8*w)+(bk?vec3(0.):vec3(.9,.22,.14)*fr*.3+sp*.25*(.7+.3*nz(vP*30.)))+vec3(.45,.1,.06)*max(.35-dot(N,L),0.)*.3;
+}else if(uK<1.5){
+float fz=nz(vP*45.);vec3 m=uCol*env*(.55+.6*fr)+sp*vec3(1.5)+uCol*.12;
+m=mix(m,vec3(.85,.95,1.)*(.7+.5*fz)+sp,uF*smoothstep(.25,.75,fz)*.7);
+o=m+uEm*vec3(1.,.45,.12)*(.6+.8*fr);
+}else if(uK<2.5){
+o=uCol*(.55+.5*env)+sp*vec3(1.2)+.25*nz(vP*7.)*vec3(.5,.7,1.)*uF;a=clamp(uA+fr*.55,0.,1.);
+}else if(uK<3.5){
+float d=uCut.z-vP.y;
+vec3 e=vec3(.94,.74,.64),dm=vec3(.83,.36,.34)*(.82+.3*nz(vec3(vP.x*28.,d*9.,vP.z*28.))),ft=vec3(.96,.82,.42)*(.85+.25*nz(vP*14.));
+c=mix(mix(e,dm,smoothstep(.08,.12,d)),ft,smoothstep(.85,.9,d));o=c*(.5+.6*nl);a=N.y>.5?.2:.75;
+}else if(uK<4.5){o=c*(.3+.75*nl)+sp*.5+uCol*uEm*1.6;}
+else if(uK<5.5){o=c*(.45+uEm*1.4);}
+else{float ck=mod(floor(vP.x*.5)+floor(vP.z*.5),2.);o=mix(vec3(.12,.15,.19),vec3(.16,.19,.24),ck)*(1.-.55*exp(-vP.z*vP.z/14.))*(1.-smoothstep(12.,40.,length(vP.xz)));}
+gl_FragColor=vec4(o,a);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const aP=gl.getAttribLocation(pr,'aP'),aN=gl.getAttribLocation(pr,'aN'),u={};gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aN);
+['uVP','uS','uT','uCam','uCol','uCut','uK','uEm','uA','uF'].forEach(n=>u[n]=gl.getUniformLocation(pr,n));
+const M=(a,m)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,n:a.length/6,m}};
+function mk(nu,nv,f){const d=.002,g=[],o=[];
+for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const U=i/nu,v=j/nv,w=Math.min(Math.max(U,d),1-d),p=f(U,v),a=f(w+d,v),b=f(w-d,v),q=f(w,v+d),e=f(w,v-d),
+du=[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dv=[q[0]-e[0],q[1]-e[1],q[2]-e[2]],n=[du[1]*dv[2]-du[2]*dv[1],du[2]*dv[0]-du[0]*dv[2],du[0]*dv[1]-du[1]*dv[0]],l=Math.hypot(...n)||1;g.push([...p,n[0]/l,n[1]/l,n[2]/l])}
+for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const k=i*(nv+1)+j;for(const x of[k,k+nv+1,k+nv+2,k,k+nv+2,k+1])o.push(...g[x])}return o}
+const lathe=(p,s=24)=>M(mk(p.length-1,s,(U,v)=>{const t=U*(p.length-1),i=Math.min(t|0,p.length-2),w=t-i,r=p[i][0]+(p[i+1][0]-p[i][0])*w,y=p[i][1]+(p[i+1][1]-p[i][1])*w,b=6.2832*v;return[r*Math.cos(b),y,r*Math.sin(b)]}));
+const K=(a,x)=>{let i=1;while(i<a.length-1&&x>a[i][0])i++;const t=Math.min(Math.max((x-a[i-1][0])/(a[i][0]-a[i-1][0]),0),1),s=t*t*(3-2*t);return a[i-1][1]+(a[i][1]-a[i-1][1])*s};
+const RZ=[[-9.6,.2],[-9.2,2.2],[-8.5,2.7],[-4.5,2.5],[-.6,2.2],[1.5,3.1],[6,3.8],[6.7,3.4],[7.2,.3]],RY=[[-9.6,.2],[-9.2,1.5],[-8.5,1.9],[-4.5,1.7],[-.6,1.35],[1.5,1.15],[6,1],[6.7,.8],[7.2,.2]];
+const hand=M(mk(110,40,(U,v)=>{const x=-9.6+16.8*U,b=6.2832*v;return[x,K(RY,x)*Math.sin(b),K(RZ,x)*Math.cos(b)]}));
+const sleeve=M(mk(20,32,(U,v)=>{const b=6.2832*v;return[-10.3+4*U,2.1*Math.sin(b),2.95*Math.cos(b)]}));
+const fng=M(mk(12,16,(U,v)=>{const g=U>.85?Math.sqrt(Math.max(1-((U-.85)/.15)**2,0)):1,b=6.2832*v;return[U,.85*g*Math.sin(b),g*Math.cos(b)]}));
+const sph=M(mk(10,16,(U,v)=>{const a=Math.PI*U,b=6.2832*v;return[Math.sin(a)*Math.cos(b),-Math.cos(a),Math.sin(a)*Math.sin(b)]}));
+const bx=[];for(let a=0;a<3;a++)for(let s=-1;s<2;s+=2){const b=(a+1)%3,q=(a+2)%3;for(const[i,j]of[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const p=[0,0,0],n=[0,0,0];p[a]=s*.5;p[b]=i-.5;p[q]=j-.5;n[a]=s;bx.push(...p,...n)}}
+const box=M(bx),line=M([0,0,0,0,0,0,0,-1,0,0,0,0],gl.LINES),gr=[];
+for(let i=0;i<=10;i++){const t=i/10-.5;gr.push(t,0,-.5,0,0,0,t,0,.5,0,0,0,-.5,0,t,0,0,0,.5,0,t,0,0,0)}const grid=M(gr,gl.LINES);
+const pin=lathe([[0,0],[.035,.008],[.06,.03],[.07,.07],[.075,.3],[.075,2.5],[.14,2.75],[.3,3.2],[.3,5.4],[.2,5.55],[0,5.6]],16);
+const cup=lathe([[0,0],[1.1,0],[1.3,.3],[1.45,2.4],[1.38,2.5]],28),wI=lathe([[0,.05],[1.12,.05],[1.28,1.6],[0,1.6]],28),
+bkr=lathe([[0,0],[1.1,0],[1.1,3.2],[1.2,3.3]],28),wH=lathe([[0,.05],[1.06,.05],[1.06,2.3],[0,2.3]],28);
+function gen(seed,nt,nc,nh){let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647,a=[];
+const add=(t,n,d0,d1)=>{for(let k=0;k<n;k++){let x,z,i=0;do{x=(rnd()-.5)*.88;z=(rnd()-.5)*.88}while(a.some(r=>Math.hypot(r.x-x,r.z-z)<.12)&&++i<60);a.push({t,x,z,d:d0+rnd()*(d1-d0),f:0,g:0})}};
+add(0,nt,.14,.24);add(1,nc,.28,.4);add(2,nh,.42,.55);return a}
+const Z=[{n:'Алақанның сыртқы беті',x:3.8,r:gen(7,26,12,5)},{n:'Білек буыны',x:-.8,r:gen(19,24,11,4)}];
+const TN=['Бөлме температурасындағы доғал түйреуіш (Тактильді тексеру)','Мұзда салқындатылған түйреуіш (Суықты тексеру)','60 °C ыстық суда қыздырылған түйреуіш (Қосымша салыстыру)'],
+CL=[[1,.25,.2],[.4,.75,1],[1,.6,.15]],HX=['#ff6b5e','#69b8ff','#ffa63d'],INK=[[.85,.05,.08],[.1,.3,.95],[1,.55,.1]],
+TS=['Тактильді сезім!','Суық сезімі!','Ыстық сезімі!'],TC=[[.8,.82,.88],[.55,.82,1],[1,.62,.3]],FR=[0,1,0],EM=[0,0,.8],
+ICE={x:-4.5,z:5.8},HOT={x:3.4,z:5.8},TY=-2.1,AU='1 см² ауданды жылдам сканерлеу (Авто-сынама)';
+let zn=0,tool=0,pv=0,XC=3.8,YS=1.07,yaw=.3,pit=.95,dist=7,cd=7,tg=[3.8,1.07,0],dip=0,au=0,hv=null,tap=0,tp=[0,0],pend=0,drag=0,mv=0,lx=0,ly=0,vp,cm,pulses=[],mm=[],P={x:3.8,y:2.1,z:0};
+const mul=(a,b)=>{const o=[];for(let q=0;q<4;q++)for(let r=0;r<4;r++)o[q*4+r]=a[r]*b[q*4]+a[4+r]*b[q*4+1]+a[8+r]*b[q*4+2]+a[12+r]*b[q*4+3];return o};
+const nm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},dt3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function cam(as){const cp=Math.cos(pit),C=[tg[0]+cd*cp*Math.sin(yaw),tg[1]+cd*Math.sin(pit),tg[2]+cd*cp*Math.cos(yaw)],f=nm([tg[0]-C[0],tg[1]-C[1],tg[2]-C[2]]),r=nm([-f[2],0,f[0]]),
+up=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]],t=1/.4228,n=.1,fa=100;cm={C,f,r,u:up};
+const V=[r[0],up[0],-f[0],0,r[1],up[1],-f[1],0,r[2],up[2],-f[2],0,-dt3(r,C),-dt3(up,C),dt3(f,C),1];
+vp=mul([t/as,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0],V)}
+const pj=p=>{const w=vp[3]*p[0]+vp[7]*p[1]+vp[11]*p[2]+vp[15];return[(vp[0]*p[0]+vp[4]*p[1]+vp[8]*p[2]+vp[12])/w,(vp[1]*p[0]+vp[5]*p[1]+vp[9]*p[2]+vp[13])/w,w]};
+function D(m,k,col,S=[1,1,1],T=[0,0,0],em=0,a=1,f=0){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(aP,3,gl.FLOAT,0,24,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,0,24,12);
+gl.uniform1f(u.uK,k);gl.uniform3fv(u.uCol,col);gl.uniform3fv(u.uS,S);gl.uniform3fv(u.uT,T);gl.uniform1f(u.uEm,em);gl.uniform1f(u.uA,a);gl.uniform1f(u.uF,f);gl.drawArrays(m.m||gl.TRIANGLES,0,m.n)}
+function rb(){mm.forEach(m=>gl.deleteBuffer(m.b));const y=YS+.016,A=[[],[],[]],ring=(o,x,z,r0,r1)=>{for(let i=0;i<24;i++){const a=i*.2618,b=a+.2618,v=(r,t)=>o.push(x+r*Math.cos(t),y,z+r*Math.sin(t),0,1,0);v(r0,a);v(r1,a);v(r1,b);v(r0,a);v(r1,b);v(r0,b)}};
+Z[zn].r.forEach(r=>{if(r.f){const R=[[0,.045],[.095,.125],[.07,.09]][r.t];ring(A[r.t],XC+r.x,r.z,R[0],R[1])}});mm=A.map(a=>M(a))}
+const cn=(z,t)=>Z[z].r.filter(r=>r.t==t&&r.f).length;
+function ui(){$('#a').textContent=cn(zn,0);$('#b').textContent=cn(zn,1);$('#h').textContent=cn(zn,2);$('#zn').textContent='Белсенді аймақ: '+Z[zn].n+' (1 см²)';
+for(let i=0;i<2;i++){const t=cn(i,0),k=cn(i,1);$('#t'+i).textContent=t;$('#k'+i).textContent=k;$('#q'+i).textContent=k?(t/k).toFixed(1)+' : 1':'—'}
+[...$('#zb').children].forEach((b,i)=>b.classList.toggle('on',i==zn));[...$('#tb').children].forEach((b,i)=>b.classList.toggle('on',i==tool))}
+function toast(t,col){const e=$('#ts');e.textContent=t;e.style.color=col||'#fff';e.classList.remove('s');void e.offsetWidth;e.classList.add('s')}
+let ac;function beep(t){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=[660,990,440][t];g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.25);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.26)}catch(e){}}
+function pb(x,z,man){let b=null,bd=.09;for(const r of Z[zn].r)if(r.t==tool){const d=Math.hypot(XC+r.x-x,r.z-z);if(d<bd){bd=d;b=r}}
+if(b&&!b.f){b.f=1;b.g=1;pulses.push({r:b,t:0});toast(TS[b.t],HX[b.t]);beep(b.t);rb();ui()}else if(man)toast(b?'Бұл нүкте белгіленген':'Сезім жоқ','#cfd6e2')}
+const kf=(k,t)=>{let i=1;while(i<k.length-1&&t>k[i][0])i++;const a=k[i-1],b=k[i],w=Math.min(Math.max((t-a[0])/(b[0]-a[0]),0),1),s=w*w*(3-2*w);return[1,2,3].map(j=>a[j]+(b[j]-a[j])*s)};
+function st(i){if(dip||au)return;pv=tool;tool=i;const hm=[XC,YS+1,0],p=[P.x,P.y,P.z],hi=[P.x,4.2,P.z];
+if(i==0)dip={t:0,k:[[0,...p],[.4,...hi],[1.1,...hm]]};else{const V=i==1?ICE:HOT,dy=TY+.9;dip={t:0,k:[[0,...p],[.3,...hi],[.9,V.x,4.2,V.z],[1.4,V.x,dy,V.z],[1.9,V.x,dy,V.z],[2.4,V.x,4.2,V.z],[3,...hm]]};toast(i==1?'Түйреуіш мұзда салқындатылуда…':'Түйреуіш 60 °C суда қыздырылуда…',HX[i])}ui()}
+function sz(i){zn=i;rb();ui()}
+const mkb=(p,a,fn)=>a.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>fn(i);$(p).append(b)});
+mkb('#zb',Z.map(z=>z.n),sz);mkb('#tb',TN,st);$('#au').textContent=AU;
+$('#au').onclick=()=>{if(dip)return;au=au?0:{p:0};$('#au').textContent=au?'Сканерлеуді тоқтату':AU;if(au)toast('Сканерлеу басталды','#9be7dc')};
+$('#cl').onclick=()=>{Z[zn].r.forEach(r=>r.f=0);rb();ui()};$('#sb').onclick=()=>$('#sm').style.display='block';
+$('#ck').onclick=()=>{let s=0,h='';for(let i=0;i<2;i++){const t=cn(i,0),k=cn(i,1),q=k?t/k:0,ok=[t>=20&&t<=30,k>=9&&k<=15,q>=1.5&&q<=3],p=ok[0]*2+ok[1]*2+ok[2]*1;s+=p;
+h+=`<p><b>${Z[i].n}:</b> ${p}/5 ұпай. Тактильді: ${ok[0]?'✓':'✗'} (${t}), суықты қабылдайтын: ${ok[1]?'✓':'✗'} (${k}), арақатынас: ${ok[2]?'✓':'✗'}</p>`}
+$('#rs').innerHTML=h+`<p><b>Жалпы ұпай: ${s}/10</b> <small>(норма: 1 см² ауданда ~25 тактильді және ~12 суықты рецептор)</small></p>`+(s<10?'<small>Екі аймақты да тексеріңіз: тактильді және суық түйреуішпен, қолмен немесе авто-сынамамен.</small>':'<p style="color:var(--ok)"><b>Тамаша жұмыс!</b></p>');sendLabResult(s,10,14)};
+function hr(e){const r=c.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=1-(e.clientY-r.top)/r.height*2,t=.4228,as=r.width/r.height,d=[0,1,2].map(i=>cm.f[i]+cm.r[i]*nx*t*as+cm.u[i]*ny*t);
+if(d[1]>-1e-4)return null;const s=(YS-cm.C[1])/d[1],x=cm.C[0]+d[0]*s-XC,z=cm.C[2]+d[2]*s;return Math.abs(x)<.6&&Math.abs(z)<.6?[x,z]:null}
+c.onpointerdown=e=>{drag=1;mv=0;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;mv+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.008;pit=Math.min(1.5,Math.max(-.3,pit+dy*.008));lx=e.clientX;ly=e.clientY}else hv=cm?hr(e):null};
+c.onpointerup=e=>{drag=0;if(mv<5&&cm){const h=hr(e);if(h&&!dip&&!au){tp=h;tap=.4;pend=1}}};c.onpointerleave=()=>hv=null;
+c.onwheel=e=>{e.preventDefault();dist=Math.min(26,Math.max(3,dist*Math.exp(e.deltaY*.001)))};
+const LB=[['Эпидермис',()=>[XC+.55,YS-.05,.5]],['Дерма',()=>[XC+.55,YS-.5,.5]],['Тері асты майы',()=>[XC+.55,YS-1.05,.5]],['1 см²',()=>[XC,YS+.05,-.55]],['Мұз салынған ыдыс',()=>[ICE.x,TY+3,ICE.z]],['60 °C температурадағы су',()=>[HOT.x,TY+3.7,HOT.z]]].map(([t,f])=>{const e=document.createElement('div');e.className='lb';e.textContent=t;$('#w').append(e);return[e,f]});
+function up(dt){XC=Z[zn].x;YS=K(RY,XC);const dp=dip&&tool,V=tool==1?ICE:HOT,wt=dp?[(XC+V.x)/2,0,V.z/2]:[XC,YS,0],e=Math.min(1,dt*4);
+tg=tg.map((v,i)=>v+(wt[i]-v)*e);cd+=((dp?Math.max(dist,13):dist)-cd)*Math.min(1,dt*3);
+if(dip){dip.t+=dt;const q=kf(dip.k,dip.t);P.x=q[0];P.y=q[1];P.z=q[2];if(dip.t>dip.k[dip.k.length-1][0])dip=0}
+else if(au){au.p+=dt/7;const N=9,rr=Math.min(N-1,au.p*N|0),w=Math.min(1,au.p*N-rr);P.x=XC+(rr%2?.5-w:w-.5);P.z=-.5+rr/(N-1);P.y=YS+.03;pb(P.x,P.z,0);if(au.p>=1){au=0;$('#au').textContent=AU}}
+else{tap=Math.max(0,tap-dt);const g=tap>0?tp:hv||[0,0],k=Math.min(1,dt*14),ty=tap>0?YS+.005:YS+1;P.x+=(XC+g[0]-P.x)*k;P.z+=(g[1]-P.z)*k;P.y+=(ty-P.y)*k;if(pend&&P.y<YS+.1){pb(P.x,P.z,1);pend=0}}
+Z.forEach(z=>z.r.forEach(r=>r.g=Math.max(0,r.g-dt*.7)));pulses.forEach(p=>p.t+=dt);pulses=pulses.filter(p=>p.t<1.1)}
+function draw(){const dpr=Math.min(devicePixelRatio||1,2),W=c.clientWidth*dpr|0,H=c.clientHeight*dpr|0;if(c.width!=W||c.height!=H){c.width=W;c.height=H}gl.viewport(0,0,W,H);cam(W/H);
+gl.clearColor(.04,.06,.09,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uCam,cm.C);gl.uniform3f(u.uCut,XC,0,YS);
+D(box,6,[1,1,1],[80,.1,80],[0,TY-.05,0]);const sk=[.87,.66,.53];D(hand,0,sk);D(sleeve,4,[.92,.94,.97]);
+[[-2.85,3.3],[-.95,4],[.95,3.6],[2.85,2.8]].forEach(([z,l])=>D(fng,0,sk,[l,.86,.86],[6.3,.2,z]));D(fng,0,sk,[3.6,.95,.95],[2,-.15,-4]);
+Z[zn].r.forEach(r=>{const w=[XC+r.x,YS-r.d,r.z],g=r.g>.05;D(line,5,g?CL[r.t]:[.95,.85,.5],[1,1.3-r.d,1],w,r.g,g?1:.55);
+D(sph,4,CL[r.t],[[.05,.08,.05],[.065,.065,.065],[.05,.05,.05]][r.t],w,r.g+(r.f?.25:0))});
+gl.depthMask(false);D(box,3,[1,1,1],[1,1.3,1],[XC,YS-.65,0]);gl.depthMask(true);
+mm.forEach((m,t)=>D(m,5,INK[t]));[1,1.012].forEach(s=>D(grid,5,[.3,1,.9],[s,1,s],[XC,YS+.014,0]));
+const sw=dip&&dip.t<1.4?pv:tool;D(pin,1,TC[sw],[1,1,1],[P.x,P.y,P.z],EM[sw],1,FR[sw]);
+pulses.forEach(p=>{const r=p.r,w=Math.min(p.t,1),y=YS-r.d-(1.3-r.d)*w;D(sph,5,CL[r.t],[.07,.07,.07],[XC+r.x,y,r.z],1)});
+gl.depthMask(false);D(cup,2,[.7,.85,1],[1,1,1],[ICE.x,TY,ICE.z],0,.16);D(wI,2,[.6,.82,1],[1,1,1],[ICE.x,TY,ICE.z],0,.22);
+[[-.4,.5,.1],[.35,.6,-.3],[.1,.55,.5],[-.1,1.25,-.1],[.5,1.2,.35]].forEach(q=>D(box,2,[.75,.9,1],[.8,.8,.8],[ICE.x+q[0],TY+q[1],ICE.z+q[2]],0,.4,1));
+D(bkr,2,[.8,.9,1],[1,1,1],[HOT.x,TY,HOT.z],0,.14);D(wH,2,[.6,.78,.95],[1,1,1],[HOT.x,TY,HOT.z],0,.35);gl.depthMask(true);
+for(const[e,f]of LB){const p=pj(f());e.style.display=p[2]>0?'':'none';e.style.transform=`translate(${(p[0]*.5+.5)*c.clientWidth+6}px,${(.5-p[1]*.5)*c.clientHeight}px) translateY(-50%)`}}
+let last=0;rb();ui();
+(function fr(t){requestAnimationFrame(fr);const dt=Math.min((t-last)/1e3,.05)||.016;last=t;up(dt);draw()})(0)}
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>

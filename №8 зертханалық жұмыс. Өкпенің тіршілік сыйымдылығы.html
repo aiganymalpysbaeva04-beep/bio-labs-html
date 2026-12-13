@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="kk"><head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><meta charset="utf-8"><title>№8 зертханалық жұмыс. Өкпенің тіршілік сыйымдылығы</title>
+<meta name="claude:search" content="Interactive 3D virtual biology lab in Kazakh for grade 8: measure the vital capacity of the lungs (ӨТС) with a spirometer. Rotate a ribcage with lungs, trachea and diaphragm, simulate inhaling and exhaling for different subjects, watch a live spirogram, record three trials, compare with the age and height norm and write a conclusion. Also called lung capacity lab or spirometry simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eaf1f4;--cd:#fff;--tx:#14262e;--mu:#587079;--ac:#0b7a8f;--bt:#fff;--bd:#cfdce2;--in:#f4f8fa;--ok:#18864a;--er:#c23b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b161c;--cd:#13232b;--tx:#e4eef2;--mu:#93a9b3;--ac:#4cc9e0;--bt:#04222a;--bd:#274150;--in:#0d1b22;--ok:#47c783;--er:#f07272}}
+:root[data-theme=dark]{--bg:#0b161c;--cd:#13232b;--tx:#e4eef2;--mu:#93a9b3;--ac:#4cc9e0;--bt:#04222a;--bd:#274150;--in:#0d1b22;--ok:#47c783;--er:#f07272}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*,::before,::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:10px 14px}h1{font-size:clamp(18px,2.6vw,26px);margin:4px 0}h2{font-size:16px;margin:0 0 8px}p{margin:6px 0}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:14px}
+.mu{color:var(--mu);font-size:13px}.er{color:var(--er)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+button{font:inherit;font-weight:600;padding:9px 14px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:var(--bt);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}button.sec{background:transparent;color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:7px 8px;width:100%}
+.row label{display:flex;gap:6px;align-items:center}.row select{width:auto}.row input{width:auto}
+.vp{position:relative;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 40% 35%,#1d3a4c,#08131c)}
+#c{width:100%;aspect-ratio:4/3;display:block;cursor:grab;touch-action:none}#g{width:100%;aspect-ratio:16/9;max-height:360px;display:block;background:#0a1620;border-radius:8px}
+#dg{position:absolute;left:10px;top:10px;background:#06150d;border:1px solid #1e5a3a;color:#5dffa0;font-family:ui-monospace,Consolas,monospace;padding:6px 10px;border-radius:8px;pointer-events:none}#dg small{display:block;font-size:10px;color:#7fbf9f}#dg b{font-size:20px}#dg span{display:block;font-size:12px}
+.st{min-height:2.9em;font-size:14px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.fg label{display:grid;gap:3px;font-size:13px;color:var(--mu)}.w2{grid-column:1/-1}
+.bl{display:flex;justify-content:space-between;font-size:13px}.bar{height:12px;background:var(--in);border-radius:6px;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:var(--ac)}.bar i.n{background:var(--ok)}
+.s0{color:var(--er)}.s1{color:var(--ok)}.s2{color:var(--ac)}.stt{font-weight:700;margin:6px 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);padding:4px;font-size:13px}th{background:var(--in)}
+ul{padding-left:18px;margin:6px 0;font-size:13px}.sm{margin-top:8px;padding:10px;border-left:4px solid var(--ok);background:var(--in);border-radius:6px}textarea{margin:6px 0}
+</style></head><body>
+<header><h1>№8 зертханалық жұмыс. Өкпенің тіршілік сыйымдылығын зерттеу</h1><p class="mu"><b>Мақсаты:</b> өкпенің тіршілік сыйымдылығын (ӨТС) анықтау.</p></header>
+<main><section>
+<div class="card"><div class="vp"><canvas id="c"></canvas><div id="dg"><small>Электрондық спирометр</small><b id="d1">0 мл</b><span id="d2">0,00 л</span></div></div>
+<p id="st" class="st"></p><p class="mu">Тышқанмен (немесе саусақпен) сүйреп, 3D үлгіні 360° айналдырыңыз.</p>
+<div class="row"><label>Зерттелуші: <select id="pr"></select></label><label><input type="checkbox" id="lb"> Құрылымын белгілеу</label></div>
+<div class="row"><button id="b1">1. Барынша терең тыныс алу</button><button id="b2">2. Спирометрге толық дем шығару</button></div></div>
+<div class="card"><h2>Спирограмма</h2><canvas id="g"></canvas><p class="mu">0 деңгейі — барынша дем шығарудан кейінгі көлем. Қалдық көлем (~1200 мл) графикке кірмейді.</p></div>
+</section><aside>
+<div class="card"><h2>ӨТС нормасын есептеу және салыстыру</h2><div class="fg">
+<label>Жынысы<select id="sx"><option value="0">Ұл<option value="1">Қыз</select></label><label>Жасы (жас)<input id="ag" type="number" min="8" max="20"></label>
+<label>Бойы (см)<input id="ht" type="number"></label><label>Салмағы (кг)<input id="wt" type="number"></label>
+<label class="w2">Өлшенген ӨТС (мл)<input id="ms" type="number"></label></div><button id="bc">Есептеу және салыстыру</button><div id="cr"></div></div>
+<div class="card"><h2>Өлшеу нәтижелері кестесі</h2><div class="tw"><table><tr><th>1-ші өлшеу (мл)<th>2-ші өлшеу (мл)<th>3-ші өлшеу (мл)<th>Орташа ӨТС мәні (мл)</tr>
+<tr><td><input id="t1" type="number"><td><input id="t2" type="number"><td><input id="t3" type="number"><td><input id="ta" type="number"></tr></table></div>
+<p class="mu">Өлшеу нәтижелері кестеге автоматты түрде жазылады. Орташа мәнді өзіңіз есептеп жазыңыз.</p>
+<div class="row"><button id="bk">Тексеру</button><button id="bx" class="sec">Кестені тазалау</button></div><div id="gr"></div></div>
+<div class="card"><p><b>Қорытынды: Өз ӨТС көрсеткіштеріңді анықталған нормамен салыстырып, өз өкпелеріңнің функциялық даму деңгейі туралы қорытынды жасаңдар.</b></p>
+<textarea id="cn" rows="5" placeholder="Қорытындыңызды осы жерге жазыңыз…"></textarea><button id="bs">Үлгі қорытындыны көру</button><div id="sm" class="sm" hidden></div></div>
+</aside></main>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),gc=$('g'),gx=gc.getContext('2d'),R=Math.random,PI=Math.PI;
+const PF=[{n:'Оқушы (ұл, 14 жас)',tv:500,ir:1700,er:1000,sx:0,a:14,h:170,w:58,c:[240,140,160]},
+{n:'Оқушы (қыз, 14 жас)',tv:500,ir:1500,er:900,sx:1,a:14,h:162,w:50,c:[240,140,160]},
+{n:'Спортшы (жүзуші)',tv:600,ir:3000,er:1600,sx:0,a:14,h:178,w:66,c:[250,120,150]},
+{n:'Шылым шегуші',tv:450,ir:1100,er:750,sx:0,a:16,h:172,w:60,c:[135,108,102]}];
+PF.forEach((p,i)=>{p.vc=p.tv+p.ir+p.er;$('pr').add(new Option(p.n,i))});
+let W,H,S,GW,GH,yaw=.5,pit=.15,it=[],T=0,L=0,ph='idle',tp=0,L0=0,bell=0,sp=0,meas=0,hist=[],ps=[],pi=0,cd=0,sh=1,sv=1,lm=-1,tm='',dg=0,px,py,dA=[0,0,0];
+const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,lp=(s,a,c,d)=>[s*(.78+a*sh),1.1+sv*(c-1.1),d*sh];
+function fit(){const d=devicePixelRatio||1;[[cv,x],[gc,gx]].forEach(([c,g])=>{c.width=c.clientWidth*d;c.height=c.clientHeight*d;g.setTransform(d,0,0,d,0,0)});W=cv.clientWidth;H=cv.clientHeight;GW=gc.clientWidth;GH=gc.clientHeight;S=Math.min(W/6.8,H/4.9)}
+function rot(X,Y,Z){const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pit),d=Math.sin(pit),u=X*a+Z*b,v=-X*b+Z*a;return[u,Y*c-v*d,Y*d+v*c]}
+function pr(p){const r=rot(p[0]-1.3,p[1]-.5,p[2]),k=14/(14-r[2]);return[W/2+r[0]*S*k,H/2-r[1]*S*k,r[2],S*k]}
+function add(P,f,s,w,zb=0){const q=P.map(pr);let z=zb;q.forEach(a=>z+=a[2]/q.length);it.push({z,q,f,s,w:w*q[0][3]})}
+const sg=(p,q,c,w,z)=>add([p,q],0,c,w,z);
+function cyl(cx,r,y0,y1,f,s){const n=16;for(let i=0;i<n;i++){const a=i/n*2*PI,b=(i+1)/n*2*PI,A=[cx+r*Math.cos(a),r*Math.sin(a)],B=[cx+r*Math.cos(b),r*Math.sin(b)];add([[A[0],y0,A[1]],[B[0],y0,B[1]],[B[0],y1,B[1]],[A[0],y1,A[1]]],f,s,.006)}}
+const disc=(cx,r,y,f,s)=>add(Array.from({length:16},(_,i)=>[cx+r*Math.cos(i/16*2*PI),y,r*Math.sin(i/16*2*PI)]),f,s,.01);
+const LOBES=[[-1,[0,.55,0,.5,.55,.5]],[-1,[-.05,0,.25,.48,.3,.42]],[-1,[0,-.45,-.12,.52,.55,.52]],[1,[0,.5,0,.44,.55,.5]],[1,[0,-.4,-.1,.48,.55,.52]]];
+const TB=[[0,1.95,0],[0,2.4,0],[2.3,2.4,0],[2.9,-1.2,0],[3.6,-1.2,0],[3.6,0,0]];
+function scene(b,pf){it=[];const e=(b-.3)/.7,pc=pf.c,Z=.8;
+for(let i=0;i<9;i++){const q=Math.sin(PI*(i+1.5)/10.5),rx=(1.25+.4*q)*(1+.07*e),rz=(.75+.2*q)*(1+.09*e),y=1.2-.31*i+.06*e;let o;for(let j=0;j<=28;j++){const t=-1.45+j/28*6.04,P=[rx*Math.cos(t),y-.09*(1+Math.sin(t)),rz*Math.sin(t)];if(o)sg(o,P,'rgba(225,232,245,.4)',.035);o=P}}
+sg([0,1.25,.8],[0,-.5,.98],'rgba(235,225,200,.5)',.08);for(let k=0;k<14;k++)add([[0,1.3-k*.19,-.8]],'rgba(235,225,200,.55)',0,.06);
+const dm=.7*(1-.6*b),yb=-.085-1.05*b-.71*dm,dy=u=>yb+dm*(1-u*u);dA=[0,dy(.15),.15];
+for(let i=0;i<5;i++)for(let j=0;j<16;j++){const P=(u,k)=>[1.35*u*Math.cos(k/16*2*PI),dy(u),.9*u*Math.sin(k/16*2*PI)];add([P(i/5,j),P((i+1)/5,j),P((i+1)/5,j+1),P(i/5,j+1)],'rgba(230,135,85,.42)','rgba(255,190,140,.35)',.008)}
+LOBES.forEach(([s,[cx,cy,cz,rx,ry,rz]])=>{for(let i=0;i<7;i++)for(let j=0;j<12;j++){const V=(a,c)=>lp(s,cx+rx*Math.sin(a)*Math.cos(c),cy+ry*Math.cos(a),cz+rz*Math.sin(a)*Math.sin(c)),a0=i/7*PI,a1=(i+1)/7*PI,c0=j/12*2*PI,c1=(j+1)/12*2*PI,am=(a0+a1)/2,cm=(c0+c1)/2,nz=rot(s*Math.sin(am)*Math.cos(cm),Math.cos(am),Math.sin(am)*Math.sin(cm))[2],k=nz>0?.55+.45*nz:.4;
+add([V(a0,c0),V(a1,c0),V(a1,c1),V(a0,c1)],`rgba(${pc.map(v=>v*k|0)},${nz>0?.8:.3})`,'rgba(255,255,255,.1)',.006)}});
+for(let k=0;k<10;k++){const y=1.95-k*.105;sg([0,y,0],[0,y-.105,0],k%2?'rgba(150,210,255,.75)':'rgba(110,170,230,.55)',.15,Z)}
+[-1,1].forEach(s=>{const h=lp(s,-.3,.45,0);sg([0,.9,0],h,'rgba(150,210,255,.75)',.11,Z);[[.1,.95,0],[.3,.25,.12],[.1,-.45,-.05],[.35,-.1,-.2]].forEach(t=>{const T1=lp(s,...t);sg(h,T1,'rgba(150,210,255,.6)',.05,Z);[[.12,.12,.1],[.1,-.14,-.1]].forEach(o=>{const T2=lp(s,t[0]+o[0],t[1]+o[1],t[2]+o[2]);sg(T1,T2,'rgba(150,210,255,.5)',.025,Z);add([T2],'rgba(255,220,230,.8)',0,.035,Z)})})});
+for(let k=0;k<5;k++){sg(TB[k],TB[k+1],'rgba(190,205,225,.5)',.1,Z);sg(TB[k],TB[k+1],'rgba(255,255,255,.25)',.035,Z)}
+disc(3.6,.62,-1.5,'rgba(120,170,220,.2)','rgba(190,225,255,.5)');cyl(3.6,.62,-1.5,-.2,'rgba(40,130,230,.38)',0);cyl(3.6,.62,-.2,1.9,'rgba(190,225,255,.08)','rgba(190,225,255,.3)');
+const bb=-1.3+bell*1.1/6000;cyl(3.6,.5,bb,bb+1.5,'rgba(255,205,110,.28)','rgba(255,225,150,.6)');disc(3.6,.5,bb+1.5,'rgba(255,205,110,.45)','rgba(255,225,150,.7)');
+ps.forEach(p=>{add([p.pos],p.o?'rgba(255,170,90,.28)':'rgba(60,190,255,.3)',0,.11,Z);add([p.pos],p.o?'rgba(255,225,170,.95)':'rgba(170,240,255,.95)',0,.04,Z+.01)})}
+const path=p=>{const H=lp(p.s,-.3,.45,0),G=lp(p.s,...p.t);return p.o?[G,H,[0,.9,0],[0,1.95,0],[0,2.4,0],...(p.f?TB.slice(2):[])]:[[0,2.7,0],[0,1.95,0],[0,.9,0],H,G]};
+function at(P,u){for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);if(u<=l){const f=u/l;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}u-=l}return null}
+function tag(t,p,dx,dy){const a=pr(p);x.strokeStyle=x.fillStyle='#ffe08a';x.lineWidth=1;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a[0]+dx,a[1]+dy);x.stroke();x.beginPath();x.arc(a[0],a[1],3,0,7);x.fill();x.font='600 12px system-ui';x.textBaseline='alphabetic';x.textAlign='left';const w=x.measureText(t).width,tx=dx<0?a[0]+dx-w-8:dx>0?a[0]+dx:a[0]-w/2-4;x.fillStyle='rgba(8,18,30,.88)';x.fillRect(tx,a[1]+dy-11,w+8,20);x.fillStyle='#ffe08a';x.fillText(t,tx+4,a[1]+dy+4)}
+function wr(g,t,w){const o=[];let l='';t.split(' ').forEach(s=>{const n=l?l+' '+s:s;if(g.measureText(n).width>w&&l){o.push(l);l=s}else l=n});o.push(l);return o}
+function graph(pf){const g=gx,ml=34,mr=Math.min(175,GW*.44),mt=12,mb=18,pw=GW-ml-mr,h2=GH-mt-mb,Y=v=>mt+h2*(1-v/6000),X=t=>ml+pw*(1-(T-t)/28),{tv,ir,er,vc}=pf;
+g.clearRect(0,0,GW,GH);g.font='10px system-ui';g.textBaseline='middle';g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=1;g.fillStyle='#9fb4c8';
+for(let v=0;v<=6000;v+=1000){g.beginPath();g.moveTo(ml,Y(v));g.lineTo(ml+pw,Y(v));g.stroke();g.textAlign='right';g.fillText(v,ml-4,Y(v))}
+g.textAlign='center';g.fillText('Уақыт',ml+pw/2,GH-7);g.textAlign='left';g.fillText('мл',2,5);
+[[0,er,'240,170,60'],[er,er+tv,'70,170,240'],[er+tv,vc,'90,200,140']].forEach(([a,c,k])=>{g.fillStyle=`rgba(${k},.2)`;g.fillRect(ml,Y(c),pw,Y(a)-Y(c));g.fillStyle=`rgb(${k})`;g.fillRect(ml+pw+3,Y(c),4,Y(a)-Y(c))});
+g.fillStyle='#fff';g.fillRect(ml+pw+10,Y(vc),2,Y(0)-Y(vc));
+g.save();g.beginPath();g.rect(ml,mt,pw,h2);g.clip();g.strokeStyle='#7fe3ff';g.lineWidth=2;g.beginPath();hist.forEach(([t,l],i)=>i?g.lineTo(X(t),Y(l)):g.moveTo(X(t),Y(l)));g.stroke();g.restore();
+g.fillStyle='#fff';g.beginPath();g.arc(X(T),Y(L),3.5,0,7);g.fill();
+const lg=[['Өкпенің тіршілік сыйымдылығы (ӨТС)',`${ir} + ${tv} + ${er} = ${vc} мл`,'255,255,255'],['Тыныс алудың қосымша көлемі',ir+' мл','90,200,140'],['Тыныстық көлем',tv+' мл','70,170,240'],['Тыныс шығарудың қосымша көлемі',er+' мл','240,170,60']],lx=ml+pw+20;
+lg.forEach(([n,v,k],i)=>{const y=mt+i*h2/4+6;g.fillStyle=`rgb(${k})`;g.fillRect(lx,y-4,8,8);g.textAlign='left';g.font=(i?'':'bold ')+'10px system-ui';[...wr(g,n,mr-34),v].forEach((s,j,A)=>{g.fillStyle=j==A.length-1?`rgb(${k})`:'#cfe0ee';g.fillText(s,lx+13,y+j*11)})})}
+const MS={idle:'Тыныш тыныс алу (тыныстық көлем). Бастау үшін 1-қадамды басыңыз.',in:'Терең тыныс алу: көкет төмен түсіп, қабырғалар кеңейеді, өкпе ауаға толады…',full:'Өкпе барынша толды. Енді 2-қадамды басып, ауаны спирометрге толық шығарыңыз.',out:'Дем шығару: ауа кеңірдек пен түтік арқылы спирометрге өтіп жатыр…'};
+function ui(){$('st').textContent=ph=='done'?`Өлшеу аяқталды: ӨТС = ${meas} мл. ${tm} Қайталау үшін 1-қадамды басыңыз.`:MS[ph];$('b1').disabled=!(ph=='idle'||ph=='done');$('b2').disabled=ph!='full'}
+function finish(){const e=['t1','t2','t3'].find(i=>!$(i).value);if(e)$(e).value=meas;$('ms').value=meas;tm=e?'Нәтиже кестеге жазылды.':'Кесте толды: «Кестені тазалау» батырмасын басыңыз.';ui()}
+let last=0;
+function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.05,(ms-last)/1000)||0;last=ms;if(cv.clientWidth!=W||cv.clientHeight!=H||gc.clientWidth!=GW||gc.clientHeight!=GH)fit();
+const pf=PF[pi],Lp=L;T+=dt;
+if(ph=='idle'||ph=='done'){L+=(pf.er+pf.tv/2+pf.tv/2*Math.sin(T*1.57)-L)*Math.min(1,dt*2.5)}
+else if(ph=='in'){tp+=dt/3.5;L=L0+(pf.vc-L0)*ez(Math.min(tp,1));if(tp>=1){ph='full';ui()}}
+else if(ph=='out'){tp+=dt/5;const k=ez(Math.min(tp,1));L=pf.vc*(1-k);sp=meas*k;if(tp>=1){ph='done';finish()}}
+bell+=(sp-bell)*Math.min(1,dt*5);
+const b=(L+1200)/(pf.vc+1200);sh=(.9+.1*pf.vc/5000)*(.7+.32*b);sv=.55+.5*b;
+const fl=dt?(L-Lp)/dt:0;if(Math.abs(fl)>30&&ps.length<80&&R()<Math.min(.8,Math.abs(fl)/500*dt*30))ps.push({s:R()<.5?-1:1,t:[R()*.5-.1,-.7+R()*1.5,R()*.4-.2],o:fl<0,f:ph=='out',u:0,v:2+Math.abs(fl)/900});
+ps=ps.filter(p=>{p.u+=p.v*dt;p.pos=at(path(p),p.u);return p.pos});
+scene(b,pf);x.clearRect(0,0,W,H);it.sort((a,b)=>a.z-b.z);
+for(const i of it){const q=i.q;x.beginPath();if(q.length==1){x.arc(q[0][0],q[0][1],i.w,0,7);x.fillStyle=i.f;x.fill();continue}q.forEach((a,j)=>j?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));if(i.f){x.closePath();x.fillStyle=i.f;x.fill()}if(i.s){x.strokeStyle=i.s;x.lineWidth=i.w;x.lineCap=x.lineJoin='round';x.stroke()}}
+if($('lb').checked)[['Кеңірдек',[0,1.6,0],64,-34],['Бронхтар',[-.34,.66,0],-74,-40],['Оң өкпе',[-1,.1,.5],-70,30],['Сол өкпе',[1,.1,.5],70,30],['Көкет (диафрагма)',dA,70,45]].forEach(a=>tag(...a));
+tag('Сұйық спирометр',[3.6,1.9,0],0,-22);
+hist.push([T,L]);while(hist[0][0]<T-30)hist.shift();graph(pf);
+const dv=Math.round(bell);if(dv!=lm){lm=dv;$('d1').textContent=dv+' мл';$('d2').textContent=(dv/1000).toFixed(2).replace('.',',')+' л'}}
+cv.onpointerdown=e=>{dg=1;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+cv.onpointermove=e=>{if(dg){yaw+=(e.clientX-px)*.01;pit=Math.max(-1.3,Math.min(1.3,pit+(e.clientY-py)*.01));px=e.clientX;py=e.clientY}};
+cv.onpointerup=cv.onpointercancel=()=>{dg=0;cv.style.cursor='grab'};
+$('b1').onclick=()=>{L0=L;tp=0;sp=0;ph='in';ui()};
+$('b2').onclick=()=>{const v=PF[pi].vc;meas=Math.round(v*(1+(R()-.5)*.07)/10)*10;tp=0;ph='out';ui()};
+function setProf(i){pi=i;const p=PF[i];$('sx').value=p.sx;$('ag').value=p.a;$('ht').value=p.h;$('wt').value=p.w;$('ms').value='';['t1','t2','t3','ta'].forEach(k=>$(k).value='');$('cr').innerHTML=$('gr').innerHTML='';$('sm').hidden=1;cd=0;hist=[[T,0]];ps=[];sp=bell=0;ph='idle';L=p.er+p.tv/2;ui()}
+$('pr').onchange=e=>setProf(+e.target.value);
+function calc(){const sx=+$('sx').value,a=+$('ag').value,h=+$('ht').value,w=+$('wt').value,m=+$('ms').value;
+if(!(a>0&&h>0&&m>0)){$('cr').innerHTML='<p class="er">Жасын, бойын және өлшенген ӨТС мәнін енгізіңіз.</p>';return}
+const n=Math.round(sx?40*h+10*a-3800:40*h+30*a-4400);if(n<=0){$('cr').innerHTML='<p class="er">Енгізілген мәндерді тексеріңіз.</p>';return}
+const p=Math.round(m/n*100),s=p<85?0:p>120?2:1,mx=Math.max(m,n)*1.05,ix=w>0?(m/w).toFixed(1).replace('.',','):'—';cd=1;
+$('cr').innerHTML=`<div class="bl"><span>Өлшенген ӨТС</span><b>${m} мл</b></div><div class="bar"><i style="width:${m/mx*100}%"></i></div><div class="bl"><span>Қалыпты норма</span><b>${n} мл</b></div><div class="bar"><i class="n" style="width:${n/mx*100}%"></i></div>
+<p class="stt s${s}">${['Төмен','Қалыпты деңгейде','Жоғары (жақсы дамыған)'][s]} (нормаға қатысты ${p}%)</p>
+<p class="mu">Формула: ${sx?'40 × бой + 10 × жас − 3800':'40 × бой + 30 × жас − 4400'}. Мектеп нормасы: ${sx?'2500–3000':'3000–3800'} мл. ӨТС индексі: ${ix} мл/кг (норма: ${sx?'50–60':'60–70'}).</p>`;return{m,n,p,s,a,h}}
+$('bc').onclick=calc;
+$('bx').onclick=()=>{['t1','t2','t3','ta'].forEach(k=>$(k).value='');$('gr').innerHTML=''};
+$('bk').onclick=()=>{const v=['t1','t2','t3'].map(i=>+$(i).value),ok=v.map(a=>a>0),all=ok.every(Boolean),mean=v.reduce((a,b)=>a+b)/3,A=+$('ta').value,tx=$('cn').value.trim();
+const Q=[['1-ші өлшеу жазылған',ok[0],1],['2-ші өлшеу жазылған',ok[1],1],['3-ші өлшеу жазылған',ok[2],1],['Мәндер ақылға сыйымды (1500–7000 мл)',all&&v.every(a=>a>=1500&&a<=7000),1],['Өлшеулер бір-біріне жақын (айырмасы ≤ 10%)',all&&(Math.max(...v)-Math.min(...v))/mean<=.1,1],['Орташа мән дұрыс есептелген (±20 мл)',all&&Math.abs(A-mean)<=20,2],['ӨТС нормасы есептеліп, салыстырылған',!!cd,1],['Қорытынды жазылған (кемінде 60 таңба)',tx.length>=60,1],['Қорытындыда нормамен салыстыру бар',/норма/i.test(tx),1]];
+const sc=Q.reduce((a,q)=>a+(q[1]?q[2]:0),0);
+$('gr').innerHTML=`<p class="stt ${sc>=7?'s1':sc>=5?'s2':'s0'}">Бағаңыз: ${sc} / 10 балл. ${sc>=9?'Өте жақсы!':sc>=7?'Жақсы.':sc>=5?'Қанағаттанарлық.':'Қайта орындап көріңіз.'}</p><ul>${Q.map(q=>`<li class="${q[1]?'s1':'s0'}">${q[1]?'✔':'✘'} ${q[0]} (${q[1]?q[2]:0}/${q[2]})</li>`).join('')}</ul>`;sendLabResult(sc,10,8)};
+$('bs').onclick=()=>{const r=calc(),o=$('sm');o.hidden=0;if(!r){o.textContent='Алдымен жасы, бойы және өлшенген ӨТС мәнін енгізіп, есептеңіз.';return}
+o.textContent=`Менің өлшенген ӨТС-м — ${r.m} мл, ал жасым (${r.a} жас), бойым (${r.h} см) және жынысым бойынша қалыпты норма — ${r.n} мл. Менің көрсеткішім норманың ${r.p}% құрайды, яғни ${['төмен','қалыпты деңгейде','жоғары (жақсы дамыған)'][r.s]}. `+(r.s==0?'Бұл өкпенің функциялық даму деңгейі төмен екенін көрсетеді. Өкпені жаттықтыру үшін дене жаттығуларымен айналысып, таза ауада серуендеп, тыныс алу гимнастикасын жасау керек, ал темекі шегуден аулақ болу қажет.':r.s==2?'Бұл өкпенің функциялық дамуы өте жақсы екенін көрсетеді. Мұндай нәтиже жүйелі спортпен, мысалы жүзумен шұғылдану арқылы қалыптасады.':'Бұл өкпемнің функциялық даму деңгейі жасыма сай екенін көрсетеді. Дене шынықтыру мен таза ауада жүру өкпені одан әрі жаттықтырады.')};
+fit();setProf(0);requestAnimationFrame(loop);
+</script>
+<script>
+function sendLabResult(rawScore, rawTotal, labNumber) {
+  if (!window.Telegram || !window.Telegram.WebApp) { alert("Нәтижені сақтау үшін зертханалық жұмысты Telegram ботынан ашыңыз."); return; }
+  const score=Number(rawScore), total=Number(rawTotal);
+  if (!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Нәтиже мәні қате.");return;}
+  window.Telegram.WebApp.sendData(JSON.stringify({type:"lab_result",lab_number:labNumber,raw_score:score,raw_total:total}));
+}
+</script>
+</body></html>
